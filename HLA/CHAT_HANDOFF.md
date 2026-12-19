@@ -616,3 +616,11 @@ The branch updates current audit/report references and summary counts only. Bran
 - HLA final campaign manifest read-back: blob `91cec9bc1af73cde4ae559521071a5bfd8882580`; protocol link read-back: blob `c520db4a11b910c7047a4af8e37a73d8f458ab72`. PCS handoff/roadmap updates were written and read back in the prior verification pass; this CI snapshot is appended now.
 - Protocol commit `a695c5611e10d279d071a794cfe6eb57df454ca6` workflows at last check: Package 2 IAM run `50524806473` SUCCESS; Package 5 synthetic growth profile run `50524806478` SUCCESS; Mermaid validation run `50524806541` still IN_PROGRESS. Package 5 is the existing synthetic fixture/ACL workflow, not P07-E expanded benchmark execution. No P07-E benchmark was started.
 - CI is not yet fully terminal/green because Mermaid validation is still running. Do not claim all checks passed. PR #42 remains Open/unmerged; P07-G04 OPEN; P07-G10 NOT PASSED. Readiness remains 4 PASS / 5 PARTIAL / 11 OPEN and the execution hold remains.
+
+
+## 2026-12-19 — P07-E executable profile explicitly approved; R-03 closed
+- Owner explicitly confirmed approval of the exact `P07-E-EP v1.0.0` as the final executable profile (“Подтверждаю”). Approval recorded in HLA protocol and final campaign manifest on branch `stage-03/p07-integrated-closure-2026-12-19-v2`.
+- HLA manifest commit: `f47dc10623829aea46aef309f409332284749432`; blob: `d60d425c9837db5c12d85ffc22fa1783c852d153`. Protocol approval-record commit: `f85729323e01a77683e27663f30404d07d0b71c5`; blob: `a86ba8f7be4d60f77dc24be72706d1d6f2cd9935`.
+- R-03 moved PARTIAL → PASS. Readiness is now **5 PASS / 4 PARTIAL / 11 OPEN**. No other checklist item is changed.
+- This approval closes profile approval only. It is not campaign-start authorization and does not authorize harness implementation, candidate provisioning or benchmark execution. Expanded P07-E benchmark remains NOT STARTED; revision-007 unchanged; no production DDL/migrations/IAM/RLS; no engine selected; PR #42 remains Open/unmerged.
+- Next: close remaining 15 PARTIAL/OPEN items sequentially, starting with the P07-E shared fixture manifest/parity contract (R-05), without running expanded measurements.
