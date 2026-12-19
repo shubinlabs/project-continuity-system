@@ -957,8 +957,8 @@ Wait for run 50531910299 to complete, then verify the live article URL and fix a
 - HLA head: `d58928dc0f484f3cea5ea58561d91fabfeb579e4`
 - Draft PR #67: https://github.com/shubinlabs/human-life-architecture/pull/67 — stacked on the P-07 integrated-closure branch; Open / Draft / Unmerged.
 - Readiness self-test run [50532716010](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532716010): **SUCCESS** on exact head `d58928dc0f484f3cea5ea58561d91fabfeb579e4`; fixture validator and synthetic-only unittest steps both completed successfully.
-- Mermaid validation run [50532698211](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532698211): **IN PROGRESS** at final read-back; ER registry coverage passed, but rendering/upload steps had not yet completed.
-- Synthetic contract CI is terminal SUCCESS; do not claim full PR CI green until Mermaid validation is terminal SUCCESS on the same exact head.
+- Mermaid validation run [50532698211](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532698211): **SUCCESS** on the same exact head; ER registry coverage and fenced Mermaid rendering completed.
+- Both PR #67 checks are terminal SUCCESS on the exact head: synthetic contract validation/tests and Mermaid validation.
 
 ### Decisions and boundaries
 - Synthetic Validation Profile v1.0 and Revision-007 remain unchanged.
@@ -969,4 +969,4 @@ Wait for run 50531910299 to complete, then verify the live article URL and fix a
 - PR #67 must not be merged without explicit owner approval; PR #42 remains unmerged.
 
 ### Next step
-Complete the Mermaid validation read-back on PR #67 exact head. Then proceed with WS-C and WS-E, preserving open R-09 inputs and all campaign authorization boundaries.
+PR #67 exact-head CI is terminal SUCCESS and both PCS files have been read back. Next proceed with WS-C and WS-E, preserving open R-09 inputs and all campaign authorization boundaries.
