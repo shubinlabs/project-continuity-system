@@ -1061,3 +1061,11 @@ Wait for run 50531910299 to complete, then verify the live article URL and fix a
 
 ### Next step
 PR #67 exact-head CI is terminal SUCCESS and both PCS files have been read back. Next proceed with WS-C and WS-E, preserving open R-09 inputs and all campaign authorization boundaries.
+
+
+### WS-B final-head correction — 2026-12-20
+- Final contract/validator refinement added Q11 visibility-filtered search to the search/read operation family. The validator and unit tests now require the operation families to map the complete Q01–Q18 set.
+- Final HLA PR #67 head: `66226ba32099c252b4ade24fbaad01ebb758a82a`.
+- Readiness self-test run [50532850040](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532850040): **SUCCESS** on the final head; fixture validation and synthetic-only unit tests passed.
+- Mermaid validation run [50532848198](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532848198): IN PROGRESS at this checkpoint.
+- Earlier head `d58928dc0f484f3cea5ea58561d91fabfeb579e4` is superseded by this final head. PR #67 remains Draft/Open/Unmerged.
