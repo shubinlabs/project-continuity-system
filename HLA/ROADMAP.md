@@ -1064,3 +1064,23 @@ The two successful revision-007 executions have matching workload parameters and
 
 ### Next step
 - Continue the approved integrated package with P07-B workload design and P07-C ACL/consistency design, using P07-A as the normative reproducibility/evidence standard. Any new run or profile change remains subject to its existing approval boundary.
+
+
+## P-07 Integrated Closure Package — P07-B Representative Workload Specification v1.0.0
+
+### Done
+- Added `docs/data-model/P07_B_REPRESENTATIVE_WORKLOAD_SPECIFICATION.md` (HLA commit `2d7ecdb26daee02fdb56da529d3628087413425a`). Defines logical HLA entity families (content, authors/schools, concepts/claims/theories/arguments, sources/evidence, typed relations, revisions/publication/access principals and search projections), data invariants, configurable corpus distributions, en/ru/de text model, 18 query/operation families, read/write lifecycle scenarios, fair candidate execution paths for PostgreSQL FTS/OpenSearch/hybrid, metric boundaries, correctness gates and fixture manifest/evidence requirements.
+- Linked P07-B from `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` (HLA commit `c4e35d67878543cdf46c703f000894aee4347406`).
+- Explicitly kept cardinalities/distributions configurable pending approved fixture scale; no unsupported entity counts or workload profile changes were invented.
+
+### Checks
+- Documentation-only design deliverable. It does not alter harness, six existing revision-007 query cases, 100,000-doc baseline, cold/warm repetitions, sustained/burst parameters, service versions or execution topology.
+- No benchmark run was triggered. No expanded workload was executed or claimed. No production schema/DDL/migration or engine selection was made.
+- P07-A reproducibility requirements remain normative for any future implementation/run.
+
+### Decisions / boundaries
+- Owner decision remains `approve_hybrid`: hybrid is the leading hypothesis, not a predetermined winner.
+- PR #42 remains unmerged; P07-G04 OPEN; P07-G10 NOT PASSED.
+
+### Next step
+- P07-C: define ACL and consistency test specification over the P07-B fixture, including public/restricted/owner visibility, search-result and snippet leakage, graph-neighbour authorization, revoke/unpublish/delete propagation, stale projection windows, replay/rebuild and convergence oracles. Any expanded execution profile requires separate approval.
