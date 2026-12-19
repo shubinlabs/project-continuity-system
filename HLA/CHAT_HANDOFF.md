@@ -1328,3 +1328,30 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 
 ### Next step
 Obtain owner ratification of the proposed Python base child digest and libpq5 package pin, and review the proposed runner/container/network topology. Then close the Debian snapshot/package-closure detail and continue with numeric resource and operational ceilings. Do not pull/build images, provision containers, start engines, load candidate data or launch benchmarks without separate authorization.
+
+
+## 2026-12-20 — WS-C runtime pin owner ratification
+
+### Done
+- Owner explicitly ratified the common ARM64 Python base child-manifest pin for disposable synthetic validation only: `docker.io/library/python:3.13.18-slim-trixie@sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72` (`linux/arm64/v8`).
+- Owner explicitly ratified Debian `libpq5=17.12-0+deb13u1`, ARM64, SHA-256 `bd9032e803a1513fa85aea93e9b239cf4ecbebf9ec0f87b5ecd70448f9c1c3bb`.
+- HLA records updated in runtime parity audit, WS-C candidate manifests, P07-E final campaign manifest and OD/closure record.
+- Previously pending Mermaid validation for HLA head `a90da8627f1d31158865b13249c2f686e070e3db` completed SUCCESS: run [50540292194](https://github.com/shubinlabs/human-life-architecture/actions/runs/50540292194), job `155946361945`; ER coverage validation and all fenced Mermaid rendering passed.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+- PCS: `HLA/CHAT_HANDOFF.md`
+
+### Boundaries / open issues
+- Ratification is for disposable synthetic validation only. It does not authorize image pull/build, package installation, provisioning, container/engine startup, candidate loading or benchmark/campaign execution.
+- Debian snapshot timestamp and complete transitive OS package closure remain open.
+- Derived runtime image recipe/hardening and digest remain open; no derived image built.
+- Runner/container/network topology remains proposed and unapproved.
+- Numeric CPU/memory/storage/network/wall-clock/spend ceilings remain unresolved.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Complete Debian snapshot and transitive package closure, then submit the runner/container/network topology and resource/operational limits for explicit owner approval. Do not build/pull images, install packages, provision or run engines without separate authorization.
