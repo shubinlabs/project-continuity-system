@@ -739,3 +739,13 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - Hybrid remains a prioritized hypothesis only. `W_public`, RPO/RTO, relevance acceptance, numeric weights, expanded workload/profile and final architecture are not approved or inferred.
 - No benchmark profile change or execution, implementation, production DDL/migrations, IAM/RLS, provisioning, deployment, merge or P-07 gate closure. P07-G04 OPEN; P07-G10 NOT PASSED.
 - Next: owner review of P07-D and explicit authorization of a separately versioned integrated three-candidate workload/profile before implementation or execution.
+
+
+## 2026-12-19 — HLA P07-E unified execution package
+
+- Added P07-E Integrated Evaluation and Closure Package v1.0.0: `docs/data-model/P07_E_INTEGRATED_EVALUATION_AND_CLOSURE_PACKAGE.md`, HLA commit `3eda93c0130bc61bdd98579939afa6fab6fdeaa1`; linked from the P-07 protocol in commit `da74a9f0eb19812a3ae16f45e60b2e73b253cd06`.
+- P07-E combines the remaining P-07 activities into one campaign: freeze owner-approved profile/fixture/candidate configs; validate and implement bounded test harness/evidence capture; execute common integrated matrix across PostgreSQL FTS, OpenSearch + authoritative ACL, and Hybrid; compare correctness/security/consistency/recovery/performance/operations; prepare ADR and P-07 closure evidence. No separate P07-F is planned.
+- Matrix defines concrete IDs, scenarios, expected outcomes, retained evidence and pass rules for data fidelity, search/graph, ACL/zero-leak, revocation, events/consistency, recovery/convergence, performance and operations. Hard security/correctness gates precede performance ranking; dispositions and non-evaluable states are explicit.
+- The package is specification-only until owner explicitly approves this exact version and its separately versioned integrated profile/entry decisions. Revision-007 remains unchanged; no expanded execution or harness implementation is authorized by this document alone.
+- No production IAM/RLS, DDL/migrations, provisioning, deployment, engine selection, merge or gate closure. Hybrid remains a hypothesis, not a predetermined winner. `W_public`, relevance labels, recovery objectives and resource envelope remain owner-controlled. P07-G04 OPEN; P07-G10 NOT PASSED; PR #42 unmerged.
+- Next: obtain explicit owner approval of P07-E and the exact integrated profile; then run all workstreams as one coordinated campaign rather than requesting separate P07-F approval.
