@@ -921,3 +921,27 @@ Bind Q01–Q18 known-answer groups to stable full-corpus IDs and extend structur
 - Mermaid validation run `50530275565` remained IN_PROGRESS at final read-back. Therefore **do not report full PR CI green**.
 - The dedicated P07-E corpus run `50530115978` and Q01–Q18 validator/self-test run `50530016161` remain successful on their respective exact heads; readiness self-test `50530242317` also completed SUCCESS.
 - PCS read-back: CHAT_HANDOFF and ROADMAP both contain the profile approval, generator/artifact hashes, readiness state, protected boundaries and next step.
+
+
+## 2026-12-20 — Article 1.2 Reader default/cache correction merged
+
+**HLA global stage:** 3 of 16 — Data Model, In Progress.  
+**Current editorial track:** Article 1.2, version 0.4.0.
+
+### Done
+- Root cause confirmed: Reader's `DEFAULT_ARTICLE_02_VERSION` was still `0.2.0`, so opening article 1.2 without an explicit version selected the archive rather than the current 0.4.0 draft.
+- Cache-busting keys were stale for the app entry point, renderer module, and canonical article HTML projection import.
+- Merged PR #65: https://github.com/shubinlabs/human-life-architecture/pull/65
+- Merge commit: `87ee4e539430fec644ddf001c08f923fdc36fe0f`.
+- Main read-back confirms `DEFAULT_ARTICLE_02_VERSION = '0.4.0'` and cache key `20261220-01`.
+- Archived versions 0.2.0 and 0.3.0 remain available and their archived source files were not modified by this fix.
+
+### Verification / limits
+- GitHub confirms PR #65 merged.
+- Main branch file read-back confirms the default-version correction.
+- A workflow run for the merge commit was not returned by the available commit-run lookup. Direct GitHub Pages/browser verification was unavailable; therefore deployment and actual visual rendering of all seven links are **NOT YET VERIFIED**.
+- Do not claim the public Reader is fixed until Pages deployment and browser-level verification are confirmed.
+- Editorial status remains unchanged: 0.4.0 is still an editorial draft; this change does not publish or approve the article.
+
+### Next step
+Confirm GitHub Pages deployment for merge commit `87ee4e539430fec644ddf001c08f923fdc36fe0f`, open the public Reader on article 1.2 with no version parameter and verify it selects 0.4.0; then verify all seven linked source references in the rendered article. Update PCS again with actual results.
