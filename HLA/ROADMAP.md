@@ -749,3 +749,12 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - The package is specification-only until owner explicitly approves this exact version and its separately versioned integrated profile/entry decisions. Revision-007 remains unchanged; no expanded execution or harness implementation is authorized by this document alone.
 - No production IAM/RLS, DDL/migrations, provisioning, deployment, engine selection, merge or gate closure. Hybrid remains a hypothesis, not a predetermined winner. `W_public`, relevance labels, recovery objectives and resource envelope remain owner-controlled. P07-G04 OPEN; P07-G10 NOT PASSED; PR #42 unmerged.
 - Next: obtain explicit owner approval of P07-E and the exact integrated profile; then run all workstreams as one coordinated campaign rather than requesting separate P07-F approval.
+
+
+## 2026-12-19 — P07-E owner approval and execution-profile checkpoint
+
+- P07-E v1.0.0 is owner-approved as the single integrated P-07 evaluation/closure package; no P07-F approval cycle is planned.
+- HLA branch `stage-03/p07-integrated-closure-2026-12-19-v2` now contains `docs/data-model/P07_E_VERSIONED_INTEGRATED_EXECUTION_PROFILE.md` v1.0.0 (commit `54e9bcb4d2c4d391360fca24286253e495639809`) and the protocol link/approval record (commit `c0265777827ace810956185ced624a0a6ea1a2e2`).
+- The profile records the three candidates, Q01–Q18 workload families, 65 fixed test IDs, gate ordering, evidence identity, and all mandatory TBD owner inputs. It deliberately does not invent fixture sizes, concurrency, repetitions, cache controls, ACL semantics, `W_public`, relevance thresholds, recovery targets, environment or resource budgets.
+- Package approval does not authorize expanded execution. Revision-007 is frozen; no expanded benchmark has been run. A separate explicit owner start authorization is required after readiness evidence is complete. No production DDL/migrations/IAM/RLS, provisioning/deployment, engine choice or PR #42 merge.
+- P07-G04 OPEN; P07-G10 NOT PASSED; P-07 closure incomplete. Verify HLA and PCS read-back before treating this checkpoint as complete.
