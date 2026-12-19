@@ -746,3 +746,8 @@ The branch updates current audit/report references and summary counts only. Bran
 - Added `tests/p07e_readiness/test_contract.py` with seven bounded standard-library tests for the approved synthetic baseline metadata, candidate identity, canonical hashing, event idempotency/order and non-PASS NOT EVALUABLE semantics (HLA commit `76db1047c1dff50403b43904c23ee83ae3b71ae2`).
 - Added isolated GitHub Actions workflow `.github/workflows/p07e-readiness-selftest.yml` (commit `7f9c78b108331208b4df7baf6508d2e93a5e271d`). At read-back, run `50527039426` was queued; no test pass is claimed until terminal result is checked.
 - This is a contract smoke-test, not the full P07-E harness, query catalogue, candidate parity or engine test. R-19 remains OPEN pending successful run and further implementation; all campaign/prod boundaries remain unchanged.
+
+
+### P07-E synthetic contract self-test — terminal result
+- Workflow run `50527039426` completed **SUCCESS** on exact HLA head `7f9c78b108331208b4df7baf6508d2e93a5e271d`; job `synthetic-contract` and the test step both succeeded. Seven unittest cases are present.
+- Evidence is limited to synthetic contract smoke tests. R-19 remains OPEN because this is not the full P07-E harness, Q01–Q18 suite, candidate parity, full ACL matrix or engine-backed validation. No campaign start or production action is authorized.
