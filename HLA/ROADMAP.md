@@ -764,3 +764,9 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - Read-back has now confirmed the profile, protocol link, and both PCS updates. HLA profile blob `ffc844e45e427696256acaa96a6b6bcf42319aaf`; protocol blob `b0497b7a285e494e5b07c750ba1638e3ff87d5b7`. PCS handoff and roadmap writes were read back.
 - Exact profile commit workflows: Package 2 IAM SUCCESS (`50524135810`); Mermaid CANCELLED (`50524135797`). Exact protocol commit workflows: Package 2 IAM SUCCESS (`50524148302`); Mermaid IN_PROGRESS (`50524148252`); Package 5 approved synthetic growth profile IN_PROGRESS (`50524148248`). The latter is not the P07-E expanded three-candidate campaign. No P07-E benchmark was run. Combined commit statuses contained no status checks; full CI is not green/terminal yet.
 - PR #42 remains Open/unmerged. P07-G04 OPEN; P07-G10 NOT PASSED. Execution hold remains in force until all entry inputs are frozen and separate explicit campaign-start authorization is given.
+
+
+### CI terminal update — P07-E protocol commit
+- Follow-up lookup confirms protocol commit `c0265777827ace810956185ced624a0a6ea1a2e2` has three terminal successful workflows: Mermaid validation `50524148252`, Package 2 IAM deny/SoD hardening `50524148302`, and Package 5 approved synthetic growth profile `50524148248` (all SUCCESS).
+- Package 5 is not the P07-E three-candidate expanded benchmark. No P07-E expanded benchmark was run. Combined status endpoint returned no status checks. The separate profile commit's Mermaid run `50524135797` was CANCELLED; Package 2 IAM run `50524135810` SUCCESS.
+- Execution hold and all protected boundaries remain unchanged; PR #42 Open/unmerged, P07-G04 OPEN, P07-G10 NOT PASSED.
