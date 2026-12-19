@@ -1275,3 +1275,56 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 - R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 - Physical topology and numeric CPU/memory/storage/network/time/spend ceilings remain unresolved.
 - Next: define the remaining candidate environment envelope (runner/container topology, system-library parity, numeric resource/time/spend ceilings) as explicit owner-decision items. Do not pull images, provision, start engines, load candidate data or launch a benchmark without separate owner approval.
+
+
+## 2026-12-20 — WS-C common ARM64 runtime base audit and topology proposal
+
+### Done
+- Owner approved the principle of one common pinned ARM64 adapter-runtime base for PG-FTS, OS-AUTH and HYBRID.
+- Selected a technical candidate base, pending owner ratification:
+  - \`docker.io/library/python:3.13.18-slim-trixie@sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72\`
+  - Platform \`linux/arm64/v8\`; OCI index digest \`sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534\`.
+  - Debian 13 Trixie; Python 3.13.18.
+- Selected technical candidate PostgreSQL client system package, pending owner ratification:
+  - \`libpq5=17.12-0+deb13u1\`, ARM64.
+  - SHA-256 \`bd9032e803a1513fa85aea93e9b239cf4ecbebf9ec0f87b5ecd70448f9c1c3bb\`.
+- Added a metadata-only GitHub Actions audit workflow. It resolves and verifies the OCI index and ARM64 child manifest, checks OCI config OS/architecture/Python version, and downloads/checksums/inspects the Debian package without installing it.
+- Audit workflow SUCCESS: https://github.com/shubinlabs/human-life-architecture/actions/runs/50540014455
+  - Source commit: \`989334aca37c3ecc731e96627faa441f4cce982a\`.
+  - Job: \`155945494207\`.
+- Added a separate ARM64 runtime parity audit and recorded results in all three HLA WS-C/P07-E artifacts.
+- Added a proposed sequential runner/container/network topology for owner review: one ephemeral ARM64 runner for the sequence; candidate-specific containers, private networks and volumes; no public DB/search ports or production dependencies; verify teardown before advancing.
+
+### Files
+- HLA: \`.github/workflows/p07-wsc-arm64-runtime-manifest-audit.yml\`
+- HLA: \`docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md\`
+- HLA: \`docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md\`
+- HLA: \`docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md\`
+- HLA: \`docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md\`
+- PR #68: https://github.com/shubinlabs/human-life-architecture/pull/68
+
+### Commits
+- Runtime audit workflow final: \`989334aca37c3ecc731e96627faa441f4cce982a\`.
+- Runtime parity audit: \`4cccc2304f830116f41e4eef0532daa0220ccd93\`.
+- WS-C manifest + topology proposal: \`0343b684a9b0d8113377be8841f9ec76283bd612\`; subsequent manifest evidence update: \`d55092d8250af8660ea04b2754b16f46f159e601\`.
+- Campaign manifest: \`b39db7e840355ea92ca41c3c99c4a9cf1fcb887b\`.
+- OD/closure record: \`85e513e420fd52cd38a4d82aaefba721b0bb8f3c\`.
+- HLA PR #68 remains Draft / Open / Unmerged; latest head at this checkpoint: \`85e513e420fd52cd38a4d82aaefba721b0bb8f3c\`.
+
+### Checks / boundaries
+- Runtime audit run #15 SUCCESS; exact index/child digests and package checksum/metadata verified. No image layers were pulled; no package installed.
+- Prior Python dependency lock and ARM64 module import/libpq smoke checks remain successful (runs 50538794527 and 50539148955).
+- Mermaid validation for the latest HLA head \`85e513e420fd52cd38a4d82aaefba721b0bb8f3c\` was pending at last check; do not report it as passed until its terminal result is read.
+- No derived runtime image was built; final derived image digest remains UNKNOWN.
+- No containers/engines were started, no candidate data loaded, no benchmark/campaign run, and no provisioning authorized.
+
+### Decisions / open issues
+- Owner-approved: common runtime principle only. Exact base image child digest and \`libpq5\` version/hash are technical selections pending owner ratification.
+- Topology section is a proposal, not approved. Runner class, Docker Engine pin policy, network egress boundary and cache protocol remain OWNER REQUIRED.
+- Debian snapshot timestamp and full transitive OS package closure remain unresolved; final derived runtime recipe/hardening and digest remain unresolved.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; readiness 6 PASS / 7 PARTIAL / 4 OPEN / 3 NOT EVALUABLE.
+- P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- Physical runner/topology details and numeric CPU/memory/storage/network/wall-clock/spend ceilings remain unresolved. WS-E retention/replay/backup and evidence-custody decisions remain open.
+
+### Next step
+Obtain owner ratification of the proposed Python base child digest and libpq5 package pin, and review the proposed runner/container/network topology. Then close the Debian snapshot/package-closure detail and continue with numeric resource and operational ceilings. Do not pull/build images, provision containers, start engines, load candidate data or launch benchmarks without separate authorization.
