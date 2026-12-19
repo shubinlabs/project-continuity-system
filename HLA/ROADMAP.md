@@ -810,3 +810,15 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - Scope covers all remaining R-05–R-19 items in one coordinated batch, with six workstreams and consolidated owner-decision batch OD-01–OD-08. Readiness remains 5 PASS / 4 PARTIAL / 11 OPEN until actual evidence and read-back support status changes.
 - Next: resolve owner-decision batch once, then perform documentary/disposable synthetic self-test closure in one pass. No campaign start or expanded measurement is authorized.
 - Guardrails unchanged: revision-007 frozen; no production DDL/migrations/IAM/RLS; no provisioning/deployment; no engine selection; PR #42 Open/Unmerged; P07-G04 OPEN; P07-G10 NOT PASSED.
+
+
+## 2026-12-19 — Статья 1.2: редакция 0.4.0 полностью переписана
+
+- HLA PR #63 squash-merged; main commit `1672e378c29c1399774200cef8ab5c4e5737e061`.
+- Новая редакция 0.4.0 написана с нуля по читательской критике 0.3.0: вместо перечисления дисциплин — повествовательный разбор одной человеческой истории и разных способов её познания.
+- 0.3.0 и 0.2.0 сохранены как отдельные архивы. Reader поддерживает три редакции; для каждой сохраняется отдельный прогресс.
+- 0.4.0 остаётся `editorial-draft`; публичная версия и default остаются 0.2.0.
+- Preview: https://shubinlabs.github.io/human-life-architecture/?article=01-02&version=0.4.0
+- Проверки на PR и main: Article version validation SUCCESS; Mermaid validation SUCCESS; HLA evidence checks SUCCESS; GitHub Pages deployment SUCCESS.
+- Прямой визуальный browser QA не выполнен; факт успешного Pages deployment подтверждён GitHub Actions.
+- Next: получить читательскую оценку 0.4.0; не переключать published/default version до явного принятия текста.
