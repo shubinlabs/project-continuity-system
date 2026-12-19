@@ -29,7 +29,7 @@ PCP is the shared execution and interaction standard. It does not replace projec
 - `HLA/` — HLA handoff and roadmap records.
 - `AMS/` — AMS continuity registers.
 - `ECQS/` — ECQS continuity registers.
-- `FREE_MAX/` — dedicated continuity register set not yet initialized; PCP already applies.
+- `FREE_MAX/` — initial FREE MAX handoff; full continuity register set not yet initialized.
 
 Project register coverage is not assumed to be complete merely because a project is listed. Use the project's actual records, mark gaps explicitly, and do not reconstruct unknown history as fact.
 
