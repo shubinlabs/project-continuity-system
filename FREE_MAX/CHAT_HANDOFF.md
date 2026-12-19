@@ -12,25 +12,27 @@
 - Expanded edge-case tests for local providers without cloud consent, empty registries, unknown/unavailable providers, missing usage metadata, failed-call accounting, sanitized provider errors, propagation of programming errors, HTTP 429 cooldown behavior, and out-of-order reservation reconciliation.
 - Documented conservative token accounting: if a provider call fails before actual usage is known, its token estimate remains charged rather than assuming zero usage.
 - Updated PR #1 description and this continuity handoff.
+- Closed the capability-filtering boundary review: the existing CLI Task Router routes people to official tools, while API provider selection is a separate layer. ProviderRegistry.find(capability=...) must filter candidates before FallbackEngine receives them.
+- Added two integration-style tests proving incompatible providers are never dispatched, compatible providers retain fallback order, and an empty compatible set causes zero provider calls.
+- Documented the routing boundary and explicitly deferred a production API Task Router/Provider Selector until an API execution entry point exists.
 
 ### Files
 - `freemax/providers/quota.py` — unique reservation IDs; backward-compatible boolean `acquire()`; reservation-specific usage reconciliation.
 - `freemax/providers/fallback.py` — reserve/reconcile each provider attempt by ID; preserve narrow RuntimeError fallback behavior.
 - `tests/test_fallback_engine.py` — expanded fallback edge cases, including failed-call token reservation.
 - `tests/test_quota_manager.py` — out-of-order and isolated reservation reconciliation tests.
-- `docs/06_PROVIDER_ARCHITECTURE.md` — updated quota and fallback semantics.
+- `docs/06_PROVIDER_ARCHITECTURE.md` — updated quota/fallback semantics and documented the separation between human task recommendations and API provider selection.
 - `docs/07_COLLABORATION_PROTOCOL.md` — collaboration protocol previously added and read back.
 
 ### Commits
-- Latest FREE MAX branch head: `16c774a4cc34301e3c3e9c3e1e91738da76094a7`.
+- Latest FREE MAX branch head: `374ec24b07376b0c35da009fed2ed72c67a7c14c`.
 - Latest changes in this checkpoint: `13b8eba` (reservation IDs), `5891008` (fallback integration), `2ae7b69` (fallback tests), `89ca18d` (quota tests), `9439017` (architecture documentation), `1572697` (failed-call test), `16c774a` (failed-call documentation).
-- Branch: `feature/provider-architecture`, 53 commits ahead of `main`, 0 behind.
+- Branch: `feature/provider-architecture`, 55 commits ahead of `main`, 0 behind.
 - `main` remains at `b1587172fd23ed1d96202d2a4ceb6d73640356ee`.
 
 ### Checks
-- GitHub Actions push run: [50537668135](https://github.com/shubinlabs/free-max-system/actions/runs/50537668135) — Python 3.12 PASS, Python 3.14 PASS.
-- GitHub Actions pull-request run: [50537670736](https://github.com/shubinlabs/free-max-system/actions/runs/50537670736) — Python 3.12 PASS, Python 3.14 PASS.
-- Total latest CI evidence: 4/4 jobs PASS on the current head commit.
+- Previously verified GitHub Actions runs [50537668135](https://github.com/shubinlabs/free-max-system/actions/runs/50537668135) and [50537670736](https://github.com/shubinlabs/free-max-system/actions/runs/50537670736) passed 4/4 jobs on the earlier head.
+- New capability-boundary commits `d48c61b` and `374ec24` were read back from GitHub. A workflow run for the new head was not yet returned by the commit-run lookup at checkpoint time; do not treat the earlier 4/4 result as validation of these new commits.
 - These are mocked/unit tests; no cloud API calls or provider quota were used.
 - No new Groq live test was run.
 
@@ -44,14 +46,14 @@
 - No paid services, live API calls, local model installation, merge, or deployment were authorized.
 
 ### Open issues
-- Fallback provider capability matching is not part of the current `FallbackEngine` request contract; the Task Router must select only providers that support the requested capability.
+- The current MVP has no production API Provider Selector; this is intentionally deferred until an API execution entry point exists.
 - Token estimation remains approximate.
 - Quota state is not persistent across process restarts and is not shared across processes.
 - Full eight-register PCS set for FREE MAX has not yet been initialized.
 
 ### Next step
-- Finish the remaining Fallback Engine review, particularly the boundary between capability filtering in Task Router and ordered provider fallback.
-- Then begin Local Web Edition, preserving the approved hybrid/free-only architecture and local-first development order.
+- Verify GitHub Actions for head `374ec24b07376b0c35da009fed2ed72c67a7c14c`; fix any failures.
+- Once CI passes, close Provider Architecture and begin Local Web Edition, preserving the approved hybrid/free-only architecture and local-first development order.
 - Public Edition follows after the local version is validated.
 
 ## Common working standard
