@@ -978,3 +978,49 @@ PR #67 exact-head CI is terminal SUCCESS and both PCS files have been read back.
 - Readiness self-test run [50532850040](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532850040): **SUCCESS** on the final head; fixture validation and synthetic-only unit tests passed.
 - Mermaid validation run [50532848198](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532848198): IN PROGRESS at this checkpoint.
 - Earlier head `d58928dc0f484f3cea5ea58561d91fabfeb579e4` is superseded by this final head. PR #67 remains Draft/Open/Unmerged.
+
+
+## 2026-12-20 — P-07.5 WS-C / WS-E contracts implemented
+
+**HLA global stage:** Stage 3 of 16 — Data Model, In Progress.  
+**Current track:** P-07.5 — Unified Evidence Closure & Physical Model Re-Audit.
+
+### Done
+- Audited the existing P07-E Readiness Closure Bundle, final campaign manifest and OD/workstream closure record; reused their existing WS-C/WS-E structure rather than creating duplicate umbrella specifications.
+- Added WS-C candidate/environment manifests for PG-FTS, OS-AUTH and HYBRID, common disposable environment, metric-specific comparability matrix, resource envelope and stop conditions.
+- Added WS-E recovery/replay/rebuild/retention contract: event identity/order/idempotency, poison-event quarantine, gap handling, reconciliation, backup/restore assumptions and cutover evidence.
+- Added separate WS-E evidence-custody policy: immutable/content-addressed evidence identity, provenance, integrity, access roles, redaction, retention/export/expiry handling and evidence index.
+- Updated P07-E final campaign manifest and OD/workstream closure record.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_E_RECOVERY_RETENTION_CONTRACT_V1.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_E_EVIDENCE_CUSTODY_POLICY_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+
+### Commits and checks
+- HLA branch: `stage-03/p07-wsc-wse-contracts-v1`
+- HLA head: `d5e19ed0964cf14237c4e863c171941d93398f63`
+- Draft PR #68: https://github.com/shubinlabs/human-life-architecture/pull/68 — stacked on PR #67 branch; Open / Draft / Unmerged.
+- PR #68 checks require terminal read-back on exact head before reporting CI status.
+- PR #67 remains Open / Draft / Unmerged; no merge/deployment.
+
+### Readiness
+- R-14: OPEN → PARTIAL (candidate-neutral recovery contract exists; owner retention/replay/backup decisions and validation remain open).
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN.
+- R-15 remains owner-approved NOT EVALUABLE, not PASS.
+- R-18 remains OPEN.
+- Current readiness: **6 PASS / 7 PARTIAL / 4 OPEN / 3 NOT EVALUABLE**.
+- P07-G04 OPEN; P07-G10 NOT PASSED.
+- PostgreSQL 17 and OpenSearch 2.19.1 are proposed disposable baselines only, not pinned versions.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Decisions still required
+Exact candidate/image/runtime pins; extension/plugin/client versions; topology and connection/pool limits; runner comparability; numeric CPU/memory/storage/network/time/spend ceilings; replay/event/quarantine and backup/restore retention; canonical evidence location, access, retention, export and restore policy.
+
+### Protected boundaries
+No candidate provisioning/loading, engine-backed benchmark, production backup/restore, broker, index rebuild, production DDL/migrations/IAM/RLS, engine selection, physical-model acceptance or P07-E campaign start. Separate campaign-start authorization remains mandatory.
+
+### Next step
+Resolve the owner decisions above, then validate the manifests and evidence-custody/recovery contracts with synthetic-only checks. Do not provision or start candidates.
