@@ -852,3 +852,15 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - The fixture manifest records approved Package 5 dimensions/hash but its local sample is explicitly not the full 1.46m-record corpus. Distribution parameters remain UNKNOWN. The parity validator checks declared receipts only; no candidate receipts exist, so engine-backed parity is NOT EVALUABLE.
 - Updated HLA manifest and workstream closure record with evidence. No benchmark/engine candidate was run; revision-007 unchanged; no production DDL/migrations/IAM/RLS, provisioning or merge. PR #42 remains Draft/Open/Unmerged. P07-G04 OPEN; P07-G10 NOT PASSED.
 - Next: WS-A close generator/distribution/load parity evidence; WS-B bind Q01–Q18 to full generated fixture and freeze workload mix; WS-D expand graph/facet/race/zero-leak cases; then WS-C/WS-E and final harness evidence. No campaign start without separate authorization.
+
+
+## 2026-12-20 — Статья 1.2: внутритекстовые ссылки на источники
+
+- HLA PR #64: https://github.com/shubinlabs/human-life-architecture/pull/64 — squash-merged в `main`.
+- Merge commit: `d55c6729b664c405e3db996bc507394fa71870e8`; PR head: `944d5a2066f2ed478e4d86f6d2e81a0193d26df8`.
+- В редакции 0.4.0 все семь цифровых ссылок [1]–[7] заменены на названия источников/авторов с прямыми гиперссылками; обновлена HTML-проекция `prototype/v0.6.1/src/data/article-01-02.js`.
+- PR checks: Article version validation run `50527292918` SUCCESS; HLA Mermaid validation run `50527292873` SUCCESS, включая шаг Render every fenced Mermaid block.
+- Содержание и статус редакции не менялись: 0.4.0 остаётся `editorial-draft`; `published_version=null`, `reader_default_version=0.2.0`.
+- Merge подтверждён GitHub. Отдельный GitHub Pages deployment run именно для merge commit в доступном результате пока не подтверждён; поэтому публикацию обновлённой версии не заявляем. Прямая проверка preview URL через браузерный источник не удалась.
+- Preview: https://shubinlabs.github.io/human-life-architecture/?article=01-02&version=0.4.0
+- Next: подтвердить Pages deployment на main и проверить доступность/отображение ссылок в preview; затем продолжить финальную проверку соответствия источников утверждениям статьи. Не переключать published/default version без отдельного редакционного принятия.
