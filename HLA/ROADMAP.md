@@ -913,3 +913,11 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 
 ### Next step
 Bind Q01–Q18 known-answer groups to stable full-corpus IDs and extend structural validation; then freeze the separate request-mix/phase contract. Do not start candidate loading or the integrated campaign without separate owner authorization.
+
+
+### Final CI/PR read-back — 2026-12-20
+- HLA PR #42 exact head: `a7f99f1e2fd278d7dfe62b77780b0ba1d45a7004`; base `main` at `cbe57fb556694f652f905472a3e4e63e7882ffa1`; PR remains Draft/Open/Unmerged and GitHub reports mergeable=false.
+- On that exact head, Package 2 workflow run `50530275527` completed SUCCESS.
+- Mermaid validation run `50530275565` remained IN_PROGRESS at final read-back. Therefore **do not report full PR CI green**.
+- The dedicated P07-E corpus run `50530115978` and Q01–Q18 validator/self-test run `50530016161` remain successful on their respective exact heads; readiness self-test `50530242317` also completed SUCCESS.
+- PCS read-back: CHAT_HANDOFF and ROADMAP both contain the profile approval, generator/artifact hashes, readiness state, protected boundaries and next step.
