@@ -729,3 +729,13 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - **Validation:** GitHub read-back verified both P07-C and protocol link. Exact link commit workflow lookup returned no push runs and combined commit status returned no status checks; CI is NOT EVIDENCED, not green. No claim of automated validation is made.
 - **Guardrails unchanged:** P07-G04 OPEN; P07-G10 NOT PASSED; hybrid remains a leading hypothesis, not a final choice; no production IAM adapter, DDL/schema/migrations, expanded workload implementation/run, physical-model acceptance, provisioning, merge or deployment was authorized. Existing revision-007 profile remains unchanged. No P-07 gate closed.
 - **Next:** P07-D candidate architecture comparison may use P07-A/B/C contracts, but must preserve owner decision boundaries and obtain explicit approval before expanded execution or numeric freshness acceptance.
+
+
+## 2026-12-19 — HLA P07-D next-step definition
+
+- Added P07-D Architecture Comparison Specification v1.0.0 at `docs/data-model/P07_D_ARCHITECTURE_COMPARISON_SPECIFICATION.md` in branch `stage-03/p07-integrated-closure-2026-12-19-v2` (HLA commit `06887fb2aaf53007eb87c2fa6b979f46a68f5970`). Linked from the canonical P-07 workload/ACL benchmark protocol in commit `4cb2da967df07ef0046afb2a5c3273a76c4766aa`.
+- The specification compares PostgreSQL FTS, OpenSearch with authoritative authorization, and PostgreSQL + OpenSearch hybrid under one shared P07-A/B/C contract: same logical fixture and workload, authorization semantics, lifecycle scenarios, correctness gates, recovery expectations and end-to-end measurement boundaries.
+- Hard gates precede performance ranking. Zero-leak, post-revocation/unpublication, event integrity, convergence and recovery failures disqualify a candidate from performance ranking. Engine-only latency cannot stand in for end-to-end application latency.
+- Hybrid remains a prioritized hypothesis only. `W_public`, RPO/RTO, relevance acceptance, numeric weights, expanded workload/profile and final architecture are not approved or inferred.
+- No benchmark profile change or execution, implementation, production DDL/migrations, IAM/RLS, provisioning, deployment, merge or P-07 gate closure. P07-G04 OPEN; P07-G10 NOT PASSED.
+- Next: owner review of P07-D and explicit authorization of a separately versioned integrated three-candidate workload/profile before implementation or execution.
