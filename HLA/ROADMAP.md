@@ -1152,3 +1152,39 @@ Resolve the owner decisions above, then validate the manifests and evidence-cust
 
 ### Next step
 Continue WS-C owner decisions with candidate topology and connection/pool comparability; keep all engine execution and provisioning disabled.
+
+
+## 2026-12-20 — WS-C owner decision: sequential isolated runs + Balanced connection profile
+
+### Done
+- Owner approved sequential, isolated execution of PG-FTS, OS-AUTH and HYBRID; candidates must not run concurrently against shared candidate infrastructure.
+- Owner approved Balanced aggregate client-side caps per candidate run:
+  - PG-FTS: PostgreSQL pool 50.
+  - OS-AUTH: PostgreSQL pool 50; OpenSearch HTTP client pool 50.
+  - HYBRID: PostgreSQL pool 50; OpenSearch HTTP client pool 50; projection workers 10.
+- Clarified that these are client-side pool/worker ceilings, not server-side connection settings, search execution concurrency, queue-depth guarantees or the 100 sustained / 500 burst request-concurrency targets.
+- Updated the WS-C candidate/environment manifest, P07-E final campaign manifest and OD/workstream closure record on HLA branch `stage-03/p07-wsc-wse-contracts-v1`.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+
+### Commits and checks
+- WS-C manifest: `b84f48d6f3a5c372dcce4237ea6de2e654930418`
+- Campaign manifest: `82ac3b374f04b51cdbc0515314e70d8ccf4c857c`
+- OD/workstream closure record: `407a720eeeabed22131f5321c1858cb0e4aa4eed`
+- PR #68 remains Draft / Open / Unmerged.
+- Documentation changes only. No provisioning, candidate loading or engine-backed tests were run or authorized. No CI-green claim is made.
+
+### Decisions and boundaries
+- Topology decision is limited to sequential isolation and logical candidate components; physical node/cluster/replica/shard/failover topology remains unresolved.
+- Immutable image digests; PostgreSQL extensions; OpenSearch plugins; runtime/driver/client versions; runner comparability; CPU/memory/storage/network/time/spend ceilings remain OWNER REQUIRED or UNKNOWN.
+- HYBRID event transport remains unselected.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN.
+- Readiness remains 6 PASS / 7 PARTIAL / 4 NOT EVALUABLE.
+- P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No provisioning, candidate loading, engine-backed tests, campaign start, production DDL/migrations/IAM/RLS or final architecture selection.
+
+### Next step
+Resolve the remaining image/runtime/extension pins and physical resource/comparability ceilings; continue synthetic-only contract validation without provisioning or engine-backed execution.
