@@ -792,3 +792,14 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - R-03 is PASS. Readiness now **5 PASS / 4 PARTIAL / 11 OPEN**; remaining 15 items are the only readiness work in scope.
 - Approval is not campaign-start authorization. No expanded benchmark/harness execution or candidate provisioning; revision-007 unchanged; no production DDL/migrations/IAM/RLS; no engine selected; PR #42 Open/unmerged. P07-G04 OPEN; P07-G10 NOT PASSED.
 - Next execution step: close R-05 shared fixture manifest and three-candidate parity contract using documentary evidence only; no expanded measurements.
+
+
+## 2026-12-19 — Статья 1.2: расширенная редакция и version-aware reading
+
+- HLA PR #62 merged to `main` (merge commit `45156284506753b4fa728365a35cea28d9b33f75`).
+- Article 1.2 now has a separately stored editorial draft 0.3.0 (~4.3k words / ~28 minutes) and an immutable archived copy of 0.2.0. A version manifest and editorial/fact-check report record the state and limitations.
+- The prototype supports selecting 0.2.0/0.3.0, direct version query URLs, and independent local reading position/progress for each version. Legacy unversioned progress is migrated to 0.2.0.
+- 0.3.0 remains a draft; the public/default reader version remains 0.2.0. Preview URL: `?article=01-02&version=0.3.0`. No expert review or final publication is claimed.
+- Editorial policy, editorial standard and versioning standard were added. Technical implementation currently covers article 1.2 only; applying it across the catalogue, cross-device sync and revision diff remain future work.
+- Checks: article-version validation #50525324296 SUCCESS; HLA evidence checks #50525324265 SUCCESS; GitHub Pages deployment #50525324314 SUCCESS; Mermaid validation on PR #50525205347 and main #50525324326 SUCCESS.
+- Next: owner reads and accepts/revises 0.3.0; only then promote it to the published/default version. After that, generalize the version model to other articles.
