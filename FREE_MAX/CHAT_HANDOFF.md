@@ -1,6 +1,6 @@
 # FREE MAX — Chat Handoff
 
-**Continuity status:** Active handoff; Local Web Edition Russian interface, response-size changes, and chat-style UI redesign verified against GitHub; latest redesign CI is pending on 2026-12-20.  
+**Continuity status:** Active handoff; Local Web Edition Russian interface, response-size changes, and chat-style UI redesign verified against GitHub; latest redesign CI completed successfully (Python 3.12 and 3.14, 2/2 jobs) on 2026-12-20.  
 **Common collaboration standard:** PCP 1.0.0 — APPROVED.  
 **Canonical source repository:** https://github.com/shubinlabs/free-max-system
 
@@ -85,8 +85,8 @@
 - Full eight-register PCS set for FREE MAX has not yet been initialized.
 
 ### Next step
-- Chat-style Local Web Edition redesign is committed on `feature/local-web-edition`; latest head: `51e2bab43a4830906100198f418fa38fdd505039`. GitHub Actions run [50539946123](https://github.com/shubinlabs/free-max-system/actions/runs/50539946123) is queued/in progress; do not treat the redesign as CI-verified until both Python matrix jobs complete successfully. PR #2 remains Draft/Open/Unmerged and stacked on PR #1.
-- After CI passes, run the redesigned interface on the owner's Mac and visually check message spacing, Markdown formatting, responsive composer, and consent control. Remember: visible turns are session-only and requests are independent.
+- Chat-style Local Web Edition redesign is committed on `feature/local-web-edition`; latest head: `51e2bab43a4830906100198f418fa38fdd505039`. GitHub Actions run [50539946123](https://github.com/shubinlabs/free-max-system/actions/runs/50539946123) completed successfully: Python 3.12 PASS and Python 3.14 PASS (2/2 jobs), 60 tests passed in each matrix job. PR #2 remains Draft/Open/Unmerged and stacked on PR #1.
+- After CI passed, the remaining acceptance step is to run the redesigned interface on the owner's Mac and visually check message spacing, Markdown formatting, responsive composer, and consent control. Remember: visible turns are session-only and requests are independent.
 - Local Web Edition Russian UI translation committed as `330d114dbcc8bd877e4404a1201c659e611c56b8`; source read-back verified. Response detail and readability improved in current PR head `141178dfb0b5a514af3088666a867d230330ec79`; source read-back verified. CI run [50539410475](https://github.com/shubinlabs/free-max-system/actions/runs/50539410475) is in progress. PR #2 remains Draft/Open/Unmerged and targets `feature/provider-architecture`; PR #1 remains Draft/Open/Unmerged and targets `main`.
 - Next: run the Russian-language Local Web Edition on the owner's Mac and complete a browser/manual acceptance check, specifically verifying the Groq answer length and readability after the 2,048-token configuration change. Do not claim local Mac validation until the owner runs it or a local environment is connected.
 - After local acceptance, refine any usability defects, then prepare the compatible static Public Edition for GitHub Pages.
