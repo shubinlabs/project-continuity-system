@@ -595,3 +595,9 @@ The branch updates current audit/report references and summary counts only. Bran
 - Workflow lookup for profile commit `54e9bcb4d2c4d391360fca24286253e495639809`: Package 2 IAM run `50524135810` SUCCESS; Mermaid run `50524135797` CANCELLED. Combined status reported no status checks.
 - Workflow lookup for protocol commit `c0265777827ace810956185ced624a0a6ea1a2e2`: Package 2 IAM run `50524148302` SUCCESS; Mermaid run `50524148252` IN_PROGRESS; Package 5 approved synthetic growth profile run `50524148248` IN_PROGRESS. These are workflow checks; the Package 5 workflow is not the P07-E three-candidate expanded campaign. No P07-E benchmark run was started. Combined status reported no status checks.
 - CI is **not fully green / not fully terminal** for the protocol commit at this read-back. No claim of full CI success. PR #42 read-back: Open, `merged=false`.
+
+
+### CI terminal update — P07-E protocol commit
+- Follow-up workflow lookup for protocol commit `c0265777827ace810956185ced624a0a6ea1a2e2` confirms all three runs completed successfully: Mermaid validation `50524148252` SUCCESS; Package 2 IAM deny/SoD hardening `50524148302` SUCCESS; Package 5 approved synthetic growth profile `50524148248` SUCCESS.
+- The Package 5 workflow is the separately approved synthetic growth-profile workflow, not the P07-E three-candidate expanded benchmark. No P07-E expanded benchmark was started. The protocol commit's observed workflow runs are terminal/success; combined commit status endpoint returned no status checks. Profile-commit Mermaid run `50524135797` remains CANCELLED, while its Package 2 IAM run `50524135810` succeeded.
+- HLA profile/protocol read-back, PCS read-back, and PR #42 Open/unmerged state are confirmed. This does not change the execution hold, revision-007 freeze, P07-G04 OPEN, or P07-G10 NOT PASSED.
