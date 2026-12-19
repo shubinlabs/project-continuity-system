@@ -837,3 +837,50 @@ Bind Q01–Q18 known-answer groups to stable full-corpus IDs and extend structur
 - Mermaid run completed ER-view registry coverage, rendered every fenced Mermaid block, and uploaded artifact `hla-mermaid-rendered-759` (ID `17327260182`).
 - The two workflows associated with the exact current head are terminal SUCCESS. Dedicated P07-E corpus generation and P07-E validator/self-tests also remain SUCCESS on their respective exact heads as recorded above.
 - PR #42 remains Draft/Open/Unmerged; no merge or deployment was performed.
+
+
+## 2026-12-20 — P-07.5 Q01–Q18 bound to full synthetic corpus
+
+**HLA global stage:** Stage 3 of 16 — Data Model, In Progress.  
+**Current track:** P-07.5 — Unified Evidence Closure & Physical Model Re-Audit.
+
+### Done
+- Preserved all Q01–Q18 logical expected IDs, requests, families, languages, principals and assertions.
+- Added positional `expected_corpus_ids` bindings to 22 unique stable record IDs across the approved full corpus. Repeated logical IDs map consistently; each unique corpus ID maps to one logical ID.
+- Added `tests/p07e_readiness/validate_corpus_bindings.py`: streams the complete generated JSONL.GZ, scans all records, verifies every mapped ID occurs exactly once and belongs to its expected dataset namespace, and emits a machine-readable report.
+- Extended `validate_contract.py` and `test_contract.py` to enforce mapping cardinality, ID namespace, one-to-one uniqueness and repeated-key consistency.
+- Updated the P-07-E corpus workflow to run full-corpus binding validation and upload the binding report with the corpus and realized-distribution manifest.
+- Updated the P07-E profile specification, final campaign readiness manifest, OD/workstream closure record and machine-readable fixture manifest.
+
+### Files
+- `tests/p07e_readiness/fixtures/query_catalog.json`
+- `tests/p07e_readiness/validate_corpus_bindings.py`
+- `tests/p07e_readiness/validate_contract.py`
+- `tests/p07e_readiness/test_contract.py`
+- `.github/workflows/package-05-growth-corpus.yml`
+- `tests/p07e_readiness/fixtures/fixture_manifest.json`
+- `docs/data-model/p07-workload/P07E_SYNTHETIC_VALIDATION_PROFILE_V1.md`
+- `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+
+### Commits and checks
+- Current PR #42 head: `d15d9844f222f96c2fdb97b33007ee1d04aaf2f1`.
+- Full corpus + Q01–Q18 binding validator [run 50531589317](https://github.com/shubinlabs/human-life-architecture/actions/runs/50531589317): SUCCESS on exact head `73c5a434bfb89a2a3c90580f14f6063e4f10c9ee`.
+- 1,460,000 records scanned; 18 cases; 22 unique logical IDs; 22 unique stable corpus IDs found exactly once in the expected dataset.
+- Canonical logical-to-corpus mapping SHA-256: `6010ef3b0b61e7d3ed58c43d739e5b5e522030a47e29a23d9cee8ef17450b244`.
+- Artifact [17326838451](https://github.com/shubinlabs/human-life-architecture/actions/runs/50531589317/artifacts/17326838451), digest `sha256:1175f9a05121e8252982bb15b12b7374b440f02703c487a96c1d131d1a65b9df`.
+- Latest readiness self-test [50531717974](https://github.com/shubinlabs/human-life-architecture/actions/runs/50531717974): SUCCESS on exact current head `d15d9844f222f96c2fdb97b33007ee1d04aaf2f1`.
+- Package 2 [50531717979](https://github.com/shubinlabs/human-life-architecture/actions/runs/50531717979): SUCCESS on exact current head.
+- Mermaid validation [50531718077](https://github.com/shubinlabs/human-life-architecture/actions/runs/50531718077): SUCCESS on exact current head; ER registry coverage and fenced Mermaid rendering passed.
+
+### Decisions and boundaries
+- Corpus IDs are stable identity anchors only. They do not claim semantic equivalence, candidate search results, relevance labels or query ranking.
+- Q01–Q18 logical IDs and request semantics were not changed.
+- R-07 remains PARTIAL until executable candidate query semantics and behavior are defined/tested. R-08 remains OPEN.
+- Readiness remains 5 PASS / 7 PARTIAL / 5 OPEN / 3 NOT EVALUABLE.
+- No candidate engine was loaded; no candidate parity, performance, concurrency or expanded campaign was run.
+- Revision-007 remains FROZEN / UNCHANGED. No production DDL, migrations, IAM/RLS, provisioning or physical-model acceptance.
+- PR #42 remains Draft/Open/Unmerged; no merge or deployment.
+
+### Next step
+Freeze the separate WS-B workload contract: request/read-write mix, lifecycle transition rates and phase schedule. Keep candidate loading and engine-backed campaign execution out of scope until separately authorized.
