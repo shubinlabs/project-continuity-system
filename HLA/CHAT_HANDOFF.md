@@ -1138,3 +1138,20 @@ Readiness remains R-10 OPEN, R-16 PARTIAL and R-17 OPEN. P07-G04 remains OPEN; P
 
 ### Next step
 Resolve remaining extension/plugin/client/runtime pins and physical runner/resource ceilings; continue documentary and synthetic-only validation without provisioning or engine-backed execution.
+
+
+## 2026-12-20 — HLA Mermaid validation completed successfully
+
+### Done
+- HLA Mermaid validation workflow #807 completed with conclusion SUCCESS on exact commit `8c1ac5845e9771511656750855c44109833e5545`.
+- Workflow run: https://github.com/shubinlabs/human-life-architecture/actions/runs/50538349983
+- This confirms the Mermaid validation workflow only; it does not close unrelated readiness gates.
+
+### Decisions and boundaries
+- R-10 remains OPEN; R-16 PARTIAL; R-17 OPEN.
+- P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- PR #68 remains Draft / Open / Unmerged at last verified state.
+- No provisioning, image pull for candidate setup, candidate loading, engine-backed tests or campaign start authorized/performed.
+
+### Next step
+Prepare owner-reviewable exact runtime/driver/client and PostgreSQL extension / OpenSearch plugin choices from official compatibility evidence; do not pin unresolved choices or provision engines without explicit owner approval.
