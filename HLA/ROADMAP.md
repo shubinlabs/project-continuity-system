@@ -1115,3 +1115,40 @@ No candidate provisioning/loading, engine-backed benchmark, production backup/re
 
 ### Next step
 Resolve the owner decisions above, then validate the manifests and evidence-custody/recovery contracts with synthetic-only checks. Do not provision or start candidates.
+
+## 2026-12-20 — WS-C owner decision: disposable engine-version baseline
+
+### Done
+- Owner approved PostgreSQL 17 and OpenSearch 2.19.1 as the engine-version baseline for disposable synthetic validation only.
+- Updated the WS-C candidate/environment manifests, P07-E final campaign manifest and OD/workstream closure record on HLA branch `stage-03/p07-wsc-wse-contracts-v1`.
+- Reclassified the two engine versions from PROPOSED to OWNER-APPROVED DISPOSABLE SYNTHETIC-VALIDATION BASELINE.
+- Recorded the decision on Draft PR #68.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+
+### Commits and checks
+- WS-C manifest commit: `8cedb490a1e14cba593d60f247e7f0a66dd4ed03`
+- Campaign manifest commit: `b388f45590db8ec3a161f7ec997921538e0e661d`
+- OD/workstream closure record commit: `5ef4fc2e9bb5aab0ecfc4f80cc1794949056cb3e`
+- PR #68: https://github.com/shubinlabs/human-life-architecture/pull/68 — Draft / Open / Unmerged.
+- PR comment added to record the owner decision. No CI success is claimed by this documentation update.
+
+### Decisions and boundaries
+- Approved only for disposable synthetic validation: PostgreSQL 17 and OpenSearch 2.19.1.
+- Exact immutable image references/digests remain OWNER REQUIRED.
+- PostgreSQL extensions/versions, OpenSearch plugins/versions, and per-candidate runtime/driver/client versions remain OWNER REQUIRED until manifests are refined.
+- R-10 remains OPEN; readiness remains 6 PASS / 7 PARTIAL / 4 OPEN / 3 NOT EVALUABLE.
+- No provisioning, candidate loading, engine-backed tests, campaign start, final architecture selection, production DDL/migrations/IAM/RLS or Revision-007 change.
+- P07-G04 remains OPEN; P07-G10 remains NOT PASSED.
+
+### Open issues
+- Immutable image pins and exact extension/plugin/client/runtime versions.
+- Candidate topology and connection/pool limits.
+- Runner comparability and resource/cost ceilings.
+- Remaining WS-E recovery/retention/evidence-custody owner decisions.
+
+### Next step
+Continue WS-C owner decisions with candidate topology and connection/pool comparability; keep all engine execution and provisioning disabled.
