@@ -975,3 +975,41 @@ Bind Q01–Q18 known-answer groups to stable full-corpus IDs and extend structur
 
 ### Next step
 Freeze the separate WS-B workload contract: request/read-write mix, lifecycle transition rates and phase schedule. Keep candidate loading and engine-backed campaign execution out of scope until separately authorized.
+
+
+## HLA editorial work — article 1.3 and writing standard (2026-12-20)
+
+### Done
+- Derived and committed the editorial standard for HLA long-form articles from the accepted style of article 1.2, version 0.4.0.
+- Wrote article 1.3, **«Основные подходы к пониманию человека»**, version 0.1.0. The article compares naturalistic, rational, social, cultural-symbolic and freedom/responsibility approaches, returns to a common life situation, and distinguishes the value and limits of each perspective.
+- Added the article's canonical Markdown source, HTML reader projection and version manifest.
+- Integrated article 1.3 into the site: home cards, chapter contents, reader page, previous/next navigation, direct URL and reading progress.
+- Corrected the catalogue label for article 1.2 to version 0.4.0. Existing article 1.2 version archives were not modified.
+
+### Files
+- HLA repo: `docs/editorial/HLA-ARTICLE-WRITING-STANDARD.md`
+- HLA repo: `prototype/v0.6.1/content/books/01-philosophy/part-01/chapter-01/01-03-main-approaches-to-understanding-human.md`
+- HLA repo: `prototype/v0.6.1/content/books/01-philosophy/part-01/chapter-01/article-01-03.versions.json`
+- HLA repo: `prototype/v0.6.1/src/data/article-01-03.js`
+- HLA repo: `prototype/v0.6.1/src/data/content.js`, `prototype/v0.6.1/src/app.js`, `prototype/v0.6.1/src/ui/renderers.js`
+
+### Commits and checks
+- PR #66: https://github.com/shubinlabs/human-life-architecture/pull/66 — merged.
+- Merge commit: `242ef0756a98a40def74f7c59810860a4cbbb618`.
+- GitHub Pages deployment run 50531910299: IN_PROGRESS at handoff time.
+- HLA evidence workflow run 50531910350: IN_PROGRESS at handoff time.
+- Merge is confirmed; public deployment and browser-level rendering of article 1.3 are not yet confirmed. Do not claim the live site is updated until the deployment run succeeds and the direct URL is checked.
+
+### Decisions
+- Article 1.3 is a first editorial draft (0.1.0), not an expert-reviewed final publication.
+- The article's canonical Markdown and reader HTML projection must remain synchronized; the current projection is a compact rendering of the article and needs a content-parity check in the next editorial pass.
+- Article 1.2 remains on version 0.4.0; its prior immutable archives remain intact.
+- Editorial standard is reusable guidance, not a rigid article template.
+
+### Open issues
+- Confirm Pages deployment and open `https://shubinlabs.github.io/human-life-architecture/?article=01-03` in the deployed site.
+- Verify reader UI, direct link, chapter/home entry points, next/previous navigation and progress tracking.
+- Check Markdown/HTML content parity; refine bibliography and source-to-claim matching before treating article 1.3 as final.
+
+### Next step
+Wait for run 50531910299 to complete, then verify the live article URL and fix any reader/projection discrepancy before marking the publication complete.
