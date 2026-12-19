@@ -588,3 +588,10 @@ The branch updates current audit/report references and summary counts only. Bran
 - **Execution boundary:** expanded profile/campaign is not execution-ready until all mandatory inputs are frozen or explicitly dispositioned and the owner separately authorizes the campaign start. No expanded benchmark was run. Revision-007 remains frozen and unchanged. No production DDL/schema/migrations/ORM, production IAM/RLS, provisioning/deployment, engine selection or PR #42 merge. P07-G04 OPEN; P07-G10 NOT PASSED; P-07 closure not complete.
 - **Checks:** HLA profile and protocol commits returned successfully from GitHub write operations. Read-back, PCS updates and final CI/status reconciliation are still required before claiming completion.
 - **Next:** complete read-back verification of the profile, protocol and PCS records; retain the execution hold until a separate explicit start authorization.
+
+
+### P07-E profile read-back and CI status
+- Read-back verified the execution profile on HLA branch: file blob `ffc844e45e427696256acaa96a6b6bcf42319aaf`; protocol link/approval record blob `b0497b7a285e494e5b07c750ba1638e3ff87d5b7`. PCS handoff and roadmap updates were also read back successfully (handoff commit `974a4210d61d1564c5c566714188f2711be98c51`; roadmap commit `1e200f324aa34e67d54226588ce66bd8479a915a`; latest read-back blob IDs are recorded by GitHub).
+- Workflow lookup for profile commit `54e9bcb4d2c4d391360fca24286253e495639809`: Package 2 IAM run `50524135810` SUCCESS; Mermaid run `50524135797` CANCELLED. Combined status reported no status checks.
+- Workflow lookup for protocol commit `c0265777827ace810956185ced624a0a6ea1a2e2`: Package 2 IAM run `50524148302` SUCCESS; Mermaid run `50524148252` IN_PROGRESS; Package 5 approved synthetic growth profile run `50524148248` IN_PROGRESS. These are workflow checks; the Package 5 workflow is not the P07-E three-candidate expanded campaign. No P07-E benchmark run was started. Combined status reported no status checks.
+- CI is **not fully green / not fully terminal** for the protocol commit at this read-back. No claim of full CI success. PR #42 read-back: Open, `merged=false`.
