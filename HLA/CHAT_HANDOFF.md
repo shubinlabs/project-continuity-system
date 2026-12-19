@@ -1155,3 +1155,33 @@ Resolve remaining extension/plugin/client/runtime pins and physical runner/resou
 
 ### Next step
 Prepare owner-reviewable exact runtime/driver/client and PostgreSQL extension / OpenSearch plugin choices from official compatibility evidence; do not pin unresolved choices or provision engines without explicit owner approval.
+
+
+## 2026-12-20 — WS-C runtime/driver/extension profile approved
+
+### Done
+- Owner explicitly approved the following exact pins/policies for disposable synthetic validation only:
+  - Python runtime `3.13.18`.
+  - PostgreSQL driver `psycopg==3.3.10`.
+  - PostgreSQL pool `psycopg_pool==3.3.4`.
+  - OpenSearch client `opensearch-py==3.2.0`.
+  - No additional PostgreSQL extensions; PostgreSQL 17 built-in capabilities only (no `pg_trgm` or other extension approved).
+  - No separately added OpenSearch plugins; use the pinned OpenSearch 2.19.1 distribution as selected.
+- Recorded this decision in the WS-C candidate/environment manifest, P07-E final campaign manifest, and OD/workstream closure record on `stage-03/p07-wsc-wse-contracts-v1`.
+- Updated PR #68 description with all owner-approved pins and boundaries.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+- PR: https://github.com/shubinlabs/human-life-architecture/pull/68
+
+### Checks / boundaries
+- The three HLA documents were updated on the existing PR branch; PR #68 remains Draft / Open / Unmerged.
+- This approval does not demonstrate wheel availability, dependency compatibility, transitive dependency lock resolution, or completed runtime tests. A reproducible lock artifact and compatibility evidence remain pending.
+- No image pulling, provisioning, container creation, engine installation/run, candidate loading, engine-backed tests, benchmark execution or campaign start is authorized/performed.
+- Physical runner/topology details, numeric CPU/memory/storage/network/time/spend ceilings, additional direct dependency pins and WS-E owner decisions remain unresolved.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Resolve physical runner/topology and numeric resource/time/spend ceilings, then create a reproducible transitive dependency lock and verify compatibility without provisioning or running engines.
