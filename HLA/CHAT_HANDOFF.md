@@ -929,3 +929,44 @@ Wait for run 50531910299 to complete, then verify the live article URL and fix a
 - HLA evidence workflow [50531910350](https://github.com/shubinlabs/human-life-architecture/actions/runs/50531910350): SUCCESS on the same merge commit.
 - The canonical files and reader integration are present on `main`. The live URL is `https://shubinlabs.github.io/human-life-architecture/?article=01-03`.
 - Direct browser rendering could not be independently inspected in this execution; deployment success is confirmed, visual QA remains open.
+
+
+## 2026-12-20 — P-07.5 WS-B Workload Contract v1.0.0 approved and implemented
+
+**Global stage:** Stage 3 of 16 — Data Model, In Progress.  
+**Current track:** P-07.5 — Unified Evidence Closure & Physical Model Re-Audit.
+
+### Done
+- Owner approved 90% read / 10% write operation mix and all ten operation-family shares.
+- Owner approved lifecycle transitions: Active→Retired 60%, Active→Merged 20%, Retired→Active 15%, Retired→Merged 5%, over a separate deterministic 10,000-event overlay. Initial Synthetic Validation Profile v1.0 lifecycle distribution remains Active 70% / Retired 20% / Merged 10%; Merged is terminal.
+- Owner approved ordered phases P0–P8 with durations open. Existing targets remain 100 sustained / 500 burst and five cold / five warm repeats.
+- Clarified that the 10,000 lifecycle overlay is a separate fixture/state-transition validation input, not additional request traffic and not part of the 100% operation-mix denominator.
+- Added normative contract and machine-readable fixture; extended structural validator and unit tests; updated final campaign manifest and OD/workstream closure record.
+- R-08 moved OPEN→PASS for its defined workload-mix/lifecycle/phase-semantics scope. R-09 remains PARTIAL because phase durations, ramp/arrival model, hold intervals and cache procedure remain open.
+
+### Files
+- HLA: `docs/data-model/p07-workload/P07E_WSB_WORKLOAD_CONTRACT_V1.md`
+- HLA: `tests/p07e_readiness/fixtures/workload_contract.json`
+- HLA: `tests/p07e_readiness/validate_contract.py`
+- HLA: `tests/p07e_readiness/test_contract.py`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+
+### Commits and checks
+- HLA branch: `stage-03/p07-wsb-workload-contract-v1`
+- HLA head: `d58928dc0f484f3cea5ea58561d91fabfeb579e4`
+- Draft PR #67: https://github.com/shubinlabs/human-life-architecture/pull/67 — stacked on the P-07 integrated-closure branch; Open / Draft / Unmerged.
+- Readiness self-test run [50532716010](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532716010): IN PROGRESS at checkpoint.
+- Mermaid validation run [50532698211](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532698211): IN PROGRESS at checkpoint.
+- Do not claim tests passed until terminal results and exact-head checks are read back.
+
+### Decisions and boundaries
+- Synthetic Validation Profile v1.0 and Revision-007 remain unchanged.
+- No candidate engine loaded; no engine-backed benchmark or P07-E campaign started.
+- No production DDL/migrations/IAM/RLS, provisioning, physical-model acceptance or engine selection.
+- P07-G04 remains OPEN; P07-G10 remains NOT PASSED.
+- Current readiness target after R-08 update: 6 PASS / 6 PARTIAL / 5 OPEN / 3 NOT EVALUABLE, subject to CI/readiness read-back.
+- PR #67 must not be merged without explicit owner approval; PR #42 remains unmerged.
+
+### Next step
+Verify terminal CI on PR #67 exact head and read back the machine contract/validator. Then proceed with WS-C and WS-E, preserving open R-09 inputs and all campaign authorization boundaries.
