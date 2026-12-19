@@ -582,3 +582,11 @@ PR CI #253 is SUCCESS. GitHub Pages deployment #11 is SUCCESS and reports https:
 | Merge commit | VERIFIED | `1fc505a7ba3340b75a92807709cce9c92aa83fb1` on `mvp/bootstrap`. |
 | Post-merge Application Tests | IN PROGRESS at update | https://github.com/shubinlabs/ai-mastery-system/actions/runs/50432156841 |
 | GitHub Pages deployment | QUEUED at update | https://github.com/shubinlabs/ai-mastery-system/actions/runs/50432156907 |
+
+
+## 2026-12-20 — Common collaboration standard adopted
+
+- The owner approved Personal Collaboration Protocol (PCP) 1.0.0 as the common working standard for HLA, AMS, FREE MAX and all future projects.
+- Canonical standard: `protocol/PERSONAL_COLLABORATION_PROTOCOL_1.0.0.md` in `shubinlabs/project-continuity-system`.
+- PCP governs task execution modes, context recovery, autonomy and approval boundaries, evidence discipline, GitHub workflow, read-back verification, concise reporting and MVP-first scope control. It does not override AMS-specific scope, stage gates, architecture decisions or merge approvals.
+- This is a collaboration-process decision only. It does not reopen AMS Stage 01 or change the current AI Academy / AMS task scope.
