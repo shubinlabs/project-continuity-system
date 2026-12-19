@@ -91,6 +91,18 @@
 - Next: run the Russian-language Local Web Edition on the owner's Mac and complete a browser/manual acceptance check, specifically verifying the Groq answer length and readability after the 2,048-token configuration change. Do not claim local Mac validation until the owner runs it or a local environment is connected.
 - After local acceptance, refine any usability defects, then prepare the compatible static Public Edition for GitHub Pages.
 
+
+## Latest change — automatic cloud generation (2026-12-20)
+
+- Removed the per-request cloud permission checkbox from the Local Web Edition composer.
+- The web backend now sets `allow_cloud=True` automatically for configured cloud providers. This behavior applies to the Local Web Edition web path.
+- The composer keeps a persistent disclosure that prompts are automatically sent to the configured cloud AI provider (Groq) and warns against submitting confidential data.
+- Updated `freemax/web.py`, `freemax/static/index.html`, `tests/test_web.py`, and `docs/08_LOCAL_WEB_EDITION.md`.
+- Latest branch head: `fb6eac9d09cfc406d51bbb8656ee3865935163b7`; PR #2 remains Draft/Open/Unmerged. No merge or deployment.
+- GitHub Actions run [50540232530](https://github.com/shubinlabs/free-max-system/actions/runs/50540232530): Python 3.12 PASS, Python 3.14 PASS (2/2).
+- No live Groq call or API quota was used. Manual browser acceptance on the owner's Mac remains pending.
+- Next step: run the updated Local Web Edition on Mac and visually confirm the composer layout and automatic Groq response flow.
+
 ## Common working standard
 
 The owner approved Personal Collaboration Protocol (PCP) 1.0.0 on 2026-12-20 for HLA, AMS, FREE MAX and all future projects.
