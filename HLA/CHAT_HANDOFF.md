@@ -1305,16 +1305,16 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 
 ### Commits
 - Runtime audit workflow final: `989334aca37c3ecc731e96627faa441f4cce982a`.
-- Runtime parity audit: `4cccc2304f830116f41e4eef0532daa0220ccd93`.
-- WS-C manifest + topology proposal: `0343b684a9b0d8113377be8841f9ec76283bd612`; subsequent manifest evidence update: `d55092d8250af8660ea04b2754b16f46f159e601`.
-- Campaign manifest: `b39db7e840355ea92ca41c3c99c4a9cf1fcb887b`.
-- OD/closure record: `85e513e420fd52cd38a4d82aaefba721b0bb8f3c`.
-- HLA PR #68 remains Draft / Open / Unmerged; latest head at this checkpoint: `85e513e420fd52cd38a4d82aaefba721b0bb8f3c`.
+- Runtime parity audit: `66241c768953270d7d79179ce3fbc8aba8f792e4`.
+- WS-C manifest + topology proposal: `5da1be0dbf997729dc742d89c38086094b98c1ee`; subsequent manifest evidence update: `5da1be0dbf997729dc742d89c38086094b98c1ee`.
+- Campaign manifest: `39a64d78c3b1794a3822fcd9d2f6a72212438353`.
+- OD/closure record: `a90da8627f1d31158865b13249c2f686e070e3db`.
+- HLA PR #68 remains Draft / Open / Unmerged; latest head at this checkpoint: `a90da8627f1d31158865b13249c2f686e070e3db`.
 
 ### Checks / boundaries
 - Runtime audit run #15 SUCCESS; exact index/child digests and package checksum/metadata verified. No image layers were pulled; no package installed.
 - Prior Python dependency lock and ARM64 module import/libpq smoke checks remain successful (runs 50538794527 and 50539148955).
-- Mermaid validation for the latest HLA head `85e513e420fd52cd38a4d82aaefba721b0bb8f3c` was pending at last check; do not report it as passed until its terminal result is read.
+- Mermaid validation for the latest HLA head `a90da8627f1d31158865b13249c2f686e070e3db` was pending at last check; do not report it as passed until its terminal result is read.
 - No derived runtime image was built; final derived image digest remains UNKNOWN.
 - No containers/engines were started, no candidate data loaded, no benchmark/campaign run, and no provisioning authorized.
 
