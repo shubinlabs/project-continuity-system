@@ -770,3 +770,12 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - Follow-up lookup confirms protocol commit `c0265777827ace810956185ced624a0a6ea1a2e2` has three terminal successful workflows: Mermaid validation `50524148252`, Package 2 IAM deny/SoD hardening `50524148302`, and Package 5 approved synthetic growth profile `50524148248` (all SUCCESS).
 - Package 5 is not the P07-E three-candidate expanded benchmark. No P07-E expanded benchmark was run. Combined status endpoint returned no status checks. The separate profile commit's Mermaid run `50524135797` was CANCELLED; Package 2 IAM run `50524135810` SUCCESS.
 - Execution hold and all protected boundaries remain unchanged; PR #42 Open/unmerged, P07-G04 OPEN, P07-G10 NOT PASSED.
+
+
+## 2026-12-19 — P07-E campaign manifest / readiness gate
+
+- Consolidated the approved P07-E campaign into `P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md` (HLA commit `27da93260172f62d979fb4a9b6ff9dfb47b6e3e8`) and linked it from the P-07 protocol (commit `a695c5611e10d279d071a794cfe6eb57df454ca6`).
+- The manifest pins normative source commits and content hashes, documents existing approved synthetic growth corpus/ACL evidence, distinguishes it from the unexecuted P07-E three-candidate campaign, and includes a complete evidence-backed readiness checklist plus campaign/run manifest template.
+- Readiness is **4 PASS / 5 PARTIAL / 11 OPEN**. Execution is not authorized or ready. Remaining blockers include the concrete query catalogue, shared fixture/parity contract, candidate configs, authoritative ACL contract, freshness/relevance dispositions, recovery and retention, comparable environment, resource/cost limits, durable evidence store, integrated harness/self-test, and exact profile approval.
+- Existing approved 100/500 concurrency and five cold/warm repeats are intended engine-backed targets only; no evidence claims these were exercised. Package 5 synthetic checks do not count as P07-E benchmark execution.
+- Preserve revision-007 unchanged; no expanded run, production DDL/migrations/IAM/RLS, provisioning/deployment, engine selection or PR #42 merge. P07-G04 OPEN; P07-G10 NOT PASSED. Next: close owner-controlled readiness inputs, then request one explicit start authorization for the whole campaign.
