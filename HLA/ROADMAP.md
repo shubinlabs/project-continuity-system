@@ -705,3 +705,13 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - Merged PR #34 using a merge commit. GitHub returned merged=true; PR read-back is closed/merged. Merge commit and new HLA main SHA: `d2430be797f45b726b2e79fa1d25bab49400650f`.
 - Added `docs/data-model/P07_OWNER_LEGAL_INPUTS_THREE_STREAMS.md` v1.0.0 to HLA main. The document separates Package 2 module-owner contracts (23 fields), Package 5 product/architecture workload approval, and Package 6 data-owner facts plus separate qualified legal counsel review. It is a consultation package; no external requests were sent and no owner/legal decisions are implied.
 - PR #29 remains untouched and Open/unmerged. Stage 3 remains In Progress; physical audit NOT PASSED; no P-07 gate closed; no production DDL/ORM/migrations/provisioning authorized. PR #34 merge does not complete Packages 2/5/6 or Stage 3.
+
+
+## 2026-12-19 — Editorial quality and versioning package (GitLab prototype)
+
+- Merged GitLab MR !3 in pavel-shubin/human-life-architecture (project ID 90418919), merge commit f66a58fea9953b99b1eff3f6dbe0b0cea90ea4e7.
+- Article 1.2 0.3.0 is a 4.3k-word editorial draft; the former 0.2.0 source and UI projection are archived and preserved. Added editorial standard 1.1.0, versioning standard 1.0.0, version manifest and a reader version selector with stable query URLs.
+- The static prototype stores reading position per article-version pair in localStorage; no cross-device/account sync. Comparison of revisions is deferred.
+- 0.3.0 is not marked as expert-reviewed or finally published. published_version=null; preview defaults to 0.3.0 with an explicit draft warning. 0.2.0 is archived-experimental because public deployment was not verified.
+- Post-merge read-back passed for key files and version metadata; TOC IDs match generated HTML. CI validation job was added, but both MR and main pipelines failed before creating jobs (identity-verification gate); JavaScript CI checks and GitLab Pages deployment are unverified.
+- Next: complete bibliography/source checks, resolve GitLab identity verification, rerun CI and verify Pages; then generalize version manifests/selector to the entire article catalogue and plan authenticated server-side progress.
