@@ -681,3 +681,53 @@ The branch updates current audit/report references and summary counts only. Bran
 - Linked bundle from final campaign manifest (commit `6fe8b0f48f27c6039be2dc8511c217c12cb918cb`) and protocol (commit `e37b55ffcbb809ccab102aa2a5f7cf1427fffcd6`). Current readiness remains 5 PASS / 4 PARTIAL / 11 OPEN; bundle preparation does not promote checklist rows.
 - Next: resolve the consolidated OD-01–OD-08 batch in one owner response; then execute approved documentary and synthetic-only self-test tasks together and update the existing manifest. Campaign start remains separately authorized only after readiness closure.
 - Guardrails: no P07-E expanded benchmark, no revision-007 changes, no production DDL/migrations/IAM/RLS, no provisioning/deployment, no engine selection, PR #42 remains Open/Unmerged; P07-G04 OPEN; P07-G10 NOT PASSED.
+
+
+## 2026-12-19 — Статья 1.2: полная перепись редакции 0.3.0 → 0.4.0
+
+### done
+- По обратной связи пользователя редакция 0.3.0 признана неудачной по стилю и не стала основой для косметической правки. Статья 1.2 полностью написана заново: связное повествование начинается с истории потери работы и последовательно показывает, как биология, психология, социальные науки, история/антропология и философия отвечают на разные вопросы об одном человеке.
+- Убрана каталожная подача дисциплин; авторские концепции раскрываются через конкретные исследовательские идеи и границы их применимости.
+- Подготовлена редакция 0.4.0 (~2 844 слова; ориентир чтения — 24 минуты).
+- Редакция 0.3.0 побайтно сохранена в архиве; редакция 0.2.0 также не изменялась. Добавлена HTML-проекция 0.3.0; reader теперь поддерживает три версии 0.2.0 / 0.3.0 / 0.4.0 с раздельным прогрессом и прямыми URL.
+- Изменены manifest, HTML-проекция 0.4.0, renderer, URL allowlist и version validator.
+
+### files
+- `prototype/v0.6.1/content/books/01-philosophy/part-01/chapter-01/01-02-scientific-and-philosophical-knowledge.md` — новая редакция 0.4.0.
+- `.../chapter-01/versions/0.3.0.md` — неизменённый архив редакции 0.3.0.
+- `.../chapter-01/versions/0.2.0.md` — ранее сохранённый архив 0.2.0, без изменений.
+- `.../chapter-01/article-01-02.versions.json` — manifest трёх редакций.
+- `prototype/v0.6.1/src/data/article-01-02.js`, `article-01-02-v0-3.js` — HTML-проекции 0.4.0 и архивной 0.3.0; проекция 0.2.0 не менялась.
+- `prototype/v0.6.1/src/ui/renderers.js`, `src/app.js` — выбор трёх редакций, соответствующие оглавления, статусы и прямой URL.
+- `prototype/v0.6.1/scripts/validate_article_versions.mjs` — проверки manifest, архивов, HTML-якорей, author links и version routing.
+
+### commits
+- HLA PR #63: https://github.com/shubinlabs/human-life-architecture/pull/63 — squash-merged.
+- HLA merge commit: `1672e378c29c1399774200cef8ab5c4e5737e061`.
+- PR head: `607d425f3f6f7a611f353718bc86f82f3aa02af0`.
+
+### checks
+- Article version validation on PR #50526613024 — SUCCESS.
+- Mermaid validation on PR #50526613030 — SUCCESS.
+- Article version validation on main #50526722594 — SUCCESS.
+- HLA Mermaid validation on main #50526722582 — SUCCESS.
+- HLA evidence checks on main #50526722567 — SUCCESS.
+- GitHub Pages deployment #50526722564 — SUCCESS.
+- Automated version validator read back all three Markdown/HTML versions and verified heading anchors, manifest states, reader routing and version-scoped progress.
+- GitHub Pages workflow confirms deployment. Direct browser/visual inspection of the rendered page was not completed in this environment.
+
+### decisions
+- 0.4.0 remains `editorial-draft`; no expert review is claimed.
+- `published_version=null`; `reader_default_version=0.2.0`. The established public/default reader edition is not silently replaced.
+- Preview: https://shubinlabs.github.io/human-life-architecture/?article=01-02&version=0.4.0
+- Archived 0.3.0: https://shubinlabs.github.io/human-life-architecture/?article=01-02&version=0.3.0
+- Archived 0.2.0: https://shubinlabs.github.io/human-life-architecture/?article=01-02&version=0.2.0
+
+### open issues
+- User must read and evaluate 0.4.0 for naturalness, depth, accuracy and interest; no assumption of acceptance is made.
+- Bibliographic links and each source-to-claim correspondence still need a separate final fact-check; no independent subject-matter expert review has been performed.
+- Direct visual/browser inspection of the published preview was not completed.
+- Cross-device reading sync and catalogue-wide versioning remain outside this article-specific change.
+
+### next step
+- User reads the 0.4.0 preview and gives editorial feedback. Keep it as a draft until explicitly accepted; only then consider switching `published_version` / `reader_default_version` and assigning a publication date.
