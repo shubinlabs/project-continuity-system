@@ -715,3 +715,5 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - 0.3.0 is not marked as expert-reviewed or finally published. published_version=null; preview defaults to 0.3.0 with an explicit draft warning. 0.2.0 is archived-experimental because public deployment was not verified.
 - Post-merge read-back passed for key files and version metadata; TOC IDs match generated HTML. CI validation job was added, but both MR and main pipelines failed before creating jobs (identity-verification gate); JavaScript CI checks and GitLab Pages deployment are unverified.
 - Next: complete bibliography/source checks, resolve GitLab identity verification, rerun CI and verify Pages; then generalize version manifests/selector to the entire article catalogue and plan authenticated server-side progress.
+
+- **Metadata follow-up:** GitLab MR !4 also merged (`fb4338dc6878f4ef8f7468e3332a05010e489306`); read-back confirms the 0.3.0 manifest path points to the canonical Markdown source and has a stable preview URL. The latest main pipeline still failed before jobs were created; CI/Pages remain unverified.
