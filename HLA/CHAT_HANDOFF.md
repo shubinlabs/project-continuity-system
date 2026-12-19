@@ -1114,3 +1114,27 @@ Readiness remains R-10 OPEN, R-16 PARTIAL and R-17 OPEN. P07-G04 remains OPEN; P
 - Canonical standard: `protocol/PERSONAL_COLLABORATION_PROTOCOL_1.0.0.md` in `shubinlabs/project-continuity-system`.
 - PCP governs task execution modes, context recovery, autonomy and approval boundaries, evidence discipline, GitHub workflow, read-back verification, concise reporting and MVP-first scope control. It does not override HLA-specific gates or approvals.
 - This is a collaboration-process decision only. It does not alter HLA stage, P-07.5 scope, readiness, PR states, or any technical architecture decision.
+
+
+## 2026-12-20 — WS-C immutable ARM64 image digests approved
+
+### Done
+- Owner explicitly approved exact platform-specific image manifest digests for PostgreSQL 17 and OpenSearch 2.19.1, limited to disposable synthetic validation.
+- PostgreSQL 17: `docker.io/library/postgres:17@sha256:25d7ddff033c235c4b4e88271cbb401ad75d2fc90a9cc5f8a1d65c6421bc7ab7`, platform `linux/arm64/v8`; digest was supplied from the owner's Docker Buildx manifest inspection.
+- OpenSearch 2.19.1: `docker.io/opensearchproject/opensearch:2.19.1@sha256:a270ae3fadaed7b93ecbc4d1ae6538b51d77ff4528bc3517115583849430fdf4`, platform `linux/arm64`; official platform child digest had been verified earlier.
+- Recorded both immutable references in the WS-C candidate/environment manifest, P07-E final campaign manifest and OD/workstream closure record on HLA branch `stage-03/p07-wsc-wse-contracts-v1`.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+
+### Decisions and boundaries
+- Both pins are approved only for disposable synthetic validation and only for the stated ARM64 platform.
+- This is not authorization to pull/provision images, create containers, load candidates, run engine-backed tests, benchmark, or start P07-E.
+- PostgreSQL extensions, OpenSearch plugins, runtime/driver/client versions, physical topology, numeric resource/time/spend ceilings and WS-E owner decisions remain unresolved.
+- R-10 remains OPEN; R-16 PARTIAL; R-17 OPEN. Readiness remains 6 PASS / 7 PARTIAL / 4 NOT EVALUABLE. P07-G04 OPEN; P07-G10 NOT PASSED. Revision-007 FROZEN / UNCHANGED.
+- No candidate engine or final architecture is selected.
+
+### Next step
+Resolve remaining extension/plugin/client/runtime pins and physical runner/resource ceilings; continue documentary and synthetic-only validation without provisioning or engine-backed execution.
