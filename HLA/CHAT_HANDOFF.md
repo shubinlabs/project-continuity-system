@@ -601,3 +601,12 @@ The branch updates current audit/report references and summary counts only. Bran
 - Follow-up workflow lookup for protocol commit `c0265777827ace810956185ced624a0a6ea1a2e2` confirms all three runs completed successfully: Mermaid validation `50524148252` SUCCESS; Package 2 IAM deny/SoD hardening `50524148302` SUCCESS; Package 5 approved synthetic growth profile `50524148248` SUCCESS.
 - The Package 5 workflow is the separately approved synthetic growth-profile workflow, not the P07-E three-candidate expanded benchmark. No P07-E expanded benchmark was started. The protocol commit's observed workflow runs are terminal/success; combined commit status endpoint returned no status checks. Profile-commit Mermaid run `50524135797` remains CANCELLED, while its Package 2 IAM run `50524135810` succeeded.
 - HLA profile/protocol read-back, PCS read-back, and PR #42 Open/unmerged state are confirmed. This does not change the execution hold, revision-007 freeze, P07-G04 OPEN, or P07-G10 NOT PASSED.
+
+
+## 2026-12-19 — P07-E final campaign manifest and readiness
+
+- Created `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md` on HLA branch `stage-03/p07-integrated-closure-2026-12-19-v2` in commit `27da93260172f62d979fb4a9b6ff9dfb47b6e3e8`. Linked it from `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` in commit `a695c5611e10d279d071a794cfe6eb57df454ca6`.
+- Manifest pins P07-A/B/C/D/E and P07-E-EP source commits/content blob IDs, records the approved Package 5 synthetic baseline and its exact evidence boundaries, fixes the three evaluation candidates and campaign/evidence identity template.
+- Readiness: **4 PASS / 5 PARTIAL / 11 OPEN**. Open/partial items include concrete Q01–Q18 expected-result catalogue, integrated fixture/parity manifest, candidate revisions/configurations, authoritative ACL contract, `W_public`, relevance disposition, recovery/retention/RPO/RTO, comparable environment, resource/cost envelope, durable evidence retention, integrated harness/self-test, and separate approval of the exact execution profile.
+- Approved 100 sustained / 500 burst and five cold/warm repeats remain intended later engine-backed targets; no such load run is evidenced. Existing Package 5 synthetic corpus/ACL checks are not P07-E three-candidate benchmark results.
+- **No P07-E benchmark run was started.** Revision-007 unchanged. No production DDL/migrations/IAM/RLS, provisioning/deployment, engine selection or PR #42 merge. P07-G04 OPEN; P07-G10 NOT PASSED. Separate explicit campaign-start authorization remains mandatory after readiness closure.
