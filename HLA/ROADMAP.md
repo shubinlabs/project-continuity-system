@@ -758,3 +758,9 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - The profile records the three candidates, Q01–Q18 workload families, 65 fixed test IDs, gate ordering, evidence identity, and all mandatory TBD owner inputs. It deliberately does not invent fixture sizes, concurrency, repetitions, cache controls, ACL semantics, `W_public`, relevance thresholds, recovery targets, environment or resource budgets.
 - Package approval does not authorize expanded execution. Revision-007 is frozen; no expanded benchmark has been run. A separate explicit owner start authorization is required after readiness evidence is complete. No production DDL/migrations/IAM/RLS, provisioning/deployment, engine choice or PR #42 merge.
 - P07-G04 OPEN; P07-G10 NOT PASSED; P-07 closure incomplete. Verify HLA and PCS read-back before treating this checkpoint as complete.
+
+
+### Verification correction — P07-E profile
+- Read-back has now confirmed the profile, protocol link, and both PCS updates. HLA profile blob `ffc844e45e427696256acaa96a6b6bcf42319aaf`; protocol blob `b0497b7a285e494e5b07c750ba1638e3ff87d5b7`. PCS handoff and roadmap writes were read back.
+- Exact profile commit workflows: Package 2 IAM SUCCESS (`50524135810`); Mermaid CANCELLED (`50524135797`). Exact protocol commit workflows: Package 2 IAM SUCCESS (`50524148302`); Mermaid IN_PROGRESS (`50524148252`); Package 5 approved synthetic growth profile IN_PROGRESS (`50524148248`). The latter is not the P07-E expanded three-candidate campaign. No P07-E benchmark was run. Combined commit statuses contained no status checks; full CI is not green/terminal yet.
+- PR #42 remains Open/unmerged. P07-G04 OPEN; P07-G10 NOT PASSED. Execution hold remains in force until all entry inputs are frozen and separate explicit campaign-start authorization is given.
