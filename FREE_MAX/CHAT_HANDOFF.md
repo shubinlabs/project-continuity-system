@@ -1,6 +1,6 @@
 # FREE MAX — Chat Handoff
 
-**Continuity status:** Active handoff; current Provider Architecture checkpoint verified against GitHub on 2026-12-20.  
+**Continuity status:** Active handoff; Local Web Edition Russian interface update verified against GitHub on 2026-12-20.  
 **Common collaboration standard:** PCP 1.0.0 — APPROVED.  
 **Canonical source repository:** https://github.com/shubinlabs/free-max-system
 
@@ -17,6 +17,7 @@
 - Added per-request cloud consent (unchecked by default), localhost Host/Origin validation, request/task size limits, no prompt-body logging, and local environment-only provider credentials.
 - Added HTTP integration tests with an injected fake provider; no live API calls or provider quota were used.
 - Added Local Web Edition startup/security documentation and README quick-start.
+- Translated the Local Web Edition browser interface into Russian: page metadata, headings, task controls, cloud-consent text, provider status, route summaries, workflow guidance, verification notes, and user-facing errors. Provider/product names remain unchanged.
 - Closed the capability-filtering boundary review: the existing CLI Task Router routes people to official tools, while API provider selection is a separate layer. ProviderRegistry.find(capability=...) must filter candidates before FallbackEngine receives them.
 - Added two integration-style tests proving incompatible providers are never dispatched, compatible providers retain fallback order, and an empty compatible set causes zero provider calls.
 - Documented the routing boundary and explicitly deferred a production API Task Router/Provider Selector until an API execution entry point exists.
@@ -28,7 +29,7 @@
 - `tests/test_quota_manager.py` — out-of-order and isolated reservation reconciliation tests.
 - `docs/06_PROVIDER_ARCHITECTURE.md` — updated quota/fallback semantics and documented the separation between human task recommendations and API provider selection.
 - `freemax/web.py` — local-only HTTP server and API.
-- `freemax/static/index.html` — local browser interface.
+- `freemax/static/index.html` — Russian-language local browser interface (`lang=ru`); route categories and guidance are localized in the UI.
 - `tests/test_web.py` — HTTP integration/security/consent tests.
 - `docs/08_LOCAL_WEB_EDITION.md` — startup, features, security and deferred scope.
 - `README.md` — Local Web Edition quick start.
@@ -37,7 +38,8 @@
 
 ### Commits
 - Provider Architecture branch head: `374ec24b07376b0c35da009fed2ed72c67a7c14c`.
-- Local Web Edition branch head: `652649956ca5f68cad15688adf6740738e841886`.
+- Local Web Edition branch head before Russian localization: `652649956ca5f68cad15688adf6740738e841886`.
+- Russian localization commit: `330d114dbcc8bd877e4404a1201c659e611c56b8`.
 - Latest changes in this checkpoint: `13b8eba` (reservation IDs), `5891008` (fallback integration), `2ae7b69` (fallback tests), `89ca18d` (quota tests), `9439017` (architecture documentation), `1572697` (failed-call test), `16c774a` (failed-call documentation).
 - `feature/provider-architecture`: 55 commits ahead of `main`, 0 behind.
 - `feature/local-web-edition`: 6 commits ahead of `feature/provider-architecture`, 0 behind.
@@ -51,7 +53,8 @@
 - Provider Architecture current head CI: 4/4 jobs PASS. Full unit-test suite step completed successfully in all jobs.
 - Local Web Edition push run [50538737651](https://github.com/shubinlabs/free-max-system/actions/runs/50538737651): Python 3.12 PASS, Python 3.14 PASS.
 - Local Web Edition PR run [50538753054](https://github.com/shubinlabs/free-max-system/actions/runs/50538753054): Python 3.12 PASS, Python 3.14 PASS.
-- Local Web Edition current head CI: 4/4 jobs PASS.
+- Local Web Edition current head before Russian localization: 4/4 jobs PASS.
+- Russian localization commit read back from GitHub; HTML language attribute and Russian interface verified, previous English UI labels absent. A CI run for this exact commit has not yet been returned.
 - These are mocked/unit tests; no cloud API calls or provider quota were used.
 - No new Groq live test was run.
 
@@ -67,14 +70,15 @@
 ### Open issues
 - The current MVP has no production API Provider Selector; this is intentionally deferred until an API execution entry point exists.
 - Local Web Edition has not yet been manually launched and visually checked on the owner's Mac; CI validates it on GitHub-hosted Linux runners only.
+- The Russian-language interface has not yet been manually checked in a browser on the owner's Mac.
 - PR #2 is stacked on PR #1 and should not be merged independently into `main` before its dependency is integrated.
 - Token estimation remains approximate.
 - Quota state is not persistent across process restarts and is not shared across processes.
 - Full eight-register PCS set for FREE MAX has not yet been initialized.
 
 ### Next step
-- Local Web Edition MVP implemented; current-head push and PR CI pass 4/4 jobs each. PR #2 is Draft/Open/Unmerged and targets `feature/provider-architecture`; PR #1 remains Draft/Open/Unmerged and targets `main`.
-- Next: run the Local Web Edition on the owner's Mac and complete a browser/manual acceptance check. Do not claim local Mac validation until the owner runs it or a local environment is connected.
+- Local Web Edition Russian UI translation committed as `330d114dbcc8bd877e4404a1201c659e611c56b8`; source read-back verified. CI for this exact commit is pending/unconfirmed. PR #2 remains Draft/Open/Unmerged and targets `feature/provider-architecture`; PR #1 remains Draft/Open/Unmerged and targets `main`.
+- Next: run the Russian-language Local Web Edition on the owner's Mac and complete a browser/manual acceptance check. Do not claim local Mac validation until the owner runs it or a local environment is connected.
 - After local acceptance, refine any usability defects, then prepare the compatible static Public Edition for GitHub Pages.
 
 ## Common working standard
