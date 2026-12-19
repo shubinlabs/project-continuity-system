@@ -1047,9 +1047,9 @@ Wait for run 50531910299 to complete, then verify the live article URL and fix a
 - HLA branch: `stage-03/p07-wsb-workload-contract-v1`
 - HLA head: `d58928dc0f484f3cea5ea58561d91fabfeb579e4`
 - Draft PR #67: https://github.com/shubinlabs/human-life-architecture/pull/67 — stacked on the P-07 integrated-closure branch; Open / Draft / Unmerged.
-- Readiness self-test run [50532716010](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532716010): IN PROGRESS at checkpoint.
-- Mermaid validation run [50532698211](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532698211): IN PROGRESS at checkpoint.
-- Do not claim tests passed until terminal results and exact-head checks are read back.
+- Readiness self-test run [50532716010](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532716010): **SUCCESS** on exact head `d58928dc0f484f3cea5ea58561d91fabfeb579e4`; fixture validator and synthetic-only unittest steps both completed successfully.
+- Mermaid validation run [50532698211](https://github.com/shubinlabs/human-life-architecture/actions/runs/50532698211): **IN PROGRESS** at final read-back; ER registry coverage passed, but rendering/upload steps had not yet completed.
+- Synthetic contract CI is terminal SUCCESS; do not claim full PR CI green until Mermaid validation is terminal SUCCESS on the same exact head.
 
 ### Decisions and boundaries
 - Synthetic Validation Profile v1.0 and Revision-007 remain unchanged.
@@ -1060,4 +1060,4 @@ Wait for run 50531910299 to complete, then verify the live article URL and fix a
 - PR #67 must not be merged without explicit owner approval; PR #42 remains unmerged.
 
 ### Next step
-Verify terminal CI on PR #67 exact head and read back the machine contract/validator. Then proceed with WS-C and WS-E, preserving open R-09 inputs and all campaign authorization boundaries.
+Complete the Mermaid validation read-back on PR #67 exact head. Then proceed with WS-C and WS-E, preserving open R-09 inputs and all campaign authorization boundaries.
