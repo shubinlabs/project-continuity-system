@@ -1,6 +1,6 @@
 # FREE MAX — Chat Handoff
 
-**Continuity status:** Active handoff; Local Web Edition Russian interface update verified against GitHub on 2026-12-20.  
+**Continuity status:** Active handoff; Local Web Edition Russian interface and response-size changes verified against GitHub; latest PR CI completed successfully (2/2 jobs) on 2026-12-20.  
 **Common collaboration standard:** PCP 1.0.0 — APPROVED.  
 **Canonical source repository:** https://github.com/shubinlabs/free-max-system
 
@@ -58,7 +58,7 @@
 - Local Web Edition current head before Russian localization: 4/4 jobs PASS.
 - Russian localization commit read back from GitHub; HTML language attribute and Russian interface verified, previous English UI labels absent.
 - Response-size/readability changes read back from GitHub; backend now sends `max_tokens=2048` with a Russian/English language-aware system instruction, UI uses 18px response typography, and test asserts both settings.
-- PR CI run [50539410475](https://github.com/shubinlabs/free-max-system/actions/runs/50539410475) started for current PR head `141178dfb0b5b514af3088666a867d230330ec79`; at handoff both Python matrix jobs were still running.
+- PR CI run [50539410475](https://github.com/shubinlabs/free-max-system/actions/runs/50539410475) completed successfully for exact PR #2 head `141178dfb0b5b514af3088666a867d230330ec79`: Python 3.12 PASS and Python 3.14 PASS (2/2 jobs).
 - These are mocked/unit tests; no cloud API calls or provider quota were used.
 - No new Groq live test was run.
 
@@ -82,7 +82,7 @@
 
 ### Next step
 - Local Web Edition Russian UI translation committed as `330d114dbcc8bd877e4404a1201c659e611c56b8`; source read-back verified. Response detail and readability improved in current PR head `141178dfb0b5a514af3088666a867d230330ec79`; source read-back verified. CI run [50539410475](https://github.com/shubinlabs/free-max-system/actions/runs/50539410475) is in progress. PR #2 remains Draft/Open/Unmerged and targets `feature/provider-architecture`; PR #1 remains Draft/Open/Unmerged and targets `main`.
-- Next: run the Russian-language Local Web Edition on the owner's Mac and complete a browser/manual acceptance check. Do not claim local Mac validation until the owner runs it or a local environment is connected.
+- Next: run the Russian-language Local Web Edition on the owner's Mac and complete a browser/manual acceptance check, specifically verifying the Groq answer length and readability after the 2,048-token configuration change. Do not claim local Mac validation until the owner runs it or a local environment is connected.
 - After local acceptance, refine any usability defects, then prepare the compatible static Public Edition for GitHub Pages.
 
 ## Common working standard
