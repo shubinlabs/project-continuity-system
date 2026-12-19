@@ -831,3 +831,9 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - WS-A–WS-F evidence gaps remain explicitly tracked. OD-07 permits synthetic-only deterministic known-answer self-tests; no candidate-engine run, expanded benchmark, provisioning, production DDL/migrations/IAM/RLS, engine selection or PR #42 merge is authorized.
 - Revision-007 remains frozen. P07-G04 OPEN; P07-G10 NOT PASSED; P-07 closure incomplete. PR #42 remains Draft/Open/Unmerged.
 - Next: implement bounded synthetic-only known-answer tests and close documentary fixture/query/policy/recovery evidence; then update the manifest only from actual outputs and read back all files.
+
+
+### P07-E synthetic self-test implementation checkpoint
+- Added `tests/p07e_readiness/test_contract.py` with seven bounded standard-library tests for the approved synthetic baseline metadata, candidate identity, canonical hashing, event idempotency/order and non-PASS NOT EVALUABLE semantics (HLA commit `76db1047c1dff50403b43904c23ee83ae3b71ae2`).
+- Added isolated GitHub Actions workflow `.github/workflows/p07e-readiness-selftest.yml` (commit `7f9c78b108331208b4df7baf6508d2e93a5e271d`). At read-back, run `50527039426` was queued; no test pass is claimed until terminal result is checked.
+- This is a contract smoke-test, not the full P07-E harness, query catalogue, candidate parity or engine test. R-19 remains OPEN pending successful run and further implementation; all campaign/prod boundaries remain unchanged.
