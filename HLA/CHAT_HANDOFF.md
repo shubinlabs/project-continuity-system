@@ -555,3 +555,14 @@ The branch updates current audit/report references and summary counts only. Bran
 - **Validation:** GitHub read-back verified both P07-C and protocol link. Exact link commit workflow lookup returned no push runs and combined commit status returned no status checks; CI is NOT EVIDENCED, not green. No claim of automated validation is made.
 - **Guardrails unchanged:** P07-G04 OPEN; P07-G10 NOT PASSED; hybrid remains a leading hypothesis, not a final choice; no production IAM adapter, DDL/schema/migrations, expanded workload implementation/run, physical-model acceptance, provisioning, merge or deployment was authorized. Existing revision-007 profile remains unchanged. No P-07 gate closed.
 - **Next:** P07-D candidate architecture comparison may use P07-A/B/C contracts, but must preserve owner decision boundaries and obtain explicit approval before expanded execution or numeric freshness acceptance.
+
+
+## 2026-12-19 — HLA P07-D architecture comparison specification
+
+- **P07-D completed as a design/evaluation specification:** HLA file `docs/data-model/P07_D_ARCHITECTURE_COMPARISON_SPECIFICATION.md` v1.0.0, commit `06887fb2aaf53007eb87c2fa6b979f46a68f5970`, branch `stage-03/p07-integrated-closure-2026-12-19-v2`. Protocol link added in commit `4cb2da967df07ef0046afb2a5c3273a76c4766aa`.
+- Defines a common comparison of PostgreSQL FTS, OpenSearch with authoritative authorization, and PostgreSQL-source-of-truth + OpenSearch-derived-projection hybrid. Hybrid remains the leading hypothesis, not a predetermined winner.
+- Integrates P07-A run reproducibility, P07-B shared synthetic HLA workload and P07-C ACL/consistency/revocation/recovery requirements. Establishes equivalent fixture, authorization, lifecycle, response and end-to-end measurement contracts; separates engine latency from authorization, hydration, projection and recovery costs.
+- Defines hard eligibility gates for data fidelity, zero leakage across hits/snippets/facets/counts/autocomplete/graph, post-commit revocation/unpublication, event idempotency/order/gap handling, convergence and rebuild/replay. Any security failure invalidates performance ranking.
+- Freshness `W_public`, RPO/RTO, availability/durability targets, relevance labels, numeric decision weights, expanded profile and final architecture remain owner-controlled/not approved. No numeric targets invented.
+- **Guardrails:** revision-007 profile unchanged; no expanded three-candidate workload implementation/run; no production IAM/RLS, DDL/schema/migrations, provisioning/deployment, engine selection, PR merge or gate closure. P07-G04 OPEN; P07-G10 NOT PASSED; PR #42 remains unmerged.
+- **Validation boundary:** document and protocol link require GitHub read-back; workflow/CI status must be checked separately. P07-D is a specification only and does not claim candidate validation.
