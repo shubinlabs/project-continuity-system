@@ -618,9 +618,49 @@ The branch updates current audit/report references and summary counts only. Bran
 - CI is not yet fully terminal/green because Mermaid validation is still running. Do not claim all checks passed. PR #42 remains Open/unmerged; P07-G04 OPEN; P07-G10 NOT PASSED. Readiness remains 4 PASS / 5 PARTIAL / 11 OPEN and the execution hold remains.
 
 
-## 2026-12-19 — P07-E executable profile explicitly approved; R-03 closed
-- Owner explicitly confirmed approval of the exact `P07-E-EP v1.0.0` as the final executable profile (“Подтверждаю”). Approval recorded in HLA protocol and final campaign manifest on branch `stage-03/p07-integrated-closure-2026-12-19-v2`.
-- HLA manifest commit: `f47dc10623829aea46aef309f409332284749432`; blob: `d60d425c9837db5c12d85ffc22fa1783c852d153`. Protocol approval-record commit: `f85729323e01a77683e27663f30404d07d0b71c5`; blob: `a86ba8f7be4d60f77dc24be72706d1d6f2cd9935`.
-- R-03 moved PARTIAL → PASS. Readiness is now **5 PASS / 4 PARTIAL / 11 OPEN**. No other checklist item is changed.
-- This approval closes profile approval only. It is not campaign-start authorization and does not authorize harness implementation, candidate provisioning or benchmark execution. Expanded P07-E benchmark remains NOT STARTED; revision-007 unchanged; no production DDL/migrations/IAM/RLS; no engine selected; PR #42 remains Open/unmerged.
-- Next: close remaining 15 PARTIAL/OPEN items sequentially, starting with the P07-E shared fixture manifest/parity contract (R-05), without running expanded measurements.
+## 2026-12-19 — Статья 1.2: расширенная редакция и версионирование
+
+### done
+- В каноническом GitHub-репозитории `shubinlabs/human-life-architecture` подготовлена расширенная редакция 0.3.0 статьи 1.2 «Человек в системе научного и философского знания» (около 4 300 слов, ориентир чтения — 28 минут).
+- Сохранена редакция 0.2.0: Markdown-архив побайтно совпадает с прежним исходным текстом; HTML-проекция также вынесена отдельно.
+- Добавлены выбор версии, прямые URL-параметры, отдельные позиции и прогресс чтения по версии. Старый неверсированный прогресс статьи 1.2 переносится в 0.2.0.
+- Добавлены редакционная политика, редакционный стандарт, стандарт версионирования, manifest версий и редакционно-фактологический отчёт.
+
+### files
+- `prototype/v0.6.1/content/books/01-philosophy/part-01/chapter-01/01-02-scientific-and-philosophical-knowledge.md` — новая редакция 0.3.0.
+- `.../chapter-01/versions/0.2.0.md` — неизменённый архив предыдущего текста.
+- `.../chapter-01/article-01-02.versions.json` — реестр редакций.
+- `prototype/v0.6.1/src/data/article-01-02.js` и `article-01-02-v0-2.js` — HTML-проекции.
+- `prototype/v0.6.1/src/ui/renderers.js`, `src/app.js`, `src/ui/reading-progress.js`, `src/data/content.js`, `styles.css`, `index.html` — интерфейс выбора редакции и version-aware reading progress.
+- `ARTICLE_CONTENT_POLICY.md`, `ARTICLE_EDITORIAL_STANDARD.md`, `ARTICLE_VERSIONING_STANDARD.md`, `ARTICLE_01_02_REVIEW.md` — редакционные документы и отчёт.
+- `scripts/validate_article_versions.mjs`, `.github/workflows/article-version-validation.yml` — автоматические проверки.
+
+### commits
+- HLA PR #62: https://github.com/shubinlabs/human-life-architecture/pull/62 — squash-merged.
+- HLA merge commit: `45156284506753b4fa728365a35cea28d9b33f75`.
+- PR branch head before merge: `14246824b59d7cb377b7e8da542324da2e8d4871`.
+
+### checks
+- Article version validation PR run #50525205334 — SUCCESS.
+- Mermaid validation PR run #50525205347 — SUCCESS.
+- Article version validation on main #50525324296 — SUCCESS.
+- HLA evidence checks on main #50525324265 — SUCCESS.
+- GitHub Pages deployment #50525324314 — SUCCESS.
+- Direct browser/visual inspection was not completed; deployment success is confirmed by GitHub Actions, not by a successful browser fetch from this environment.
+
+### decisions
+- 0.3.0 remains `editorial-draft`; `published_version=null`.
+- `reader_default_version=0.2.0`: public default remains the previous edition until the new draft is accepted.
+- 0.3.0 is available as a preview at `?article=01-02&version=0.3.0`; 0.2.0 remains available at `?article=01-02&version=0.2.0`.
+- No expert review is claimed. The report records remaining bibliographic and disciplinary-review limits.
+- Reading progress is local to the browser/device; cross-device sync and version diff remain future work. The implementation currently covers article 1.2 only; the editorial/versioning standards apply to the wider article catalogue.
+
+### open issues
+- User reading/acceptance of 0.3.0 and repeat reader evaluation.
+- Final edition/translation checks for Aristotle, Kant, Weber and Scheler; independent subject-matter review remains outstanding.
+- Author catalogue profiles are not yet available for all named scholars; active profile links are limited to existing records.
+- Version-aware rendering/progress must be generalized to the remaining articles before claiming catalogue-wide implementation.
+- No manual visual browser inspection was performed.
+
+### next step
+- Read article 1.2 preview 0.3.0 and provide editorial acceptance or requested corrections. Only after acceptance should `published_version` and `reader_default_version` be switched to 0.3.0 and a publication date assigned. Then plan the rollout of the version model to the remaining articles.
