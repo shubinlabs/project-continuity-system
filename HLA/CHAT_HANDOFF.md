@@ -1185,3 +1185,55 @@ Prepare owner-reviewable exact runtime/driver/client and PostgreSQL extension / 
 
 ### Next step
 Resolve physical runner/topology and numeric resource/time/spend ceilings, then create a reproducible transitive dependency lock and verify compatibility without provisioning or running engines.
+
+
+## 2026-12-20 — WS-C ARM64 dependency lock and binary-install verification
+
+### Done
+- Added HLA candidate dependency declaration in `pyproject.toml` and exact runtime pin in `.python-version`: Python 3.13.18.
+- Added `uv.lock` with direct owner-approved dependencies and fully resolved transitive dependencies/hashes:
+  - `psycopg==3.3.10`
+  - `psycopg_pool==3.3.4`
+  - `opensearch-py==3.2.0`
+- Added native ARM64 workflow `.github/workflows/p07-wsc-arm64-dependency-lock.yml`.
+- GitHub Actions run #1 completed SUCCESS: https://github.com/shubinlabs/human-life-architecture/actions/runs/50538794527
+  - Source commit: `51c97d9becdf06fe0c9953ef86edc607a4e159bb`
+  - Runner: `ubuntu-24.04-arm` (Linux / ARM64)
+  - Python: 3.13.18; uv: 0.10.0
+  - `uv sync --locked --no-install-project --no-build` succeeded; source builds were disabled.
+  - Installed direct distribution versions matched all three owner-approved pins.
+- Generated lock and machine-readable dependency-tree audit were committed at HLA commit `8804a1046aa015d162e28f5bdb15b6c27f1a54c4`.
+- Recorded lock and audit evidence in the three HLA WS-C / P07-E documents.
+
+### Files
+- HLA: `.python-version`
+- HLA: `pyproject.toml`
+- HLA: `uv.lock`
+- HLA: `.github/workflows/p07-wsc-arm64-dependency-lock.yml`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_DEPENDENCY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+
+### Commits
+- Runtime/dependency/workflow setup: `1bf5611`, `2f74719`, `51c97d9`.
+- Generated lock and ARM64 audit: `8804a1046aa015d162e28f5bdb15b6c27f1a54c4`.
+- WS-C manifest: `d3aecc14b0b186ea8b5af9fe36fecf36a2329c6a`.
+- Campaign manifest: `7b8cf7401bf44e09ab2c95d847eeff0921605fd2`.
+- OD/workstream closure record: `696a60f49cef9eb542472598b9ecea23478aef1a`.
+
+### Checks / boundaries
+- Dependency resolution and binary-only package installation passed on Linux/ARM64 using exact Python 3.13.18.
+- This verifies Python package wheel availability and installation compatibility for the target runner. Application-level imports, libpq system-library availability, DB/search connectivity and engine behavior remain untested.
+- No PostgreSQL/OpenSearch images were pulled; no containers/engines were provisioned or started; no candidate data was loaded; no benchmark/campaign started.
+- No additional PostgreSQL extensions or separately installed OpenSearch plugins were added.
+- PR #68 remains Draft / Open / Unmerged; do not merge without owner approval.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- Physical topology and numeric CPU/memory/storage/network/time/spend ceilings remain unresolved.
+
+### Decisions
+- Lock covers only the explicitly owner-approved direct dependencies and their resolved transitive packages; it does not authorize new direct dependencies, production use or engine execution.
+- The native ARM64 workflow is a disposable dependency-validation check, not the candidate benchmark environment.
+
+### Next step
+Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool and opensearch-py on ARM64 without opening database/search connections or starting engines; capture any required system-library prerequisite separately. Continue to leave topology/resource ceilings unresolved until owner decisions.
