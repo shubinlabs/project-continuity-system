@@ -1043,3 +1043,24 @@ Run [50435895365](https://github.com/shubinlabs/human-life-architecture/actions/
 
 ### P-07 Integrated Closure Package — P07-A preliminary finding
 The two successful revision-007 executions have matching workload parameters and verified artifacts, but material cross-run shifts remain: cold p50 -33%/-40%, warm p50 -34%/-26%, sustained throughput +52%/+28%, burst throughput +60%/+33% (PostgreSQL/OpenSearch). Both engines shift in the same direction, suggesting common environment/cache/load variation; causality is not established. Within-run repeats are not independent runner-level replications. Preserve both runs separately; do not average aggregates or infer a final engine choice. P07-A continues with a minimal environment manifest and reproducibility/reporting specification. Workload profile remains unchanged.
+
+
+## P-07 Integrated Closure Package — P07-A Reproducibility Specification v1.0.0
+
+### Done
+- Added `docs/data-model/P07_BENCHMARK_REPRODUCIBILITY_SPECIFICATION.md` (HLA commit `dbbf73e9250340f93b4f1ef602fef95ea1dbb716`). The specification defines required environment manifest fields (CPU/RAM/storage/OS/runtime/containers/engine versions/configuration), explicit unknown-value handling, run/artifact identity, metric semantics, cache-state labeling, independent-run comparison, variability reporting, evidence packaging, acceptance criteria and permitted conclusions.
+- Linked the normative P07-A specification from `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` (HLA commit `36b4e257bc7caad746efa847b523fbee2498ee68`).
+- Documented current declared environment (GitHub-hosted ubuntu-latest, Python 3.13, psycopg 3.2.9, PostgreSQL 17, OpenSearch 2.19.1, 1 GiB OpenSearch JVM heap) and explicitly marked exact runner hardware/kernel/Docker/storage/image digests/effective DB config as unknown in existing artifacts.
+- Specified TCP handshake as comparable transport metric and PostgreSQL psycopg startup/auth vs OpenSearch persistent HTTP + GET / as protocol-specific, non-equivalent readiness metrics.
+- Classified the two revision-007 runs as separate observations; profile identity is verified, but cross-run absolute performance comparison is conditionally comparable due to missing exact runner/cache metadata. No pooling/averaging or engine winner claim.
+
+### Checks
+- Read back the new specification and protocol from the HLA branch; confirmed required sections and cross-reference.
+- No benchmark harness, workflow, approved workload parameters, query catalogue, container versions or measurement phases were changed. This was a documentation-only P07-A deliverable; no new benchmark run was triggered or claimed.
+
+### Decisions / boundaries
+- Owner decision remains `approve_hybrid`: hybrid is the leading hypothesis for later three-way evaluation, not a final selection.
+- PR #42 remains unmerged; P07-G04 OPEN; P07-G10 NOT PASSED. No deployment, production DDL, migrations, physical-model approval or engine selection.
+
+### Next step
+- Continue the approved integrated package with P07-B workload design and P07-C ACL/consistency design, using P07-A as the normative reproducibility/evidence standard. Any new run or profile change remains subject to its existing approval boundary.
