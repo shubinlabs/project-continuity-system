@@ -822,3 +822,12 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - Проверки на PR и main: Article version validation SUCCESS; Mermaid validation SUCCESS; HLA evidence checks SUCCESS; GitHub Pages deployment SUCCESS.
 - Прямой визуальный browser QA не выполнен; факт успешного Pages deployment подтверждён GitHub Actions.
 - Next: получить читательскую оценку 0.4.0; не переключать published/default version до явного принятия текста.
+
+
+## 2026-12-19 — P07-E OD-01–OD-08 owner approval recorded
+
+- Owner explicitly approved all eight consolidated decisions (“Утверждаю”). Approval and scope are recorded in HLA branch `stage-03/p07-integrated-closure-2026-12-19-v2` in `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md` (commit `c10f054619886ed0d9164e42368aaaa4adcb22bc`).
+- Updated the readiness manifest (commit `df6cb217494f61d6d874c58deddb0e764038b345`) and bundle (commit `258da26ad49f07dfbe72d2c62e33fb87e13d9f28`). R-12 W_public, R-13 relevance and R-15 numeric operational targets are owner-approved NOT EVALUABLE, not PASS. Readiness is 5 PASS / 4 PARTIAL / 8 OPEN / 3 NOT EVALUABLE.
+- WS-A–WS-F evidence gaps remain explicitly tracked. OD-07 permits synthetic-only deterministic known-answer self-tests; no candidate-engine run, expanded benchmark, provisioning, production DDL/migrations/IAM/RLS, engine selection or PR #42 merge is authorized.
+- Revision-007 remains frozen. P07-G04 OPEN; P07-G10 NOT PASSED; P-07 closure incomplete. PR #42 remains Draft/Open/Unmerged.
+- Next: implement bounded synthetic-only known-answer tests and close documentary fixture/query/policy/recovery evidence; then update the manifest only from actual outputs and read back all files.
