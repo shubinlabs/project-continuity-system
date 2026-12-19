@@ -922,3 +922,10 @@ Freeze the separate WS-B workload contract: request/read-write mix, lifecycle tr
 
 ### Next step
 Wait for run 50531910299 to complete, then verify the live article URL and fix any reader/projection discrepancy before marking the publication complete.
+
+
+### Publication confirmation — 2026-12-20
+- GitHub Pages deploy run [50531910299](https://github.com/shubinlabs/human-life-architecture/actions/runs/50531910299): SUCCESS on merge commit `242ef0756a98a40def74f7c59810860a4cbbb618`.
+- HLA evidence workflow [50531910350](https://github.com/shubinlabs/human-life-architecture/actions/runs/50531910350): SUCCESS on the same merge commit.
+- The canonical files and reader integration are present on `main`. The live URL is `https://shubinlabs.github.io/human-life-architecture/?article=01-03`.
+- Direct browser rendering could not be independently inspected in this execution; deployment success is confirmed, visual QA remains open.
