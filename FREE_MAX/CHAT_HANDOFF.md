@@ -12,6 +12,11 @@
 - Expanded edge-case tests for local providers without cloud consent, empty registries, unknown/unavailable providers, missing usage metadata, failed-call accounting, sanitized provider errors, propagation of programming errors, HTTP 429 cooldown behavior, and out-of-order reservation reconciliation.
 - Documented conservative token accounting: if a provider call fails before actual usage is known, its token estimate remains charged rather than assuming zero usage.
 - Updated PR #1 description and this continuity handoff.
+- Started Local Web Edition on a separate stacked branch `feature/local-web-edition`, based on the verified Provider Architecture head; PR #1 remains unmerged and `main` is unchanged.
+- Added a dependency-free Python standard-library local HTTP server, localhost-only browser UI, health/provider status endpoints, Task Router endpoint, and optional text-generation endpoint connected to capability filtering and Fallback Engine.
+- Added per-request cloud consent (unchecked by default), localhost Host/Origin validation, request/task size limits, no prompt-body logging, and local environment-only provider credentials.
+- Added HTTP integration tests with an injected fake provider; no live API calls or provider quota were used.
+- Added Local Web Edition startup/security documentation and README quick-start.
 - Closed the capability-filtering boundary review: the existing CLI Task Router routes people to official tools, while API provider selection is a separate layer. ProviderRegistry.find(capability=...) must filter candidates before FallbackEngine receives them.
 - Added two integration-style tests proving incompatible providers are never dispatched, compatible providers retain fallback order, and an empty compatible set causes zero provider calls.
 - Documented the routing boundary and explicitly deferred a production API Task Router/Provider Selector until an API execution entry point exists.
@@ -22,12 +27,20 @@
 - `tests/test_fallback_engine.py` — expanded fallback edge cases, including failed-call token reservation.
 - `tests/test_quota_manager.py` — out-of-order and isolated reservation reconciliation tests.
 - `docs/06_PROVIDER_ARCHITECTURE.md` — updated quota/fallback semantics and documented the separation between human task recommendations and API provider selection.
+- `freemax/web.py` — local-only HTTP server and API.
+- `freemax/static/index.html` — local browser interface.
+- `tests/test_web.py` — HTTP integration/security/consent tests.
+- `docs/08_LOCAL_WEB_EDITION.md` — startup, features, security and deferred scope.
+- `README.md` — Local Web Edition quick start.
+- `.github/workflows/tests.yml` — CI triggers for Local Web Edition branch and stacked PR.
 - `docs/07_COLLABORATION_PROTOCOL.md` — collaboration protocol previously added and read back.
 
 ### Commits
-- Latest FREE MAX branch head: `374ec24b07376b0c35da009fed2ed72c67a7c14c`.
+- Provider Architecture branch head: `374ec24b07376b0c35da009fed2ed72c67a7c14c`.
+- Local Web Edition branch head: `652649956ca5f68cad15688adf6740738e841886`.
 - Latest changes in this checkpoint: `13b8eba` (reservation IDs), `5891008` (fallback integration), `2ae7b69` (fallback tests), `89ca18d` (quota tests), `9439017` (architecture documentation), `1572697` (failed-call test), `16c774a` (failed-call documentation).
-- Branch: `feature/provider-architecture`, 55 commits ahead of `main`, 0 behind.
+- `feature/provider-architecture`: 55 commits ahead of `main`, 0 behind.
+- `feature/local-web-edition`: 6 commits ahead of `feature/provider-architecture`, 0 behind.
 - `main` remains at `b1587172fd23ed1d96202d2a4ceb6d73640356ee`.
 
 ### Checks
@@ -35,7 +48,10 @@
 - New capability-boundary commits `d48c61b` and `374ec24` were read back from GitHub.
 - Push run [50538439442](https://github.com/shubinlabs/free-max-system/actions/runs/50538439442): Python 3.12 PASS, Python 3.14 PASS.
 - Pull-request run [50538444966](https://github.com/shubinlabs/free-max-system/actions/runs/50538444966): Python 3.12 PASS, Python 3.14 PASS.
-- Current head CI: 4/4 jobs PASS. Full unit-test suite step completed successfully in all jobs.
+- Provider Architecture current head CI: 4/4 jobs PASS. Full unit-test suite step completed successfully in all jobs.
+- Local Web Edition push run [50538737651](https://github.com/shubinlabs/free-max-system/actions/runs/50538737651): Python 3.12 PASS, Python 3.14 PASS.
+- Local Web Edition PR run [50538753054](https://github.com/shubinlabs/free-max-system/actions/runs/50538753054): Python 3.12 PASS, Python 3.14 PASS.
+- Local Web Edition current head CI: 4/4 jobs PASS.
 - These are mocked/unit tests; no cloud API calls or provider quota were used.
 - No new Groq live test was run.
 
@@ -50,14 +66,16 @@
 
 ### Open issues
 - The current MVP has no production API Provider Selector; this is intentionally deferred until an API execution entry point exists.
+- Local Web Edition has not yet been manually launched and visually checked on the owner's Mac; CI validates it on GitHub-hosted Linux runners only.
+- PR #2 is stacked on PR #1 and should not be merged independently into `main` before its dependency is integrated.
 - Token estimation remains approximate.
 - Quota state is not persistent across process restarts and is not shared across processes.
 - Full eight-register PCS set for FREE MAX has not yet been initialized.
 
 ### Next step
-- Capability-filtering boundary is verified and current-head CI passes 4/4. Provider Architecture technical review is complete for the current MVP scope.
-- Next development track: Local Web Edition, preserving the approved hybrid/free-only architecture and local-first development order. PR #1 remains Draft/Open/Unmerged pending owner approval.
-- Public Edition follows after the local version is validated.
+- Local Web Edition MVP implemented; current-head push and PR CI pass 4/4 jobs each. PR #2 is Draft/Open/Unmerged and targets `feature/provider-architecture`; PR #1 remains Draft/Open/Unmerged and targets `main`.
+- Next: run the Local Web Edition on the owner's Mac and complete a browser/manual acceptance check. Do not claim local Mac validation until the owner runs it or a local environment is connected.
+- After local acceptance, refine any usability defects, then prepare the compatible static Public Edition for GitHub Pages.
 
 ## Common working standard
 
