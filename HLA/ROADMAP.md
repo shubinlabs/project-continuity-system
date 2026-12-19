@@ -705,3 +705,362 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - Merged PR #34 using a merge commit. GitHub returned merged=true; PR read-back is closed/merged. Merge commit and new HLA main SHA: `d2430be797f45b726b2e79fa1d25bab49400650f`.
 - Added `docs/data-model/P07_OWNER_LEGAL_INPUTS_THREE_STREAMS.md` v1.0.0 to HLA main. The document separates Package 2 module-owner contracts (23 fields), Package 5 product/architecture workload approval, and Package 6 data-owner facts plus separate qualified legal counsel review. It is a consultation package; no external requests were sent and no owner/legal decisions are implied.
 - PR #29 remains untouched and Open/unmerged. Stage 3 remains In Progress; physical audit NOT PASSED; no P-07 gate closed; no production DDL/ORM/migrations/provisioning authorized. PR #34 merge does not complete Packages 2/5/6 or Stage 3.
+## 2026-12-19 — HLA internal audit: simplify Stage 3 around an MVP-first outcome
+
+**User direction:** The owner selected an internal audit (no external outreach or spending) and stated the primary objective is to develop the HLA platform, not to expand coordination/documentation overhead. The owner supplied a contact email for possible project correspondence; keep the address out of public repositories and artifacts unless separately requested for a specific public purpose.
+
+**Source read-back:** HLA main `README.md` (SHA df09d32fa0c39c0112a70b904478e9403595318d), `docs/project/PROJECT_STATE.md` (SHA 3a16f7bf700e8bbdf8be6ba3bd66673bdcf6ed24), `docs/project/ROADMAP.md` (SHA 1b5ae95f879aa08ab0b78e8d0662f039834b250f), plus the current Package 2/5/6 evidence artifacts on HLA main.
+
+**Audit findings and recommended proportional treatment:**
+- **Package 2 / typed references:** 8/31 fields have bounded generic test-double evidence; 23/31 remain unexecuted. This does not justify recruiting 12 module owners immediately. Prioritize only the references required by the first MVP vertical slice; implement/test against already accepted contracts where possible. Keep unresolved owner-specific semantics explicitly blocked rather than inventing allowlists or production resolver behavior. Expand field coverage incrementally as modules are built.
+- **Package 5 / workload and performance:** 821/821 synthetic ACL correctness assertions are useful bounded evidence, but they are not performance measurements. Defer representative workload approval, EXPLAIN and p50/p95/p99 benchmarking until an MVP workflow and realistic usage assumptions exist. Keep basic authorization correctness as a development requirement; do not invent numeric SLOs.
+- **Package 6 / privacy and legal:** 12 domains × 9 candidate locations = 108 rows, 0 source-backed mappings; all remain unassessed. For a non-production prototype, use synthetic data only and avoid real personal data. Defer full factual data-flow mapping and qualified legal review until real data, external providers, public user accounts or production processing are in scope. Before those uses, obtain source-backed facts and appropriate legal review; do not invent lawful basis, retention or erasure rules.
+- **MVP-first path:** identify one narrow, end-to-end user journey; prototype UI and application behavior with synthetic fixtures/mock adapters while preserving accepted module boundaries. Use that slice to reveal which contracts and data behaviors are genuinely needed. Reassess the physical model and audit against the concrete slice before any production persistence implementation.
+
+**Non-negotiable current constraints:** Stage 3 remains In Progress; physical audit remains NOT PASSED; physical model remains Draft; no production SQL/DDL/ORM schema/migrations/provisioning until a Passed physical audit and separate explicit owner acceptance of the exact physical model. Do not silently waive these controls. This audit note is a proposed execution simplification, not an amendment to the canonical HLA roadmap or an approval of production implementation. No external requests were sent, no budget committed, no gates closed, and no HLA code/schema changed.
+
+**Next practical step:** propose a concrete MVP vertical slice and its smallest required technical scope, then ask the owner to accept that scope before implementation planning. Keep performance/legal deep dives out of the critical path until their real triggers arise.
+
+
+## 2026-12-19 — HLA MVP-first editorial workflow implementation started
+
+- Owner explicitly accepted the MVP-first direction and authorized preparation/development of the first vertical slice: create material → edit → review → publish → public reading. Requirements: minimize documentation, use synthetic content, preserve current physical-model restrictions, work on a separate branch and PR.
+- HLA PR #35: https://github.com/shubinlabs/human-life-architecture/pull/35; branch `stage-05/mvp-editorial-workflow`; current head `efba5d6f39b3fd79ac5ff702d877330cfd900412`; based on main `d2430be797f45b726b2e79fa1d25bab49400650f`; compare 17 commits ahead / 0 behind; PR Open, merged=false, mergeable=true.
+- Implemented a local editorial workspace in existing vanilla prototype: create/edit drafts, submit for review, return for changes, approve/publish, and public article hash route. Added Russian slug handling, duplicate-slug suffixes, escaped Markdown rendering, responsive styles, and workflow state-transition tests.
+- Persistence is intentionally local to one browser via localStorage. No authentication, role enforcement, shared server persistence, cross-device access, real review identities, production data model, SQL/DDL, ORM, migrations, or provisioning. This is not a production publication backend; public route only resolves in the browser containing the local draft/published data.
+- Relevant exact-head CI: MVP editorial workflow run `50418101225` on head `efba5d6f39b3fd79ac5ff702d877330cfd900412` completed with conclusion success; job's JavaScript syntax check and Node test command both succeeded. Repository-wide Mermaid validation run `50418101202` was still queued at this checkpoint. Earlier exact-head test run `50418009961` also succeeded, but latest head is the one above.
+- Browser acceptance on the owner's Mac has not been performed; no claim of local execution or visual acceptance. Owner should test the branch/prototype before any merge or deployment. No merge authorization was given; PR #35 remains open. HLA main is unchanged. Stage 3 remains In Progress and physical audit NOT PASSED; no production schema or physical model changes.
+- Next: read back final PR diff and wait for the repository-wide Mermaid check to finish; then request owner browser acceptance of the local prototype. After acceptance, decide separately whether to proceed to server-backed persistence/authentication. Do not merge or publish before explicit owner acceptance.
+
+
+### CI terminal results and current HLA MVP PR state
+
+- HLA PR #35 latest exact head `efba5d6f39b3fd79ac5ff702d877330cfd900412`; main remains `d2430be797f45b726b2e79fa1d25bab49400650f`; compare 17 ahead / 0 behind. PR state Open, merged=false, mergeable=true.
+- Exact-head editorial workflow run `50418101225`: completed/success. Both JavaScript syntax check and Node test command completed successfully.
+- Exact-head Mermaid workflow run `50418101202`: completed/success. ER view coverage validation, rendering every fenced Mermaid block and SVG artifact upload all succeeded.
+- GitHub check-runs read-back on the exact head shows both checks completed/success (push and pull_request event instances).
+- This completes automated validation for the current PR head. It does not constitute browser/visual acceptance. Owner's Mac/local worktree was not accessed; the user must review the prototype in a browser. PR #35 remains unmerged and no publication/deployment occurred.
+
+
+## 2026-12-19 — Owner direction supersedes MVP-first deferral: integrated Stage 3 closure
+
+**Latest owner instruction:** Combine Package 2, Package 5 and Package 6 into one coordinated execution stream; execute all independent work in parallel, close all evidence possible, and complete the integrated P-07 physical audit. The earlier MVP-first recommendation to defer Package 5 performance work and Package 6 legal/data-flow work is now superseded as the active execution direction. Historical rationale remains above for traceability.
+
+**HLA integrated PR:** https://github.com/shubinlabs/human-life-architecture/pull/42 — draft, Open, unmerged, mergeable=true. Branch: stage-03/p07-integrated-closure-2026-12-19-v2. Current head: e35a1963c9bb20bc54c8c3ca3ad014b023b22fc1. Compared with current main: 27 commits ahead / 0 behind. PR contains one coordinated plan, Package 2 resolver probe, synchronized evidence register, physical audit/review, and project state. Main is not changed by PR #42. HLA main's latest homepage hero update is preserved in the integrated branch through a merge commit.
+
+**Executed evidence:**
+- Package 2: 31/31 registry fields inventoried; bounded synthetic test-double evidence now covers 20/31 fields (historical 8/31 plus 12 new resolver-evidence-only fields). New run HLA-PKG02-RESOLVER-EVIDENCE-002 passed 136/136 assertions, 0 failures in GitHub Actions run 50424142254 on exact head e35a1963c9bb20bc54c8c3ca3ad014b023b22fc1. Artifact 17282498782. Eleven rows classified Both remain blocked pending exact owner-policy clarification; production owner adapters verified: 0.
+- Package 5: PR #25 merged; 821/821 synthetic ACL Cartesian correctness assertions passed. This is not a performance benchmark. Approved representative workload, DB/search EXPLAIN, p50/p95/p99 and SLO remain absent.
+- Package 6: PR #26 merged; 12 domains × 9 candidate processing locations = 108 rows, all UNASSESSED. No source-backed data-flow mappings, accountable data-owner confirmations, qualified legal opinion or owner-approved retention/erasure policy.
+- Mermaid validation on the same HLA PR head: run 50424144848 completed/success; ER view coverage, fenced Mermaid rendering and SVG artifact upload passed.
+
+**Current canonical HLA status:** Stage 3 In Progress; logical model 0.3.0 Accepted; physical model 0.18.9 Draft; P-07 evidence register 0.6.12; unified execution package 0.1.9; physical audit 1.11.10 NOT PASSED; review report 1.2.34 NOT PASSED. P07-G10 remains NOT PASSED; P07-G11 acceptance is not prepared. P07-G08 remains Passed only at bounded documentation/render scope. EVT-OPEN-001..008 and Package 4/full-schema validation remain dependencies. PR #29 remains Open/unmerged under the existing owner instruction.
+
+**Remaining external/owner blockers:** 11 Package 2 owner-policy clarifications; approved Package 5 workload and operational parameters; Package 6 data-owner assignments and source-backed facts; qualified legal review; event/DB gate decisions. These facts and decisions will not be fabricated. No external requests have been sent. No production SQL/DDL/ORM/migrations/provisioning, physical-model acceptance, main merge or public deployment is authorized.
+
+**Next:** Continue the unified stream against the decision-ready input pack; collect missing owner/legal evidence as it becomes available; rerun the integrated audit only when dependencies are evidenced. Do not mark Stage 3 complete while gates remain open.
+
+
+### Latest HLA read-back — 2026-12-19 (main synchronized again)
+
+- HLA main latest SHA: cbe57fb556694f652f905472a3e4e63e7882ffa1; this includes the Library book-card UI refinement and is preserved in the integrated branch.
+- HLA PR #42 remains draft/Open/unmerged/mergeable; branch stage-03/p07-integrated-closure-2026-12-19-v2; current head 5f61863d4a424877173cfde83493d3272ddb2924; compare 32 ahead / 0 behind.
+- Latest Package 2 GitHub Actions run 50424476793 on exact head 5f61863d4a424877173cfde83493d3272ddb2924 completed/success; 136/136 new synthetic resolver assertions passed; artifact 17282837342. 20/31 total fields have bounded synthetic test-double coverage; 11/31 remain owner-policy gaps; no production owner adapters verified.
+- Package 5: 821/821 synthetic ACL correctness assertions; no representative performance workload/benchmark. Package 6: 108 domain/location pairs remain UNASSESSED; no source-backed flows or legal/retention decisions.
+- HLA P-07 register 0.6.13; unified package 0.1.9; audit 1.11.11 NOT PASSED; review 1.2.35 NOT PASSED; project state 1.1.82. P07-G10 NOT PASSED; G11 not prepared.
+- Mermaid validation run 50424476659 completed/success on the same head; ER view coverage, fenced Mermaid rendering and SVG artifact upload passed.
+- PR #29 remains Open/unmerged. No main merge, external outreach, production DDL/ORM/migrations/provisioning, physical-model acceptance or deployment is authorized.
+
+
+### HLA integrated P-07 owner decision checkpoint — 2026-12-19
+
+- Scale selected by owner: growing public platform. Legal determinations are deferred as blockers; independent technical work continues.
+- HLA PR #42 now includes `P07_OWNER_DECISION_BATCH_002.md` v0.1.0: 11 typed-reference owner-contract questions with recommended defaults, a proposed (not approved) growth benchmark profile, and Package 6 legal/data-owner blocker register with safe independent technical work.
+- PR #42 head: `26d316c8bbac9d901ee323283473820c4add3e2e`; open draft, unmerged. File read-back verified. No CI runs were returned for this docs-only head; earlier CI remains evidence for the earlier exact head only.
+- Current disposition unchanged: Stage 3 In Progress; physical audit NOT PASSED; no physical-model acceptance or production DDL/SQL/migrations; no main merge/deployment. PR #29 stays open/unmerged.
+- Immediate owner decision pending: approve or amend proposed synthetic workload profile; module owners must still provide the 11 Package 2 contracts, and Package 6 remains blocked pending data-owner facts and qualified legal review.
+
+
+### HLA decision batch 002 — final branch read-back (2026-12-19)
+
+- HLA PR #42 final head: `d0f9c4eaf5296a121d446d1795c88983f1f08d97`; draft/Open/unmerged. Decision batch, evidence gate register and PROJECT_STATE updates all read back successfully.
+- No workflow runs were returned for this docs-only head. Earlier exact-head Package 2 and Mermaid successes remain tied to their prior commit and are not overstated.
+- Owner-selected scale: growing public platform. Legal questions remain explicit blockers while independent technical work continues. Package 5's numeric profile is proposed only and awaits owner approval; Package 2 owner contracts and Package 6 source/legal inputs remain outstanding.
+- Stage 3 In Progress; P07-G10 NOT PASSED; no G11 acceptance, DDL, main merge or deployment.
+
+
+### HLA Package 5 first approved synthetic corpus — completed 2026-12-19
+
+- Owner-approved growing-public-platform profile generated in GitHub Actions run 50426057069: 1,460,000 rows (100k entities, 1m relations, 250k revisions, 100k search docs, 10k actors), seed 20261219, logical SHA-256 `ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461`. Artifact 17284425060 was downloaded and independently verified.
+- Package 2 run 50426057068 passed on the same commit: 136/136 synthetic resolver assertions plus bounded IAM test-double vectors. No production owner adapters verified.
+- HLA PR #42 includes updated owner-decision batch v0.2.1, workload protocol v0.2.0, Evidence Gate Register, PROJECT_STATE and PR description. Latest head `574f0cbafb665dde429c794689b6f3806862e166`, draft/Open/unmerged.
+- Package 5 result is corpus generation only; engine-backed concurrency, EXPLAIN, p50/p95/p99, throughput and SLO remain unexecuted. P07-G04 Open. Package 2 11 owner contracts and Package 6 legal/data-owner inputs remain blocked. Stage 3 In Progress; physical audit NOT PASSED.
+
+
+### HLA current branch and CI checkpoint — 2026-12-19
+
+- Current PR #42 branch head: `5b9e0c8ef534f0148dcba1b0c1ccfdefd1c7c72c`; draft/open/unmerged. Six commits behind current main (`76d56f6f48a0bfeb47b3cab0f0df44108bf8bdc2)); mergeability false. No automatic update/merge performed.
+- Latest-head CI at checkpoint: Mermaid run 50426086591 in progress; Package 2 run 50426086545 queued. Earlier Package 2 50426057068 and Package 5 corpus run 50426057069 passed on their exact commit.
+- Package 5 corpus artifact was read back and verified; 1,460,000 rows, SHA-256 `ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461`.
+- P07-G04 remains open; Package 2 11 owner contracts and Package 6 legal/data-owner inputs remain outstanding; physical audit NOT PASSED.
+
+
+### HLA Package 5 correctness and corpus evidence — 2026-12-19
+
+- Owner-approved synthetic profile now has two complementary successful results: (1) streaming corpus generation run 50426057069, 1.46m rows with independently verified artifact/hash; (2) in-memory profile/ACL/revision correctness run 50426314265, 22/22 assertions, including revision references and public/protected oracle cases.
+- Package 2 run 50426314239 passed on the same HLA commit. Mermaid validation run 50426314195 is in progress.
+- Neither Package 5 run measures DB/search latency, throughput, concurrency, EXPLAIN or SLO. P07-G04 remains Open. PR #42 Draft/Open/unmerged, six commits behind main; physical audit NOT PASSED.
+
+
+### HLA Package 5 execution — final owner-approved profile checkpoint (2026-12-19)
+
+- HLA PR #42 latest observed head `0a082534b8fa540b3dc26c3a2beed3f5121df79f`; draft/open/unmerged, mergeable=false, six commits behind main. No merge/deployment.
+- Package 5: streaming corpus run 50426057069 PASS; artifact 17284425060 independently read back (1.46m rows, SHA verified). ACL/revision run 50426314265 PASS, 22/22 assertions; artifact 17284315710.
+- Latest-head Package 2 run 50426466390 PASS. Mermaid run 50426466391 in progress; prior run 50426314195 passed 9/9 Mermaid blocks and uploaded artifact 17282983946.
+- P07-G04 remains Open; no engine-backed benchmark, EXPLAIN, concurrency, latency/throughput or SLO. Package 2 owner contracts and Package 6 legal/data-owner inputs remain blocked; physical audit NOT PASSED.
+
+
+### HLA execution checkpoint — Package 5 approved baseline and Package 2 CI (2026-12-19)
+
+- Owner approved the growing-public-platform synthetic profile and legal-blocker direction.
+- Package 5: streaming corpus run 50426057069 PASS (1.46m records, artifact 17284425060, logical SHA-256 ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461); ACL/revision correctness run 50426314265 PASS (22/22, artifact 17284315710, corpus SHA-256 c3288afe4eede9c5160a75350f0d02db7a5b7ff8f6728876722fb1c26e733aec).
+- Package 2 exact-current-head run 50426466390 PASS on HLA head 0a082534b8fa540b3dc26c3a2beed3f5121df79f: 136/136 assertions, 0 failures; 11 owner-policy rows remain blocked; production owner adapters 0.
+- HLA PR #42 latest head recorded as b43412ba6f08539a9e29a64ec2362e294824b88f; Draft/Open/unmerged; 63 ahead / 6 behind main, mergeable=false. No branch synchronization, merge or deployment.
+- No DB/search benchmark, concurrency, EXPLAIN, latency/throughput or SLO evidence. P07-G04 remains Open; P07-G09 Open; P07-G06 Deferred/Open; P07-G10 NOT PASSED; Stage 3 In Progress.
+
+
+### HLA current PR #42 checkpoint — 2026-12-19
+
+- Latest head `b43412ba6f08539a9e29a64ec2362e294824b88f`; Draft/Open/unmerged; 65 ahead / 6 behind main; mergeability false. No merge/deployment.
+- Package 5 owner-approved synthetic profile: streaming generation 1.46m records PASS + independently verified artifact; ACL/revision validation 22/22 PASS. See P07_WORKLOAD_GROWTH_PROFILE_001.md.
+- Package 2 136/136 synthetic resolver assertions passed on prior exact head; current-head rerun 50426551587 in progress. Mermaid prior exact-head run passed 9/9; current-head rerun 50426551547 queued.
+- P07-G04 remains Open pending engine-backed benchmark/SLO; Package 2 11 owner contracts and Package 6 legal/data-owner inputs remain open; physical audit NOT PASSED.
+
+
+### HLA latest PR #42 state — 2026-12-19
+
+- Current observed head `d8a6eb2368c31acd4cdb921d32c40c048dafc89e`; Draft/Open/unmerged; 67 ahead / 6 behind main; mergeability false.
+- Package 5: streaming corpus generation 1.46m rows PASS + artifact read-back/hash verification; ACL/revision correctness 22/22 PASS.
+- Package 2 136/136 synthetic resolver assertions passed on prior exact head; current-head run 50426639694 queued. Mermaid 9/9 passed on earlier exact head; current-head run 50426639740 pending.
+- P07-G04 remains Open pending engine-backed performance test; Package 2's 11 owner contracts and Package 6 legal/data-owner inputs remain; physical audit NOT PASSED.
+
+
+### HLA integrated closure status — latest verified checkpoint (2026-12-19)
+
+- HLA PR #42 head e4414c1a1aa3911f7b46f8e2e44d80e91777107d; Draft/Open/unmerged; 69 ahead / 6 behind main; mergeable=false. No main sync, merge or deployment.
+- Package 5 approved synthetic profile: streaming corpus 1.46m rows PASS (run 50426057069, artifact 17284425060, logical SHA-256 ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461); ACL/revision correctness 22/22 PASS (run 50426314265, artifact 17284315710, corpus SHA-256 c3288afe4eede9c5160a75350f0d02db7a5b7ff8f6728876722fb1c26e733aec).
+- Package 2 run 50426639694 PASS on exact head d8a6eb2368c31acd4cdb921d32c40c048dafc89e: 136/136 assertions, 0 failures; 11 owner-policy rows remain blocked; production adapters 0. Mermaid prior success run 50426314195 on code head 86ce3a5afeb058e503b1e1603fe23565a36f48a8; docs-head run 50426710611 queued.
+- Legal/data-owner blockers remain Deferred/Open. P07-G04 and P07-G09 Open; P07-G10 NOT PASSED; G11 not prepared. Stage 3 In Progress. No production DDL/SQL/migrations, physical acceptance, merge or deployment.
+
+
+### HLA integrated execution final checkpoint — 2026-12-19
+
+- HLA PR #42 current head e92e99891c93455dd4c61cf91c6ebf3327724343; Draft/Open/unmerged; 71 ahead / 6 behind main; mergeable=false. No branch sync, merge or deployment.
+- Package 5 approved synthetic baseline executed successfully: 1.46m streaming records (run 50426057069, artifact 17284425060, logical SHA-256 ec74df05b47bf1f2f3b68412dfcfeb32ca857f69ba2786d2247ec3afd7c72461); separate ACL/revision correctness 22/22 (run 50426314265, artifact 17284315710, corpus SHA-256 c3288afe4eede9c5160a75350f0d02db7a5b7ff8f6728876722fb1c26e733aec).
+- Package 2 latest completed/success run 50426710594 on exact HLA head e4414c1a1aa3911f7b46f8e2e44d80e91777107d: 136/136 assertions, 0 failures; 11 owner-policy rows remain blocked; production adapters 0. Latest follow-up run 50426809035 was in progress on docs-only state update head.
+- Mermaid successful run 50426314195 on exact code head 86ce3a5afeb058e503b1e1603fe23565a36f48a8; later documentation-only runs cancelled during rapid commits.
+- No DB/search performance benchmark, concurrency, EXPLAIN, latency/throughput or SLO. P07-G04 remains Open; P07-G09 Open; P07-G06 Deferred/Open; P07-G10 NOT PASSED; Stage 3 In Progress. No DDL/physical acceptance/main merge/deployment.
+
+
+### HLA Package 2 owner approval and synthetic conformance implementation — 2026-12-19
+
+- Product owner approved all 11 recommended Package 2 defaults as preliminary policy expectations for synthetic conformance tests only. This does not approve module-owner APIs/contracts, a production permission matrix or production adapters.
+- HLA PR #42 branch received `package02_owner_policy_defaults_probe.py` plus a Package 2 workflow step and artifact output. The probe encodes all 11 defaults and explicit fail-closed cases; synthetic allowlists/registries are fixtures, not authoritative HLA registries.
+- Approval and scope boundary recorded in `P07_OWNER_DECISION_BATCH_002.md`, `P07_EVIDENCE_GATE_REGISTER.md` and `docs/project/PROJECT_STATE.md`.
+- Current HLA PR #42 head: `b388bf273757fe89e304c826321ceea3890d4f20`; Draft/Open/unmerged; mergeable=false. Package 2 run 50427288195 and Mermaid run 50427288149 are queued on this exact head; results not yet verified.
+- Production owner adapters verified: 0; module-owner contracts verified: 0. P07-G09 remains Open. Package 5 P07-G04 remains Open; Package 6 P07-G06 Deferred/Open; P07-G10 NOT PASSED; Stage 3 In Progress. No main merge, deployment, SQL/DDL/migrations or physical-model acceptance.
+
+
+### HLA Package 2 synthetic policy defaults — exact-head CI result (2026-12-19)
+
+- HLA PR #42 head `b388bf273757fe89e304c826321ceea3890d4f20` remains Draft/Open/unmerged; GitHub reports mergeable=false. No merge or deployment.
+- Package 2 workflow [50427288195](https://github.com/shubinlabs/human-life-architecture/actions/runs/50427288195) completed/success on that exact head. The new owner-approved synthetic policy probe passed **34/34 assertions, 0 failures**, across all 11 defaults; artifact [17283299455](https://github.com/shubinlabs/human-life-architecture/actions/runs/50427288195/artifacts/17283299455).
+- Existing 12-field resolver evidence is separate. Production owner adapters verified: 0; module-owner contracts verified: 0. Synthetic fixture registries/allowlists are not authoritative HLA registries.
+- Mermaid validation run 50427288149 remained in progress at the latest check. P07-G09 Open; P07-G04 Open; P07-G06 Deferred/Open; P07-G10 NOT PASSED; Stage 3 In Progress.
+
+
+### HLA exact-head Mermaid confirmation — 2026-12-19
+
+- Mermaid workflow [50427288149](https://github.com/shubinlabs/human-life-architecture/actions/runs/50427288149) completed/success on exact HLA PR #42 head `b388bf273757fe89e304c826321ceea3890d4f20`. ER-view registry coverage passed; all 9 Mermaid blocks rendered successfully; artifact [17284373401](https://github.com/shubinlabs/human-life-architecture/actions/runs/50427288149/artifacts/17284373401).
+- On the same exact HLA head, Package 2 workflow [50427288195](https://github.com/shubinlabs/human-life-architecture/actions/runs/50427288195) passed: new synthetic owner-policy probe 34/34, 0 failures; existing 12-field resolver and IAM test-double checks also passed. Artifact [17283299455](https://github.com/shubinlabs/human-life-architecture/actions/runs/50427288195/artifacts/17283299455).
+- PR #42 remains Draft/Open/unmerged; mergeable=false. Production adapters 0; module-owner contracts 0; P07-G09 Open. P07-G04 Open; P07-G06 Deferred/Open; P07-G10 NOT PASSED; Stage 3 In Progress. No merge/deployment or physical-model acceptance.
+
+
+### HLA PR #42 branch comparison refresh — 2026-12-19
+
+- Final read-back after Package 2 implementation: PR #42 head `b388bf273757fe89e304c826321ceea3890d4f20`, 78 commits ahead / 7 behind current main `796990067450118682a25257a4b2f558846cd070`; compare status diverged; GitHub mergeable=false. PR remains Draft/Open/unmerged. No merge or synchronization performed.
+- Package 2 exact-head CI 50427288195 SUCCESS: 34/34 approved synthetic-default assertions plus existing resolver/IAM steps passed; artifact 17283299455. Mermaid exact-head CI 50427288149 SUCCESS: ER registry coverage passed and 9/9 Mermaid blocks rendered; artifact 17284373401.
+- HLA decision batch, evidence register, project state, workflow, probe and PR body were updated/read back. PCS handoff and roadmap were updated/read back.
+- 0 production owner adapters and 0 module-owner contracts verified. P07-G09 remains Open; Package 5 P07-G04 Open; Package 6 P07-G06 Deferred/Open; P07-G10 NOT PASSED; Stage 3 In Progress.
+
+
+### HLA — P-07 execution options and search-engine evaluation prepared (2026-12-19)
+
+- Added HLA document `docs/data-model/P07_EXECUTION_OPTIONS_AND_SEARCH_ENGINE_EVALUATION.md` on PR #42 integrated branch; linked it from `P07_INTEGRATED_CLOSURE_PLAN.md` and PR body.
+- Package 5 comparison covers PostgreSQL FTS, OpenSearch, optional Meilisearch and hybrid architecture. Recommended evidence path: PostgreSQL FTS baseline + OpenSearch challenger; Meilisearch only if a defined UX requirement justifies a third candidate. This is not a technology or ADR selection.
+- Benchmark protocol reuses owner-approved profile: 100k entities, 1m relations, 250k revisions, 100k search documents, 10k actors; future 100 sustained / 500 burst, five cold + five warm repeats and p50/p95/p99, throughput/error/resource reporting. No numeric SLO is invented.
+- Prepared execution options, dependencies and acceptance criteria for Package 2/G09, Package 5/G04, Package 6/G06, ADR-005/G01, ADR-010/G03, Package 3/G05, Package 4/G02/G07, G08, G10 and G11.
+- Package 2 defaults remain synthetic-only; 34/34 assertions passed; 0 production owner adapters and 0 module-owner contracts verified. Package 6: 108 domain/location pairs remain UNASSESSED; legal/data-owner blockers preserved.
+- HLA PR #42 current head `caf24b4c1777ce8b67ada251c2c946c6131da300`; Draft/Open/unmerged; mergeable=false. No main merge, deployment, production SQL/DDL/migrations or physical-model acceptance.
+
+
+## PostgreSQL FTS + OpenSearch benchmark scope approved and harness added — 2026-12-19
+
+- Owner approved the two-candidate benchmark scope only; no final engine or ADR-009/ADR-011 implementation decision.
+- Added `docs/data-model/p07-workload/search_engine_benchmark.py` and `.github/workflows/package-05-search-benchmark.yml` on HLA PR #42. Disposable GitHub Actions services: PostgreSQL 17 and OpenSearch 2.19.1; 100,000 synthetic search documents; same query catalogue; explicit public/current/Published filters; latency and bounded 20-worker concurrency reporting.
+- Workflow run [50429297662](https://github.com/shubinlabs/human-life-architecture/actions/runs/50429297662) was created for exact head `cebe3ccc9d9028cea775aae00c00d018da67d0e4`. At last read-back, service container initialization was still in progress; no benchmark result or artifact is yet verified.
+- Updated `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` with approved scope, harness limits and staged follow-up. First smoke is not the full approved 100 sustained / 500 burst, five cold + five warm benchmark.
+- Synthetic generated search text and simple tokenization do not establish multilingual relevance, morphology, real ACL owner-boundary enforcement, revocation propagation, production adapters, SLOs or engine selection.
+- Current HLA PR head after protocol update: `378b5797faac1cada87c8c19b685fdd962166369`; PR #42 remains Draft/Open/unmerged, mergeable=false. No main sync, merge, deployment, production SQL/DDL/migrations or physical-model acceptance.
+- P07-G04 remains Open; P07-G10 NOT PASSED; Stage 3 remains In Progress.
+
+
+### Benchmark workflow bootstrap correction — 2026-12-19
+
+- First attempt [50429297662](https://github.com/shubinlabs/human-life-architecture/actions/runs/50429297662) failed during service initialization before checkout or benchmark execution. PostgreSQL became healthy; OpenSearch 2.19.1 stopped because its Docker image requires `OPENSEARCH_INITIAL_ADMIN_PASSWORD` even with the security plugin disabled.
+- Added a disposable CI-only bootstrap password environment variable to `.github/workflows/package-05-search-benchmark.yml`; no secret or production credential is used.
+- Corrected workflow run [50429418471](https://github.com/shubinlabs/human-life-architecture/actions/runs/50429418471) was queued on exact head `248cbb2146d4f7e4af0c58ac5fecdb76afa52738`. Awaiting service startup and actual benchmark result; no successful engine execution is claimed.
+
+
+### OpenSearch service startup hardening — 2026-12-19
+
+- The second attempt [50429418471](https://github.com/shubinlabs/human-life-architecture/actions/runs/50429418471) remained in service initialization. The Docker image's supported switch for disabling the security plugin is `DISABLE_SECURITY_PLUGIN=true`; the workflow was corrected to use that flag rather than relying only on the dotted config key.
+- Third run [50429510829](https://github.com/shubinlabs/human-life-architecture/actions/runs/50429510829) is queued on current HLA head `519d296d45c4623279c10c4332ffc7428c55cd32`. Benchmark execution remains pending; prior attempts did not reach checkout or run the script.
+
+### First verified PostgreSQL FTS + OpenSearch smoke — 2026-12-19
+
+- The first container-success run [50429510829](https://github.com/shubinlabs/human-life-architecture/actions/runs/50429510829) uploaded artifact 17284478872, but its initial synthetic generator coupled locale and publication state; its measurements are superseded and must not be used for comparative conclusions.
+- Corrected the generator to vary locale, publication state and visibility independently. Added fail-fast checks for OpenSearch bulk-item errors, exact 100,000-document counts in both engines, and non-empty eligible query results for all six queries across en/ru/de.
+- Corrected exact-head run [50433215982](https://github.com/shubinlabs/human-life-architecture/actions/runs/50433215982) completed/success on `34a5ba8c43504d28c8f432024790f83d737ffbb2`; both PostgreSQL 17 and OpenSearch 2.19.1 containers initialized successfully, benchmark and artifact upload steps passed.
+- Verified result artifact [p07-search-engine-benchmark-001 / 17286931994](https://github.com/shubinlabs/human-life-architecture/actions/runs/50433215982/artifacts/17286931994), 932 bytes; uploaded ZIP SHA-256 `d6ddaec6989954a6991fb1702d39a12e17c99d60fab7150c15998806ba5b20f1`.
+- Result: 100,000 documents loaded in each engine; all six locale/query cases returned 20 eligible hits from each engine; 0 observed public/current/Published filter leaks. Exact result-set parity is not asserted.
+- Warm 100-request latency (ms): PostgreSQL FTS p50 1.159 / p95 1.313 / p99 1.490; OpenSearch p50 5.377 / p95 9.119 / p99 11.078. 20-worker / 100-request concurrency smoke elapsed: PostgreSQL 0.134 s; OpenSearch 0.213 s.
+- This is a small, environment-specific synthetic smoke only. It does not test the approved 100 sustained / 500 burst profile, five cold + five warm repeats, representative relevance, Russian morphology, EXPLAIN/resource behavior, production ACL adapters, write/revocation freshness or SLOs; it does not select an engine.
+- P07-G04 remains OPEN. The next benchmark increment must build on this corrected baseline and add the remaining approved dimensions; no production SQL/DDL/migrations, physical-model acceptance, merge or deployment is authorized.
+
+### Full-profile execution debugging — 2026-12-19
+
+- First extended workflow attempt [50434414671](https://github.com/shubinlabs/human-life-architecture/actions/runs/50434414671) failed at service initialization because PostgreSQL `initdb` does not accept `--max-connections`; OpenSearch itself became healthy. Removed the unsupported option.
+- Retry [50434557716](https://github.com/shubinlabs/human-life-architecture/actions/runs/50434557716) started both containers successfully, then failed because `ALTER SYSTEM` was issued inside a psycopg transaction. Updated the script to use autocommit for this command before restarting the disposable services.
+- Latest corrected attempt [50434689005](https://github.com/shubinlabs/human-life-architecture/actions/runs/50434689005) was queued on exact head `32af0b3966ace906744a9645ecaad9d88dc8b75e` at last read-back. No full-profile measurements or artifact are claimed yet.
+- The 500-connection target is provisioned by the script using `ALTER SYSTEM SET max_connections='600'` followed by a controlled service restart; this is disposable CI-only configuration.
+### First full 100/500 benchmark profile passed — 2026-12-19
+
+- Full-profile run [50434689005](https://github.com/shubinlabs/human-life-architecture/actions/runs/50434689005) completed/success on exact benchmark code head `32af0b3966ace906744a9645ecaad9d88dc8b75e`; JSON artifact [p07-search-engine-benchmark-001 / 17286724883](https://github.com/shubinlabs/human-life-architecture/actions/runs/50434689005/artifacts/17286724883), 2,676 bytes; ZIP SHA-256 `a2524018e6f57c9859b8ccb93f211d904ea136b601c62bc058b6944d6821c940`.
+- Both engines indexed 100,000 documents. Six en/ru/de queries returned 20 eligible hits each in both engines; 0 observed public/current/Published filter leaks; document counts remained stable.
+- Five service-restart cold repeats (30 first-query samples per engine): PostgreSQL p50/p95/p99 2.748/3.744/3.837 ms; OpenSearch 15.352/51.137/51.187 ms. Host page cache was not purged.
+- Five warm repeats (500 requests per engine): PostgreSQL p50/p95/p99 1.375/2.121/2.276 ms; OpenSearch 6.222/10.984/12.710 ms.
+- Sustained 100 workers × 10 requests (1,000 per engine): PostgreSQL 1,000/1,000 successes, 0 errors, 1,066.62 req/s, p50/p95/p99 40.757/93.979/112.461 ms; OpenSearch 1,000/1,000, 0 errors, 567.73 req/s, 161.338/272.730/339.572 ms.
+- Burst 500 workers × 1 request (500 per engine): PostgreSQL 500/500, 0 errors, 208.94 req/s, p50/p95/p99 313.861/626.248/851.733 ms; OpenSearch 500/500, 0 errors, 600.20 req/s, 419.164/688.544/723.288 ms.
+- Diagnostics: PostgreSQL table 21,741,568 bytes and GIN index 10,608,640 bytes; EXPLAIN ANALYZE used the GIN bitmap index scan (1.82 ms in this sample). OpenSearch index store 7,279,900 bytes; JVM heap used 292,623,216 / 1,073,741,824 bytes; search thread-pool rejected=0. Docker samples: max CPU 345.69% OpenSearch / 6.96% PostgreSQL; max memory percent 9.44% / 0.26%; no sampling errors.
+- Interpretation boundary: run 002 is a successful full-profile operability result, not an engine decision. It used urllib request connections for OpenSearch and reused PostgreSQL connections, so per-request latency is not perfectly apples-to-apples; the burst throughput also includes client connection setup. The host page cache was not purged.
+- A refinement series followed: run [50435285303](https://github.com/shubinlabs/human-life-architecture/actions/runs/50435285303) exposed a namespace collision in the persistent HTTP client; run [50435495021](https://github.com/shubinlabs/human-life-architecture/actions/runs/50435495021) exposed stale keep-alive sockets as BrokenPipe. The client was updated to retry a stale socket once and artifact naming/version advanced to 005.
+- Latest refinement run [50435895365](https://github.com/shubinlabs/human-life-architecture/actions/runs/50435895365) was in progress at last read-back; no 005 result is claimed. Use run 002 as the verified full-profile evidence until 005 is read back.
+- P07-G04 remains OPEN. Synthetic-only scope; no production ACL adapters, write/revocation freshness, representative relevance judgments, Russian morphology, full entity/relation/revision/actor load, or numeric SLO. No engine selection, production DDL, physical-model acceptance, merge or deployment.
+
+### Package 5 refinement run 005 — verified
+
+Run [50435895365](https://github.com/shubinlabs/human-life-architecture/actions/runs/50435895365) passed on benchmark commit `96da374ec2ad86cb9a60b1196e73f885e2360907`; both disposable engines initialized and the benchmark JSON artifact was uploaded and verified: [artifact 17288616592](https://github.com/shubinlabs/human-life-architecture/actions/runs/50435895365/artifacts/17288616592), SHA-256 `3b4c7ec04a2695e0fac6d8425956bbedb71f87b1a5d1ccd0a8cdaed30c252f07`. The approved 5 cold / 5 warm, 100 sustained / 500 burst profile completed with 3,000/3,000 concurrency requests successful and zero recorded request errors. Results and methodological limits are in `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md`. Persistent OpenSearch HTTP connections with one stale-socket retry replaced the earlier urllib query path; per-worker PostgreSQL connections are reused. Driver/protocol differences and lack of host page-cache control remain limitations. P07-G04 remains OPEN; no engine selected, merge, main sync, production schema or deployment.
+
+## P-07 Package 5 — instrumented benchmark rerun (2026-12-19)
+
+**Done:** harness now establishes one eager persistent client connection per worker for both engines, separates connection setup from query execution, and records attempts/successes/reconnects/retries/timeouts/connection errors. Removed duplicate main() invocation. The approved 5 cold / 5 warm, 100 sustained / 500 burst profile was rerun successfully.
+
+**Evidence:** [GitHub Actions run 50518311629](https://github.com/shubinlabs/human-life-architecture/actions/runs/50518311629), SUCCESS, exact harness head `6d793e824d99977873deda9bd997490528268268`; artifact [17321039996](https://github.com/shubinlabs/human-life-architecture/actions/runs/50518311629/artifacts/17321039996), ZIP SHA-256 `0fdd529b09ee67697d2fa87884f633817968383471b874f9206b7db3ca6c6a60`, JSON SHA-256 `1b9dba4c6d46b1af56dbd6369941d09f0b45b346ebd3b262b7d276fa0e615fb6`.
+
+**Measured:**
+- 100k documents indexed in each engine; six en/ru/de cases returned 20 eligible hits per engine; 0 observed public/current/Published leaks; 3,000/3,000 concurrent requests succeeded.
+- Connection counters: PostgreSQL 607 attempts / 607 successful / 6 reconnects / 0 retries / 0 timeouts / 0 connection errors; OpenSearch 606 / 606 / 5 / 0 / 0 / 0.
+- Connection setup p50/p95/p99 ms: PostgreSQL 31.491/52.901/61.105; OpenSearch 0.326/1.107/1.887. Query timings exclude setup.
+- Cold p50/p95/p99 ms: PostgreSQL 1.818/2.968/3.026; OpenSearch 9.027/32.939/35.650.
+- Warm 500-request p50/p95/p99 ms: PostgreSQL 1.008/1.206/1.643; OpenSearch 4.081/6.675/8.100.
+- Sustained 100×10: PostgreSQL 1,474.07 req/s (35.530/79.982/99.052 ms); OpenSearch 891.34 req/s (88.756/184.696/242.476 ms).
+- Burst 500×1: PostgreSQL 294.59 req/s (312.677/491.434/517.317 ms); OpenSearch 719.52 req/s (319.821/408.948/436.735 ms).
+
+**Related checks:** Package 2 run 50518311643 SUCCESS; synthetic growth-profile run 50518311679 SUCCESS; Mermaid run 50518311678 SUCCESS.
+
+**Decision / boundary:** PostgreSQL FTS and OpenSearch remain benchmark candidates only; no engine selected. Driver/protocol differences remain, including PostgreSQL session authentication versus OpenSearch TCP connection setup. Host page cache not purged; corpus is 100k synthetic search-only documents; no relevance judgments, Russian morphology, production ACL/revocation, integrated full growth corpus or numeric SLO. P07-G04 remains OPEN; P07-G10 NOT PASSED; no production schema/migrations or physical-model acceptance. PR #42 remains Draft/Open/unmerged; no main sync, merge or deployment.
+
+**Next:** improve equivalence of connection/session setup semantics if needed; add relevance and Russian morphology, integrated growth corpus, production ACL/revocation correctness, page-cache controls and owner-approved numeric thresholds before reconsidering G04.
+
+## P-07 Package 5 — TCP baseline and protocol readiness split (revision 007)
+
+**Implementation:** HLA benchmark harness adds a standalone TCP connect probe to each engine endpoint using the same `socket.create_connection` implementation, with separate attempt/success/timeout/error counters and latency distribution. It then measures actual client readiness separately: PostgreSQL `psycopg.connect` through startup/authentication; OpenSearch persistent HTTP connection plus successful `GET /`. Both layers remain outside query latency. Existing connection/reconnect/retry/timeout/error counters and the approved 5 cold / 5 warm, 100 sustained / 500 burst profile are preserved.
+
+**Evidence state:** code commit `772cd870cdf6ebf7e39528dce9410b4b5c0de928`; benchmark workflow [50519257528](https://github.com/shubinlabs/human-life-architecture/actions/runs/50519257528) was still initializing service containers at last observation. No new measurements or artifact claimed. Package 2 run `50519257555` SUCCESS; synthetic growth profile `50519257483` SUCCESS; Mermaid run `50519257511` still in progress.
+
+**Decision boundary:** TCP probe is the comparable network baseline; PostgreSQL session readiness and OpenSearch HTTP readiness are distinct protocol-specific operations and must be reported separately. P07-G04 remains OPEN; P07-G10 NOT PASSED; no production schema/migrations, physical model acceptance, engine selection, main sync, merge or deployment.
+
+**Next:** verify exact-head benchmark run and JSON artifact, then document measured transport and client-readiness distributions or diagnose failures without altering the approved workload profile.
+
+
+## P-07 Package 5 — revision 007 verified results
+
+**Execution:** [GitHub Actions run 50519257528](https://github.com/shubinlabs/human-life-architecture/actions/runs/50519257528) completed SUCCESS on exact harness commit `772cd870cdf6ebf7e39528dce9410b4b5c0de928`. Benchmark, artifact upload and container shutdown succeeded. Artifact [17322805513](https://github.com/shubinlabs/human-life-architecture/actions/runs/50519257528/artifacts/17322805513) is named `p07-search-engine-benchmark-005` due to a legacy workflow label; JSON identifies run `P07-SEARCH-ENGINE-BENCHMARK-007`, PASS. ZIP SHA-256 `a9e8d2b9a4a51d9c264ddb7df860db6c4927e37e57dd8ee484de6f467a552dda`; JSON SHA-256 `dfdb9f957a21ee1c289ceab4be34eb95cead0ccaf2227dc07721e3913a929135`.
+
+**Comparable transport baseline — TCP connect latency (ms):**
+- PostgreSQL, 607 samples: p50 1.317 / p95 15.978 / p99 23.412; mean 3.957; max 33.574.
+- OpenSearch, 606 samples: p50 0.860 / p95 4.578 / p99 6.627; mean 1.360; max 11.120.
+- All probes succeeded; zero probe timeouts/errors.
+
+**Protocol-specific client readiness (ms; not equivalent protocol operations):**
+- PostgreSQL psycopg startup/authentication, 607 samples: p50 75.907 / p95 137.517 / p99 162.888; mean 80.653; max 216.277.
+- OpenSearch persistent HTTP connection + successful GET /, 606 samples: p50 5.235 / p95 37.190 / p99 43.997; mean 11.195; max 51.700.
+- Existing connection counters preserved: PostgreSQL 607 attempts/607 successful/6 reconnects/0 retries/0 timeouts/0 errors; OpenSearch 606/606/5/0/0/0. Legacy setup latency is an alias of client readiness.
+
+**Profile and query outcomes:** unchanged approved 100k docs/engine, 5 cold restarts, 5 warm repeats/500 requests, 100×10 sustained, 500×1 burst. Six en/ru/de cases returned 20 hits per engine; zero observed returned-result ACL leakage; stable document counts; 3,000/3,000 concurrency requests succeeded with zero errors.
+- Cold p50/p95/p99 ms: PostgreSQL 2.813/4.166/4.476; OpenSearch 15.679/63.938/66.606.
+- Warm p50/p95/p99 ms: PostgreSQL 1.533/2.242/2.332; OpenSearch 5.398/9.383/13.178.
+- Sustained 100×10: PostgreSQL 920.72 req/s (46.461/126.810/193.815 ms); OpenSearch 695.50 req/s (114.537/175.662/209.700 ms).
+- Burst 500×1: PostgreSQL 177.56 req/s (501.996/869.975/910.873 ms); OpenSearch 369.18 req/s (369.775/524.530/569.540 ms).
+
+**Decision boundary:** standalone TCP probe is comparable network baseline; protocol-specific readiness is directional only. Artifact naming mismatch (005 vs JSON 007) must be corrected. No engine selected. Host page cache not purged; synthetic search-only corpus; no Russian morphology/relevance, production ACL/revocation, integrated full growth corpus or numeric SLO. P07-G04 remains OPEN; P07-G10 NOT PASSED; no production schema/migrations, physical-model acceptance, merge or deployment.
+
+**Next:** fix workflow artifact label to 007, continue G04 evidence requirements without changing approved benchmark profile.
+
+
+## P-07 revision 007 — artifact label correction
+
+- Updated `.github/workflows/package-05-search-benchmark.yml`: upload-artifact name changed from `p07-search-engine-benchmark-005` to `p07-search-engine-benchmark-007`.
+- HLA commit: `860be755d8d4b588a2cd9e79c08e4d8f7de933d7`; workload script, approved profile, metrics and artifact payload path are unchanged.
+- The commit-specific workflow-run lookup returned no push run at the time of this update. Therefore the YAML correction is committed, but a new artifact with the corrected name has not yet been verified. The previously verified run 50519257528 and artifact 17322805513 remain the evidence for the benchmark metrics.
+- Next: trigger/observe the workflow for this commit and verify the uploaded artifact name is `p07-search-engine-benchmark-007`; no need to change benchmark profile or reinterpret prior metrics.
+- P07-G04 remains OPEN; P07-G10 NOT PASSED. No merge, deployment, engine selection, production DDL or migration.
+
+
+## P-07 — artifact 007 verified; Integrated Closure Package approved
+
+**Current state:** Run [50520131702](https://github.com/shubinlabs/human-life-architecture/actions/runs/50520131702) completed SUCCESS on workflow-only commit `860be755d8d4b588a2cd9e79c08e4d8f7de933d7`. Artifact [p07-search-engine-benchmark-007 / 17321914164](https://github.com/shubinlabs/human-life-architecture/actions/runs/50520131702/artifacts/17321914164) was downloaded and inspected. ZIP SHA-256 `7a9c84bfa1780931722369166cd1f03d179474214c5d29671fa4bfb87d4a3739`; JSON run label `P07-SEARCH-ENGINE-BENCHMARK-007`, status PASS, JSON SHA-256 `148b7d0225b1ea2b09334a592ab78c1bdde7ee429fa7d57d9e321566af949c56`. The workload profile is unchanged: 100k docs/engine, five cold, five warm/500 requests, sustained 100×10, burst 500×1. All 3,000 concurrency requests succeeded; zero errors; no observed returned-result ACL leakage.
+
+**Owner decision:** P-07 Integrated Closure Package approved in **hybrid-priority** mode. Evaluate (1) PostgreSQL FTS primary, (2) OpenSearch primary, and (3) hybrid PostgreSQL source-of-truth + OpenSearch derived search projection. Hybrid is the leading hypothesis only; final choice requires comparative evidence.
+
+**Package workstreams:** A) benchmark integrity and repeatability; B) representative integrated HLA workload; C) ACL, visibility, freshness and revocation consistency; D) three-way architecture/operations comparison and ADR; E) evidence matrix and gate closure. Execute through staged checkpoints; keep new benchmark profile changes separately approved.
+
+**Immediate next work:** Package P07-A — analyze both successful revision-007 runs as independent samples, explicitly separate comparable TCP transport from protocol-specific readiness, reconcile variance and limitations, and update evidence. Next design representative corpus and query/read/write mix before authorizing further runs.
+
+**Boundaries unchanged:** PR #42 Draft/Open/unmerged; P07-G04 OPEN; P07-G10 NOT PASSED; no final engine selection, production DDL/migrations, physical-model acceptance, merge or deployment.
+
+
+### P-07 Integrated Closure Package — P07-A preliminary finding
+The two successful revision-007 executions have matching workload parameters and verified artifacts, but material cross-run shifts remain: cold p50 -33%/-40%, warm p50 -34%/-26%, sustained throughput +52%/+28%, burst throughput +60%/+33% (PostgreSQL/OpenSearch). Both engines shift in the same direction, suggesting common environment/cache/load variation; causality is not established. Within-run repeats are not independent runner-level replications. Preserve both runs separately; do not average aggregates or infer a final engine choice. P07-A continues with a minimal environment manifest and reproducibility/reporting specification. Workload profile remains unchanged.
+
+
+## P-07 Integrated Closure Package — P07-A Reproducibility Specification v1.0.0
+
+### Done
+- Added `docs/data-model/P07_BENCHMARK_REPRODUCIBILITY_SPECIFICATION.md` (HLA commit `dbbf73e9250340f93b4f1ef602fef95ea1dbb716`). The specification defines required environment manifest fields (CPU/RAM/storage/OS/runtime/containers/engine versions/configuration), explicit unknown-value handling, run/artifact identity, metric semantics, cache-state labeling, independent-run comparison, variability reporting, evidence packaging, acceptance criteria and permitted conclusions.
+- Linked the normative P07-A specification from `P07_WORKLOAD_ACL_BENCHMARK_PROTOCOL.md` (HLA commit `36b4e257bc7caad746efa847b523fbee2498ee68`).
+- Documented current declared environment (GitHub-hosted ubuntu-latest, Python 3.13, psycopg 3.2.9, PostgreSQL 17, OpenSearch 2.19.1, 1 GiB OpenSearch JVM heap) and explicitly marked exact runner hardware/kernel/Docker/storage/image digests/effective DB config as unknown in existing artifacts.
+- Specified TCP handshake as comparable transport metric and PostgreSQL psycopg startup/auth vs OpenSearch persistent HTTP + GET / as protocol-specific, non-equivalent readiness metrics.
+- Classified the two revision-007 runs as separate observations; profile identity is verified, but cross-run absolute performance comparison is conditionally comparable due to missing exact runner/cache metadata. No pooling/averaging or engine winner claim.
+
+### Checks
+- Read back the new specification and protocol from the HLA branch; confirmed required sections and cross-reference.
+- No benchmark harness, workflow, approved workload parameters, query catalogue, container versions or measurement phases were changed. This was a documentation-only P07-A deliverable; no new benchmark run was triggered or claimed.
+
+### Decisions / boundaries
+- Owner decision remains `approve_hybrid`: hybrid is the leading hypothesis for later three-way evaluation, not a final selection.
+- PR #42 remains unmerged; P07-G04 OPEN; P07-G10 NOT PASSED. No deployment, production DDL, migrations, physical-model approval or engine selection.
+
+### Next step
+- Continue the approved integrated package with P07-B workload design and P07-C ACL/consistency design, using P07-A as the normative reproducibility/evidence standard. Any new run or profile change remains subject to its existing approval boundary.
