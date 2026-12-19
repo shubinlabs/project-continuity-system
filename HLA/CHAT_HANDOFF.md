@@ -1106,3 +1106,11 @@ The owner approved `linux/arm64` as the mandatory runner architecture for all th
 The approval does not authorize provisioning, candidate loading, engine-backed tests, benchmark execution or campaign start. Immutable platform-specific image manifest digests must still be verified for `linux/arm64`; PostgreSQL extensions, OpenSearch plugins, runtime/driver/client versions, and numerical resource/time/spend ceilings remain OWNER REQUIRED. No other previously unknown parameter is approved by this decision.
 
 Readiness remains R-10 OPEN, R-16 PARTIAL and R-17 OPEN. P07-G04 remains OPEN; P07-G10 remains NOT PASSED. Revision-007 remains FROZEN / UNCHANGED.
+
+
+## 2026-12-20 — Common collaboration standard adopted
+
+- The owner approved Personal Collaboration Protocol (PCP) 1.0.0 as the common working standard for HLA, AMS, FREE MAX and all future projects.
+- Canonical standard: `protocol/PERSONAL_COLLABORATION_PROTOCOL_1.0.0.md` in `shubinlabs/project-continuity-system`.
+- PCP governs task execution modes, context recovery, autonomy and approval boundaries, evidence discipline, GitHub workflow, read-back verification, concise reporting and MVP-first scope control. It does not override HLA-specific gates or approvals.
+- This is a collaboration-process decision only. It does not alter HLA stage, P-07.5 scope, readiness, PR states, or any technical architecture decision.
