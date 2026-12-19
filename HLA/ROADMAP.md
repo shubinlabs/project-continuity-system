@@ -842,3 +842,13 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 ### P07-E synthetic contract self-test — terminal result
 - Workflow run `50527039426` completed **SUCCESS** on exact HLA head `7f9c78b108331208b4df7baf6508d2e93a5e271d`; job `synthetic-contract` and the test step both succeeded. Seven unittest cases are present.
 - Evidence is limited to synthetic contract smoke tests. R-19 remains OPEN because this is not the full P07-E harness, Q01–Q18 suite, candidate parity, full ACL matrix or engine-backed validation. No campaign start or production action is authorized.
+
+## 2026-12-20 — P07-E WS-A/WS-B/WS-D synthetic validation package
+
+- HLA branch: stage-03/p07-integrated-closure-2026-12-19-v2.
+- Added tests/p07e_readiness/fixtures/fixture_manifest.json, query_catalog.json (Q01–Q18), acl_matrix.json (public/restricted/closed; five synthetic principals; ACL-01–10 and REV-01–06), validate_contract.py, and expanded test_contract.py; updated .github/workflows/p07e-readiness-selftest.yml to validate fixtures before tests.
+- Validator-inclusive GitHub Actions run 50527451342 SUCCESS on head d4501f60a0313f5a9d53940eb3ac47b3184f3f01; both fixture validator and unittest steps succeeded. Package 2 workflow run 50527493739 SUCCESS on 02eae0985e396f2d8c86c43dba1d8af755320d50.
+- Readiness updated to 5 PASS / 7 PARTIAL / 5 OPEN / 3 NOT EVALUABLE. R-07 and R-11 moved OPEN→PARTIAL; R-19 moved OPEN→PARTIAL. R-05/R-06 remain PARTIAL because full-corpus generator/transformation and candidate load receipts/parity are absent. R-08/R-10/R-14/R-17/R-18 remain OPEN. Owner-approved NOT EVALUABLE remains limited to R-12/R-13/R-15.
+- The fixture manifest records approved Package 5 dimensions/hash but its local sample is explicitly not the full 1.46m-record corpus. Distribution parameters remain UNKNOWN. The parity validator checks declared receipts only; no candidate receipts exist, so engine-backed parity is NOT EVALUABLE.
+- Updated HLA manifest and workstream closure record with evidence. No benchmark/engine candidate was run; revision-007 unchanged; no production DDL/migrations/IAM/RLS, provisioning or merge. PR #42 remains Draft/Open/Unmerged. P07-G04 OPEN; P07-G10 NOT PASSED.
+- Next: WS-A close generator/distribution/load parity evidence; WS-B bind Q01–Q18 to full generated fixture and freeze workload mix; WS-D expand graph/facet/race/zero-leak cases; then WS-C/WS-E and final harness evidence. No campaign start without separate authorization.
