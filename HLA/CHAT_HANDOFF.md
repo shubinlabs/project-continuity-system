@@ -1237,3 +1237,41 @@ Resolve physical runner/topology and numeric resource/time/spend ceilings, then 
 
 ### Next step
 Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool and opensearch-py on ARM64 without opening database/search connections or starting engines; capture any required system-library prerequisite separately. Continue to leave topology/resource ceilings unresolved until owner decisions.
+
+
+## 2026-12-20 — WS-C ARM64 Python import / libpq smoke check
+
+### Done
+- Added `.github/workflows/p07-wsc-arm64-python-import-smoke.yml` to HLA branch `stage-03/p07-wsc-wse-contracts-v1`.
+- GitHub Actions run #2 SUCCESS: https://github.com/shubinlabs/human-life-architecture/actions/runs/50539148955
+- Source commit: `f69bb4f610b3e26c37b41d258c10d5e2e56cfaa7`; workflow job: `155942775070`.
+- Native runner: `ubuntu-24.04-arm`; Python 3.13.18; architecture `aarch64`.
+- System libpq found and loaded: `libpq.so.5` at `/lib/aarch64-linux-gnu/libpq.so.5`; pkg-config reports 19.0; `psycopg.pq.version()` reports 190000.
+- Imports passed without connecting: `psycopg`, `psycopg.pq`, `psycopg_pool`, `opensearchpy.OpenSearch`.
+- Direct versions matched: psycopg 3.3.10; psycopg_pool 3.3.4; opensearch-py 3.2.0.
+- No DB/search endpoint was contacted. No images pulled, containers/engines started, candidate data loaded, or benchmarks run.
+- Recorded the evidence in the three HLA WS-C/P07-E manifests.
+
+### Files
+- HLA: `.github/workflows/p07-wsc-arm64-python-import-smoke.yml`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+
+### Commits
+- Workflow: `f69bb4f610b3e26c37b41d258c10d5e2e56cfaa7`.
+- WS-C manifest: `2f50165d04a8333b61281c661fb4f0c26e6f871c`.
+- Campaign manifest: `7a9dad0e1bba94b8ad0be6921650b4ab92af57e4`.
+- OD/closure record: `a7805030af77de1a1ffe1aa50b8142c12800d4cf`.
+
+### Checks / interpretation
+- Dependency lock + binary-only installation previously passed: workflow https://github.com/shubinlabs/human-life-architecture/actions/runs/50538794527.
+- Python client imports and libpq dynamic loading passed on native ARM64 runner.
+- Observed libpq 19.0 is a runner-provided environment fact, NOT an owner-approved libpq pin and NOT a PostgreSQL server version. Candidate runtime image/system-library parity remains unspecified.
+- Mermaid validation workflow #816 passed on preceding HEAD `696a60f49cef9eb542472598b9ecea23478aef1a`; current HEAD advanced with import-smoke workflow and docs, so do not claim Mermaid validation for current HEAD until a new run passes.
+- PR #68 remains Draft/Open/Unmerged; no merge/deploy requested.
+
+### Open issues / next step
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- Physical topology and numeric CPU/memory/storage/network/time/spend ceilings remain unresolved.
+- Next: define the remaining candidate environment envelope (runner/container topology, system-library parity, numeric resource/time/spend ceilings) as explicit owner-decision items. Do not pull images, provision, start engines, load candidate data or launch a benchmark without separate owner approval.
