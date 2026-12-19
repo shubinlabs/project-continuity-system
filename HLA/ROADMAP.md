@@ -864,3 +864,52 @@ No P-07 gate closed. Stage 3 remains In Progress; physical audit remains NOT PAS
 - Merge подтверждён GitHub. Отдельный GitHub Pages deployment run именно для merge commit в доступном результате пока не подтверждён; поэтому публикацию обновлённой версии не заявляем. Прямая проверка preview URL через браузерный источник не удалась.
 - Preview: https://shubinlabs.github.io/human-life-architecture/?article=01-02&version=0.4.0
 - Next: подтвердить Pages deployment на main и проверить доступность/отображение ссылок в preview; затем продолжить финальную проверку соответствия источников утверждениям статьи. Не переключать published/default version без отдельного редакционного принятия.
+
+
+## 2026-12-20 — P-07-E Synthetic Validation Profile v1.0 approved and implemented
+
+**HLA global stage:** 3 of 16 — Data Model, In Progress.  
+**Current track:** P-07.5 — Unified Evidence Closure & Physical Model Re-Audit.
+
+### Done
+- Owner approved **Synthetic Validation Profile v1.0**, graph variant **B**, and all other proposed distributions. Seed: `20261219`.
+- Added deterministic streaming generator `docs/data-model/p07-workload/p07e_synthetic_validation_profile_v1.py` and profile specification `docs/data-model/p07-workload/P07E_SYNTHETIC_VALIDATION_PROFILE_V1.md`.
+- Graph B realized exactly: 80,000 entities × 4 outgoing edges; 15,000 × 12; 5,000 × 100; total 1,000,000 relations.
+- Generator checks exact dataset counts and all approved realized distributions; produces a machine-readable manifest and deterministic gzip/JSONL output.
+- Q01–Q18 now carry SHA-256 checksums for expected-ID lists and canonical case descriptors; validator and unittest suite enforce them.
+- Updated P07-E fixture manifest, OD/workstream closure record and final campaign readiness manifest.
+
+### Files
+- `docs/data-model/p07-workload/p07e_synthetic_validation_profile_v1.py`
+- `docs/data-model/p07-workload/P07E_SYNTHETIC_VALIDATION_PROFILE_V1.md`
+- `.github/workflows/package-05-growth-corpus.yml`
+- `tests/p07e_readiness/fixtures/fixture_manifest.json`
+- `tests/p07e_readiness/fixtures/query_catalog.json`
+- `tests/p07e_readiness/validate_contract.py`
+- `tests/p07e_readiness/test_contract.py`
+- `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+- `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+
+### Commits and checks
+- Current PR #42 branch head at last read-back: `a7f99f1e2fd278d7dfe62b77780b0ba1d45a7004`.
+- Full synthetic corpus workflow [50530115978](https://github.com/shubinlabs/human-life-architecture/actions/runs/50530115978): **SUCCESS**, exact head `6b0c36aeda982f4b0daaf0de8700818c5d1df65f`; 1,460,000 records; logical JSONL SHA-256 `5f038954f35ce5ad88a6230ae6edd4377d57df663a4ea7d482653dca4a7875a5`.
+- Artifact: `hla-p07e-synthetic-validation-profile-v1`, ID `17325924502`, digest `sha256:25d6fe32116c21987f6899e0ea798d2d4f0329cce0857fa8bb1c721ea6df9796`.
+- Q01–Q18 validator/self-test [50530016161](https://github.com/shubinlabs/human-life-architecture/actions/runs/50530016161): **SUCCESS**, validator passed, 18 tests passed.
+- Latest readiness self-test [50530242317](https://github.com/shubinlabs/human-life-architecture/actions/runs/50530242317): **SUCCESS** on exact head `f03f8d22950a986a70cc77b2f0767cdeb8299f15`.
+- At last read-back, Package 2 run `50530275527` and Mermaid validation `50530275565` on current PR head `a7f99f1...` were still in progress. Do not claim full PR CI green.
+
+### Decisions and boundaries
+- Revision-007 remains FROZEN / UNCHANGED.
+- This is synthetic generation/structural validation only. No candidate engine was loaded; no candidate parity, latency, throughput, concurrency or SLO result is claimed.
+- No production IAM/RLS/adapters, DDL, migrations, provisioning, physical-model acceptance, engine selection, PR merge or deployment.
+- PR #42 remains Draft/Open/Unmerged. P07-G04 remains OPEN; P07-G10 remains NOT PASSED.
+- Readiness remains 5 PASS / 7 PARTIAL / 5 OPEN / 3 NOT EVALUABLE. R-05/R-06/R-07 remain PARTIAL; R-08 remains OPEN. NOT EVALUABLE remains only R-12/R-13/R-15.
+
+### Open issues
+- Candidate-specific transformations, candidate load receipts, source/projection watermark reconciliation and actual three-candidate parity.
+- Bind Q01–Q18 expected-answer groups to stable IDs in the full generated corpus and executable candidate semantics.
+- Freeze workload request mix, lifecycle transition rates and phase schedule.
+- WS-C/WS-E candidate/environment/recovery/evidence work remains incomplete.
+
+### Next step
+Bind Q01–Q18 known-answer groups to stable full-corpus IDs and extend structural validation; then freeze the separate request-mix/phase contract. Do not start candidate loading or the integrated campaign without separate owner authorization.
