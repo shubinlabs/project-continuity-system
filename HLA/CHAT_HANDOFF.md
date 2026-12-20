@@ -1419,3 +1419,39 @@ Complete the documentary runtime recipe/hardening decision, including whether CA
 - HLA runtime parity, candidate manifest, campaign manifest and OD/closure record were read back. Stale pending-ratification and pending-snapshot status lines were reconciled.
 - HLA Mermaid validation for HEAD `a161b9f1de5141137e2f519e80fa2a5403853ebc`: run [50575111752](https://github.com/shubinlabs/human-life-architecture/actions/runs/50575111752), still queued/in progress at read-back; verify terminal result before claiming pass.
 - Debian snapshot closure workflow remains SUCCESS on source commit `5963846a94c2582c0d029123b5b4863cf60d3989`; its audit artifact is [17345306228](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857/artifacts/17345306228).
+
+
+## P-07.5 runtime recipe and hardening checkpoint — 2026-12-20
+
+### Done
+- Added `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` (v0.1.0): reproducibility contract, non-executable Dockerfile skeleton, runtime hardening profile, smoke-check contract, and CA trust-store comparison.
+- Updated `WS_C_ARM64_RUNTIME_PARITY_AUDIT.md` §14 to link the recipe and record the unresolved CA choice and base-aware package delta.
+- Preserved all owner-ratified pins and the verified Debian snapshot/18-package mandatory `libpq5` closure without changing them.
+- Distinguished Python `certifi` in the existing `opensearch-py` lock from Debian's OS CA trust store.
+- Corrected the interpretation of the 18-package closure: it was resolved from an empty installed-package status and is not an exact incremental install list for the pinned Python base.
+
+### Files / commits
+- HLA branch: `stage-03/p07-wsc-wse-contracts-v1`.
+- HLA commit adding recipe: `d2217f75619da5ea35e469f5676073786af49d49`.
+- HLA commit linking parity audit: `532237a43fae26c90398373ee6f27b38ffd09e08`.
+- Latest verified HLA HEAD: `532237a43fae26c90398373ee6f27b38ffd09e08` (two commits ahead of prior checkpoint `a161b9f1de5141137e2f519e80fa2a5403853ebc`; zero behind).
+- Recipe and parity audit were fetched again from the branch after writes; contents and blob SHAs were read back.
+
+### Checks / evidence
+- Existing Debian closure audit remains SUCCESS: [run 50574899857](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857); artifact [17345306228](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857/artifacts/17345306228), SHA-256 `a3ce06514483b6269ff0bbc7d5d2220a7753ee86c02c36d50302dcca89e5ac67`.
+- Earlier Mermaid render validation for HEAD `a161b9f1de5141137e2f519e80fa2a5403853ebc` is now terminal SUCCESS: run [50575111752](https://github.com/shubinlabs/human-life-architecture/actions/runs/50575111752), all 17 job steps completed. This validates that prior HEAD only; it is not a Mermaid check for the two new documentation commits.
+- No new runtime image, package or engine checks were run.
+
+### Decisions / open issues
+- CA choice is NOT APPROVED. Variant A: no OS CA bundle, requiring explicit mounted CA files for libpq and certifi/explicit CA configuration for OpenSearch. Variant B: include Debian `ca-certificates`, recommended as the operational default but still requiring a separate owner decision and a complete same-snapshot dependency closure.
+- The exact `ca-certificates` version/hash/size and incremental dependency delta have not yet been resolved against snapshot `20261219T084158Z`; the existing 18-package audit explicitly excluded Recommends.
+- Pinned Python base's installed package inventory is UNKNOWN; therefore the exact incremental APT plan and any potential version downgrade remain unverified.
+- Hash-verified build-time Python installer/export from `uv.lock` remains open.
+- UID/GID `10001:10001`, read-only root filesystem, drop-all-capabilities and no-new-privileges are proposals, not owner-ratified settings.
+- Derived image digest UNKNOWN; no image pull/build/install/provisioning authorized or performed.
+- HLA PR #68 and PCS PR #7 remain Draft / Open / Unmerged; no merge/deployment performed.
+- Global stage: Stage 3/16 — Data Model, In Progress. Track: P-07.5 — Unified Evidence Closure & Physical Model Re-Audit.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Run a separate metadata-only audit for the exact `ca-certificates` package and its full incremental dependency closure against the already pinned Debian snapshot, preserving the existing mandatory 18-package artifact unchanged. Then present the A/B CA decision for owner selection. Do not pull/build/install/provision anything.
