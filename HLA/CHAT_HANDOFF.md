@@ -1526,3 +1526,26 @@ CA Variant B is owner-approved. Next continue with documentation/metadata-only r
 The owner decision explicitly does not authorize image pull/build, package archive download, package installation, provisioning, container/engine startup, candidate loading, TLS endpoint testing or benchmark execution. No such actions were performed. UID/GID and container hardening baseline remain separate owner decisions.
 
 HLA PR #68 and PCS PR #7 remain Draft / Open / Unmerged; no merge or deployment was performed.
+
+
+## 2026-12-20 — Owner approval: common ARM64 Python runtime UID/GID
+
+### Done
+- Owner explicitly approved UID/GID `10001:10001` for the shared ARM64 Python runtime used by PG-FTS, OS-AUTH and HYBRID (disposable synthetic validation only).
+- Recorded the decision in HLA runtime recipe/hardening, runtime parity audit and candidate environment manifest.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md`
+
+### Decisions / boundaries
+- Approved runtime identity: UID `10001`, GID `10001`.
+- This approval is limited to UID/GID. Read-only root filesystem, drop-all-capabilities, `no-new-privileges`, secret mounts, network/egress policy and other hardening settings remain separate proposals/decisions.
+- Image build/install is explicitly NOT AUTHORIZED. No image pull/build, package download/install, provisioning, container/engine startup, candidate loading, endpoint test or benchmark is authorized or performed.
+- PR #68 (HLA) and PR #7 (PCS) remain Draft/Open/Unmerged; no merge or deployment requested.
+- Revision-007 remains FROZEN / UNCHANGED; P07-G04 OPEN; P07-G10 NOT PASSED.
+
+### Next step
+Continue documentation/metadata-only runtime closure. Resolve the hash-verified Python installer/export and base-aware APT plan without pulling/building an image or installing packages. Seek separate owner decisions for each remaining hardening control before implementation.
