@@ -1498,4 +1498,31 @@ CA package metadata audit is now complete against the fixed snapshot; present th
 - R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 
 ### Next step
-Present separate owner decisions for the CA trust-store variant and the proposed runtime hardening baseline. After the decisions, continue only with metadata/documentation work unless image inspection/build is separately authorized.
+CA Variant B is owner-approved. Next continue with documentation/metadata-only runtime closure work; do not pull/build/install/provision or start containers without separate explicit authorization. UID/GID and container hardening decisions remain open.
+
+
+## Owner decision: include Debian system CA trust store — 2026-12-20
+
+### Decision
+- Owner explicitly approved Variant B for the common ARM64 Python runtime.
+- Include Debian `ca-certificates=20250419+deb13u1` from snapshot `20261219T084158Z`.
+- Approved reference closure: 21 packages / 9,511,444 bytes from empty installed-package status; +3 packages / 1,770,644 bytes versus the no-CA reference (`ca-certificates`, `debconf`, `openssl`).
+- Exact package SHA-256 values and snapshot evidence remain in HLA `WS_C_DEBIAN_ARM64_CA_CERTIFICATES_OPTIONAL_CLOSURE_V1.md`.
+- Actual incremental delta against the pinned Python base remains UNKNOWN; the base inventory has not been inspected.
+
+### HLA records updated
+- `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- `WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- `WS_C_DEBIAN_ARM64_CA_CERTIFICATES_OPTIONAL_CLOSURE_V1.md`
+- `P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+
+### HLA commits
+- `d7b10c2249a9f91aff92d0bda237258bed22910a` — runtime recipe approval.
+- `11643addee6fcf9faae788fd4834f0d19af31a37` — parity audit approval.
+- `a9459107863c34d9557c7a0e1b9a4808cf687523` — CA closure approval.
+- `6418efe55853e79bd9c2e133a8de6e5fcedd9821` — candidate environment manifest.
+
+### Authorization boundary
+The owner decision explicitly does not authorize image pull/build, package archive download, package installation, provisioning, container/engine startup, candidate loading, TLS endpoint testing or benchmark execution. No such actions were performed. UID/GID and container hardening baseline remain separate owner decisions.
+
+HLA PR #68 and PCS PR #7 remain Draft / Open / Unmerged; no merge or deployment was performed.
