@@ -1454,4 +1454,48 @@ Complete the documentary runtime recipe/hardening decision, including whether CA
 - R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 
 ### Next step
-Run a separate metadata-only audit for the exact `ca-certificates` package and its full incremental dependency closure against the already pinned Debian snapshot, preserving the existing mandatory 18-package artifact unchanged. Then present the A/B CA decision for owner selection. Do not pull/build/install/provision anything.
+CA package metadata audit is now complete against the fixed snapshot; present the A/B CA decision for owner selection. The base-aware incremental package delta remains UNKNOWN until image package inventory is separately authorized. Do not pull/build/install/provision anything.
+
+
+## P-07.5 CA trust-store metadata comparison — 2026-12-20
+
+### Done
+- Added `scripts/p07_wsc_debian_ca_certificates_closure_audit.py` and `.github/workflows/p07-wsc-debian-ca-closure-audit.yml`.
+- Ran signed Debian snapshot APT simulations for both profiles, preserving the original 18-package closure as the no-CA baseline.
+- Added `docs/data-model/p07-workstreams/WS_C_DEBIAN_ARM64_CA_CERTIFICATES_OPTIONAL_CLOSURE_V1.md` with exact metadata for the optional delta.
+- Updated the runtime recipe and runtime parity audit with the verified CA comparison.
+
+### CA closure result
+- Fixed snapshot: `20261219T084158Z`; `trixie` + `trixie-security`, `main`; target ARM64.
+- Without OS CA package: 18 packages / 7,740,800 bytes.
+- With `ca-certificates`: 21 packages / 9,511,444 bytes.
+- Empty-status delta: 3 packages / 1,770,644 bytes:
+  - `ca-certificates=20250419+deb13u1`, `all`, 160,720 bytes, SHA-256 `c10585ac22c7f617a73d394eea29ba71d0356f350ae973b19043d1b017f80f54`.
+  - `debconf=1.5.91`, `all`, 121,088 bytes, SHA-256 `1ddc7e6c5925f748eefb7ca811d98e049f18c158bb21fbc7e122262ce6011e49`.
+  - `openssl=3.5.10-1~deb13u1`, `arm64`, 1,488,836 bytes, SHA-256 `d7ea0b39752015615fe84e30db6dd724da8d0a27a506b75f3aa83814d84cf6d4`.
+- APT signature verification succeeded; recommendations remained excluded. No `.deb` archives downloaded or installed.
+- Workflow [50654670739](https://github.com/shubinlabs/human-life-architecture/actions/runs/50654670739), SUCCESS; job `156303762409`; artifact [17377835831](https://github.com/shubinlabs/human-life-architecture/actions/runs/50654670739/artifacts/17377835831), SHA-256 `90d7e51b7d22bc36148c197e8dc3f115c733e66c000dc56e61c1e6ac03517182`.
+- Existing mandatory closure run [50574899857](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857) remains SUCCESS and unchanged.
+
+### Files / commits
+- HLA branch: `stage-03/p07-wsc-wse-contracts-v1`.
+- CA audit script commit: `a9bbe39b00fbb0000dd3dcc7e986040a18dc069a`.
+- CA audit workflow commit: `2e2571b02242a9caeb0e331b0d01c21ecf55af88`.
+- Optional CA closure document commit: `90c289c695a9b68adc5df517f782ea6bdfc91a0c`.
+- Runtime recipe CA evidence update: `7975041a1f489cdea13f47b41eb13db5e7985788`.
+- Runtime parity CA evidence update: `acfe198d0dc2c610bd94a3c14e921ec97a36616c`.
+- Latest HLA branch comparison: 7 commits ahead of prior checkpoint `a161b9f1de5141137e2f519e80fa2a5403853ebc`, 0 behind.
+- Recipe, optional CA closure and parity audit were fetched from the HLA branch after updates; their content and blob SHAs were read back.
+
+### Decisions / open issues
+- CA variant selection remains OPEN. Variant B is operationally recommended; its 3-package / 1,770,644-byte empty-status delta is now metadata-pinned. Variant A remains viable with explicit CA file configuration for every TLS client.
+- The 3-package delta is not the actual incremental change against the pinned Python base. Base package inventory remains UNKNOWN; no image pull was performed.
+- Runtime recipe remains a non-executable skeleton pending base-aware APT plan and hash-verified Python installer/export.
+- Proposed hardening settings (UID/GID 10001:10001, read-only root FS, drop all capabilities, no-new-privileges, etc.) still require owner ratification.
+- No image pull/build, package download/install, provisioning, container/engine startup, candidate load or benchmark was performed.
+- HLA PR #68 and PCS PR #7 remain Draft / Open / Unmerged; no merge/deployment performed.
+- Global stage: Stage 3/16 — Data Model, In Progress. Track: P-07.5 — Unified Evidence Closure & Physical Model Re-Audit.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Present separate owner decisions for the CA trust-store variant and the proposed runtime hardening baseline. After the decisions, continue only with metadata/documentation work unless image inspection/build is separately authorized.
