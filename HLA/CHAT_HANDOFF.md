@@ -1355,3 +1355,56 @@ Obtain owner ratification of the proposed Python base child digest and libpq5 pa
 
 ### Next step
 Complete Debian snapshot and transitive package closure, then submit the runner/container/network topology and resource/operational limits for explicit owner approval. Do not build/pull images, install packages, provision or run engines without separate authorization.
+
+
+## 2026-12-20 — WS-C Debian snapshot and ARM64 libpq5 dependency closure
+
+### Done
+- Fixed Debian snapshot timestamp: `20261219T084158Z`.
+- Snapshot sources: Debian `trixie/main` and `trixie-security/main`, both at the same timestamp.
+- The exact owner-ratified target `libpq5=17.12-0+deb13u1` (`arm64`) resolved successfully using APT simulation with an empty installed-package status and `--no-install-recommends`.
+- Complete mandatory binary closure: 18 ARM64 packages including `libpq5`; aggregate package archive size 7,740,800 bytes from repository metadata.
+- Exact versions, filenames, sizes, dependency fields and SHA-256 values are recorded in HLA `docs/data-model/p07-workstreams/WS_C_DEBIAN_ARM64_LIBPQ5_DEPENDENCY_CLOSURE_V1.md`.
+- Debian 13 archive and security signing-key files were verified against pinned SHA-256 values and primary fingerprints. APT signed-index refresh and dependency simulation passed.
+- Optional Recommends were excluded and listed separately (including `ca-certificates`); no recommendations were silently added to the mandatory closure.
+
+### Files
+- HLA: `scripts/p07_wsc_debian_snapshot_closure_audit.py`
+- HLA: `.github/workflows/p07-wsc-debian-snapshot-closure-audit.yml`
+- HLA: `docs/data-model/p07-workstreams/WS_C_DEBIAN_ARM64_LIBPQ5_DEPENDENCY_CLOSURE_V1.md`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+- HLA PR #68: https://github.com/shubinlabs/human-life-architecture/pull/68
+
+### Commits
+- Metadata-only resolver script: `4452ae75d4a2ba0c75db78cc3bb09900eed336f3`.
+- Snapshot closure workflow: `a717f3505202bfb14d161765085f9c04c68cf638`.
+- Signing-key fingerprint verification hardening: `5963846a94c2582c0d029123b5b4863cf60d3989`.
+- Closure evidence document: `a589ddbe59a83a5cba8791067e7b00ea0de963b2`.
+- Runtime parity audit update: `cc5c67b785e9e80e5146f36bf9949afbf0060cb2`.
+- Candidate manifests update: `42d4e7f6e3181fd79a24422f6e2464fa1edaec23`.
+- Campaign manifest update: `4da297b8700991005095a09460a9c737b8f3bc63`.
+- OD/closure record update: `92dc57d231127cd8c914574e509b7469f43a898b`.
+
+### Checks / evidence
+- Final Debian closure workflow run [50574899857](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857) SUCCESS; job `156054968531`; source commit `5963846a94c2582c0d029123b5b4863cf60d3989`.
+- Machine-readable artifact [17345306228](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857/artifacts/17345306228); artifact SHA-256 `a3ce06514483b6269ff0bbc7d5d2220a7753ee86c02c36d50302dcca89e5ac67`.
+- APT used an empty installed-package status, so 18 packages represent a conservative complete closure, not the incremental package delta against the Python base image.
+- Repository indexes and signing-key metadata were downloaded; no `.deb` payload was downloaded or installed. No OCI image pulled/built, no container/engine started, no candidate data loaded, no benchmark run.
+- HLA Mermaid validation for earlier head `a90da8627f1d31158865b13249c2f686e070e3db` had SUCCESS. Mermaid validation for the then-current head after closure updates was still pending at this checkpoint; verify its terminal result before reporting.
+- HLA PR #68 remains Draft / Open / Unmerged. PCS PR #7 remains Draft / Open / Unmerged. No merge or deployment performed.
+
+### Decisions / open issues
+- Owner-ratified for disposable synthetic validation only: common ARM64 Python base child digest and exact `libpq5` package pin.
+- Debian snapshot timestamp and mandatory `libpq5` dependency closure: METADATA VERIFIED.
+- Actual incremental package delta against the Python base image remains UNKNOWN until its installed package inventory is inspected during a separately authorized build/inspection.
+- Optional recommendations such as `ca-certificates` are not included in the required closure; include only through an explicit runtime recipe decision and separate closure.
+- Derived runtime recipe/hardening and final image digest remain open.
+- Runner/container/network topology remains proposed, not approved.
+- Numeric CPU/memory/storage/network/wall-clock/spend ceilings remain unresolved.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Complete the documentary runtime recipe/hardening decision, including whether CA certificates and other optional recommendations are required; then submit runner/container/network topology and numeric resource/operational limits for owner approval. Do not download package payloads, pull/build images, install packages, provision containers, start engines, load candidate data or launch benchmarks without separate explicit authorization.
