@@ -1275,3 +1275,305 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 - R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 - Physical topology and numeric CPU/memory/storage/network/time/spend ceilings remain unresolved.
 - Next: define the remaining candidate environment envelope (runner/container topology, system-library parity, numeric resource/time/spend ceilings) as explicit owner-decision items. Do not pull images, provision, start engines, load candidate data or launch a benchmark without separate owner approval.
+
+
+## 2026-12-20 — WS-C common ARM64 runtime base audit and topology proposal
+
+### Done
+- Owner approved the principle of one common pinned ARM64 adapter-runtime base for PG-FTS, OS-AUTH and HYBRID.
+- Selected a technical candidate base, pending owner ratification:
+  - `docker.io/library/python:3.13.18-slim-trixie@sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72`
+  - Platform `linux/arm64/v8`; OCI index digest `sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534`.
+  - Debian 13 Trixie; Python 3.13.18.
+- Selected technical candidate PostgreSQL client system package, pending owner ratification:
+  - `libpq5=17.12-0+deb13u1`, ARM64.
+  - SHA-256 `bd9032e803a1513fa85aea93e9b239cf4ecbebf9ec0f87b5ecd70448f9c1c3bb`.
+- Added a metadata-only GitHub Actions audit workflow. It resolves and verifies the OCI index and ARM64 child manifest, checks OCI config OS/architecture/Python version, and downloads/checksums/inspects the Debian package without installing it.
+- Audit workflow SUCCESS: https://github.com/shubinlabs/human-life-architecture/actions/runs/50540014455
+  - Source commit: `989334aca37c3ecc731e96627faa441f4cce982a`.
+  - Job: `155945494207`.
+- Added a separate ARM64 runtime parity audit and recorded results in all three HLA WS-C/P07-E artifacts.
+- Added a proposed sequential runner/container/network topology for owner review: one ephemeral ARM64 runner for the sequence; candidate-specific containers, private networks and volumes; no public DB/search ports or production dependencies; verify teardown before advancing.
+
+### Files
+- HLA: `.github/workflows/p07-wsc-arm64-runtime-manifest-audit.yml`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+- PR #68: https://github.com/shubinlabs/human-life-architecture/pull/68
+
+### Commits
+- Runtime audit workflow final: `989334aca37c3ecc731e96627faa441f4cce982a`.
+- Runtime parity audit: `66241c768953270d7d79179ce3fbc8aba8f792e4`.
+- WS-C manifest + topology proposal: `5da1be0dbf997729dc742d89c38086094b98c1ee`; subsequent manifest evidence update: `5da1be0dbf997729dc742d89c38086094b98c1ee`.
+- Campaign manifest: `39a64d78c3b1794a3822fcd9d2f6a72212438353`.
+- OD/closure record: `a90da8627f1d31158865b13249c2f686e070e3db`.
+- HLA PR #68 remains Draft / Open / Unmerged; latest head at this checkpoint: `a90da8627f1d31158865b13249c2f686e070e3db`.
+
+### Checks / boundaries
+- Runtime audit run #15 SUCCESS; exact index/child digests and package checksum/metadata verified. No image layers were pulled; no package installed.
+- Prior Python dependency lock and ARM64 module import/libpq smoke checks remain successful (runs 50538794527 and 50539148955).
+- Mermaid validation for the latest HLA head `a90da8627f1d31158865b13249c2f686e070e3db` was pending at last check; do not report it as passed until its terminal result is read.
+- No derived runtime image was built; final derived image digest remains UNKNOWN.
+- No containers/engines were started, no candidate data loaded, no benchmark/campaign run, and no provisioning authorized.
+
+### Decisions / open issues
+- Owner-approved: common runtime principle only. Exact base image child digest and `libpq5` version/hash are technical selections pending owner ratification.
+- Topology section is a proposal, not approved. Runner class, Docker Engine pin policy, network egress boundary and cache protocol remain OWNER REQUIRED.
+- Debian snapshot timestamp and full transitive OS package closure remain unresolved; final derived runtime recipe/hardening and digest remain unresolved.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; readiness 6 PASS / 7 PARTIAL / 4 OPEN / 3 NOT EVALUABLE.
+- P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- Physical runner/topology details and numeric CPU/memory/storage/network/wall-clock/spend ceilings remain unresolved. WS-E retention/replay/backup and evidence-custody decisions remain open.
+
+### Next step
+Obtain owner ratification of the proposed Python base child digest and libpq5 package pin, and review the proposed runner/container/network topology. Then close the Debian snapshot/package-closure detail and continue with numeric resource and operational ceilings. Do not pull/build images, provision containers, start engines, load candidate data or launch benchmarks without separate authorization.
+
+
+## 2026-12-20 — WS-C runtime pin owner ratification
+
+### Done
+- Owner explicitly ratified the common ARM64 Python base child-manifest pin for disposable synthetic validation only: `docker.io/library/python:3.13.18-slim-trixie@sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72` (`linux/arm64/v8`).
+- Owner explicitly ratified Debian `libpq5=17.12-0+deb13u1`, ARM64, SHA-256 `bd9032e803a1513fa85aea93e9b239cf4ecbebf9ec0f87b5ecd70448f9c1c3bb`.
+- HLA records updated in runtime parity audit, WS-C candidate manifests, P07-E final campaign manifest and OD/closure record.
+- Previously pending Mermaid validation for HLA head `a90da8627f1d31158865b13249c2f686e070e3db` completed SUCCESS: run [50540292194](https://github.com/shubinlabs/human-life-architecture/actions/runs/50540292194), job `155946361945`; ER coverage validation and all fenced Mermaid rendering passed.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+- PCS: `HLA/CHAT_HANDOFF.md`
+
+### Boundaries / open issues
+- Ratification is for disposable synthetic validation only. It does not authorize image pull/build, package installation, provisioning, container/engine startup, candidate loading or benchmark/campaign execution.
+- Debian snapshot timestamp and complete transitive OS package closure remain open.
+- Derived runtime image recipe/hardening and digest remain open; no derived image built.
+- Runner/container/network topology remains proposed and unapproved.
+- Numeric CPU/memory/storage/network/wall-clock/spend ceilings remain unresolved.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Complete Debian snapshot and transitive package closure, then submit the runner/container/network topology and resource/operational limits for explicit owner approval. Do not build/pull images, install packages, provision or run engines without separate authorization.
+
+
+## 2026-12-20 — WS-C Debian snapshot and ARM64 libpq5 dependency closure
+
+### Done
+- Fixed Debian snapshot timestamp: `20261219T084158Z`.
+- Snapshot sources: Debian `trixie/main` and `trixie-security/main`, both at the same timestamp.
+- The exact owner-ratified target `libpq5=17.12-0+deb13u1` (`arm64`) resolved successfully using APT simulation with an empty installed-package status and `--no-install-recommends`.
+- Complete mandatory binary closure: 18 ARM64 packages including `libpq5`; aggregate package archive size 7,740,800 bytes from repository metadata.
+- Exact versions, filenames, sizes, dependency fields and SHA-256 values are recorded in HLA `docs/data-model/p07-workstreams/WS_C_DEBIAN_ARM64_LIBPQ5_DEPENDENCY_CLOSURE_V1.md`.
+- Debian 13 archive and security signing-key files were verified against pinned SHA-256 values and primary fingerprints. APT signed-index refresh and dependency simulation passed.
+- Optional Recommends were excluded and listed separately (including `ca-certificates`); no recommendations were silently added to the mandatory closure.
+
+### Files
+- HLA: `scripts/p07_wsc_debian_snapshot_closure_audit.py`
+- HLA: `.github/workflows/p07-wsc-debian-snapshot-closure-audit.yml`
+- HLA: `docs/data-model/p07-workstreams/WS_C_DEBIAN_ARM64_LIBPQ5_DEPENDENCY_CLOSURE_V1.md`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- HLA: `docs/data-model/P07_E_FINAL_CAMPAIGN_MANIFEST_v1.0.0.md`
+- HLA: `docs/data-model/P07_E_OD_APPROVAL_AND_WORKSTREAM_CLOSURE_RECORD_v1.0.0.md`
+- HLA PR #68: https://github.com/shubinlabs/human-life-architecture/pull/68
+
+### Commits
+- Metadata-only resolver script: `4452ae75d4a2ba0c75db78cc3bb09900eed336f3`.
+- Snapshot closure workflow: `a717f3505202bfb14d161765085f9c04c68cf638`.
+- Signing-key fingerprint verification hardening: `5963846a94c2582c0d029123b5b4863cf60d3989`.
+- Closure evidence document: `a589ddbe59a83a5cba8791067e7b00ea0de963b2`.
+- Runtime parity audit update: `cc5c67b785e9e80e5146f36bf9949afbf0060cb2`.
+- Candidate manifests update: `42d4e7f6e3181fd79a24422f6e2464fa1edaec23`.
+- Campaign manifest update: `4da297b8700991005095a09460a9c737b8f3bc63`.
+- OD/closure record update: `92dc57d231127cd8c914574e509b7469f43a898b`.
+
+### Checks / evidence
+- Final Debian closure workflow run [50574899857](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857) SUCCESS; job `156054968531`; source commit `5963846a94c2582c0d029123b5b4863cf60d3989`.
+- Machine-readable artifact [17345306228](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857/artifacts/17345306228); artifact SHA-256 `a3ce06514483b6269ff0bbc7d5d2220a7753ee86c02c36d50302dcca89e5ac67`.
+- APT used an empty installed-package status, so 18 packages represent a conservative complete closure, not the incremental package delta against the Python base image.
+- Repository indexes and signing-key metadata were downloaded; no `.deb` payload was downloaded or installed. No OCI image pulled/built, no container/engine started, no candidate data loaded, no benchmark run.
+- HLA Mermaid validation for earlier head `a90da8627f1d31158865b13249c2f686e070e3db` had SUCCESS. Mermaid validation for the then-current head after closure updates was still pending at this checkpoint; verify its terminal result before reporting.
+- HLA PR #68 remains Draft / Open / Unmerged. PCS PR #7 remains Draft / Open / Unmerged. No merge or deployment performed.
+
+### Decisions / open issues
+- Owner-ratified for disposable synthetic validation only: common ARM64 Python base child digest and exact `libpq5` package pin.
+- Debian snapshot timestamp and mandatory `libpq5` dependency closure: METADATA VERIFIED.
+- Actual incremental package delta against the Python base image remains UNKNOWN until its installed package inventory is inspected during a separately authorized build/inspection.
+- Optional recommendations such as `ca-certificates` are not included in the required closure; include only through an explicit runtime recipe decision and separate closure.
+- Derived runtime recipe/hardening and final image digest remain open.
+- Runner/container/network topology remains proposed, not approved.
+- Numeric CPU/memory/storage/network/wall-clock/spend ceilings remain unresolved.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Complete the documentary runtime recipe/hardening decision, including whether CA certificates and other optional recommendations are required; then submit runner/container/network topology and numeric resource/operational limits for owner approval. Do not download package payloads, pull/build images, install packages, provision containers, start engines, load candidate data or launch benchmarks without separate explicit authorization.
+
+
+## Final read-back checkpoint — 2026-12-20
+
+- HLA branch `stage-03/p07-wsc-wse-contracts-v1` latest verified HEAD: `a161b9f1de5141137e2f519e80fa2a5403853ebc`.
+- HLA PR #68: Draft / Open / Unmerged.
+- PCS PR #7: Draft / Open / Unmerged; its body now reflects the owner-ratified pins and verified Debian dependency closure.
+- HLA closure document read back: `docs/data-model/p07-workstreams/WS_C_DEBIAN_ARM64_LIBPQ5_DEPENDENCY_CLOSURE_V1.md`; all 18 package records and the snapshot timestamp are present.
+- HLA runtime parity, candidate manifest, campaign manifest and OD/closure record were read back. Stale pending-ratification and pending-snapshot status lines were reconciled.
+- HLA Mermaid validation for HEAD `a161b9f1de5141137e2f519e80fa2a5403853ebc`: run [50575111752](https://github.com/shubinlabs/human-life-architecture/actions/runs/50575111752), still queued/in progress at read-back; verify terminal result before claiming pass.
+- Debian snapshot closure workflow remains SUCCESS on source commit `5963846a94c2582c0d029123b5b4863cf60d3989`; its audit artifact is [17345306228](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857/artifacts/17345306228).
+
+
+## P-07.5 runtime recipe and hardening checkpoint — 2026-12-20
+
+### Done
+- Added `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` (v0.1.0): reproducibility contract, non-executable Dockerfile skeleton, runtime hardening profile, smoke-check contract, and CA trust-store comparison.
+- Updated `WS_C_ARM64_RUNTIME_PARITY_AUDIT.md` §14 to link the recipe and record the unresolved CA choice and base-aware package delta.
+- Preserved all owner-ratified pins and the verified Debian snapshot/18-package mandatory `libpq5` closure without changing them.
+- Distinguished Python `certifi` in the existing `opensearch-py` lock from Debian's OS CA trust store.
+- Corrected the interpretation of the 18-package closure: it was resolved from an empty installed-package status and is not an exact incremental install list for the pinned Python base.
+
+### Files / commits
+- HLA branch: `stage-03/p07-wsc-wse-contracts-v1`.
+- HLA commit adding recipe: `d2217f75619da5ea35e469f5676073786af49d49`.
+- HLA commit linking parity audit: `532237a43fae26c90398373ee6f27b38ffd09e08`.
+- Latest verified HLA HEAD: `532237a43fae26c90398373ee6f27b38ffd09e08` (two commits ahead of prior checkpoint `a161b9f1de5141137e2f519e80fa2a5403853ebc`; zero behind).
+- Recipe and parity audit were fetched again from the branch after writes; contents and blob SHAs were read back.
+
+### Checks / evidence
+- Existing Debian closure audit remains SUCCESS: [run 50574899857](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857); artifact [17345306228](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857/artifacts/17345306228), SHA-256 `a3ce06514483b6269ff0bbc7d5d2220a7753ee86c02c36d50302dcca89e5ac67`.
+- Earlier Mermaid render validation for HEAD `a161b9f1de5141137e2f519e80fa2a5403853ebc` is now terminal SUCCESS: run [50575111752](https://github.com/shubinlabs/human-life-architecture/actions/runs/50575111752), all 17 job steps completed. This validates that prior HEAD only; it is not a Mermaid check for the two new documentation commits.
+- No new runtime image, package or engine checks were run.
+
+### Decisions / open issues
+- CA choice is NOT APPROVED. Variant A: no OS CA bundle, requiring explicit mounted CA files for libpq and certifi/explicit CA configuration for OpenSearch. Variant B: include Debian `ca-certificates`, recommended as the operational default but still requiring a separate owner decision and a complete same-snapshot dependency closure.
+- The exact `ca-certificates` version/hash/size and incremental dependency delta have not yet been resolved against snapshot `20261219T084158Z`; the existing 18-package audit explicitly excluded Recommends.
+- Pinned Python base's installed package inventory is UNKNOWN; therefore the exact incremental APT plan and any potential version downgrade remain unverified.
+- Hash-verified build-time Python installer/export from `uv.lock` remains open.
+- UID/GID `10001:10001`, read-only root filesystem, drop-all-capabilities and no-new-privileges are proposals, not owner-ratified settings.
+- Derived image digest UNKNOWN; no image pull/build/install/provisioning authorized or performed.
+- HLA PR #68 and PCS PR #7 remain Draft / Open / Unmerged; no merge/deployment performed.
+- Global stage: Stage 3/16 — Data Model, In Progress. Track: P-07.5 — Unified Evidence Closure & Physical Model Re-Audit.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+CA package metadata audit is now complete against the fixed snapshot; present the A/B CA decision for owner selection. The base-aware incremental package delta remains UNKNOWN until image package inventory is separately authorized. Do not pull/build/install/provision anything.
+
+
+## P-07.5 CA trust-store metadata comparison — 2026-12-20
+
+### Done
+- Added `scripts/p07_wsc_debian_ca_certificates_closure_audit.py` and `.github/workflows/p07-wsc-debian-ca-closure-audit.yml`.
+- Ran signed Debian snapshot APT simulations for both profiles, preserving the original 18-package closure as the no-CA baseline.
+- Added `docs/data-model/p07-workstreams/WS_C_DEBIAN_ARM64_CA_CERTIFICATES_OPTIONAL_CLOSURE_V1.md` with exact metadata for the optional delta.
+- Updated the runtime recipe and runtime parity audit with the verified CA comparison.
+
+### CA closure result
+- Fixed snapshot: `20261219T084158Z`; `trixie` + `trixie-security`, `main`; target ARM64.
+- Without OS CA package: 18 packages / 7,740,800 bytes.
+- With `ca-certificates`: 21 packages / 9,511,444 bytes.
+- Empty-status delta: 3 packages / 1,770,644 bytes:
+  - `ca-certificates=20250419+deb13u1`, `all`, 160,720 bytes, SHA-256 `c10585ac22c7f617a73d394eea29ba71d0356f350ae973b19043d1b017f80f54`.
+  - `debconf=1.5.91`, `all`, 121,088 bytes, SHA-256 `1ddc7e6c5925f748eefb7ca811d98e049f18c158bb21fbc7e122262ce6011e49`.
+  - `openssl=3.5.10-1~deb13u1`, `arm64`, 1,488,836 bytes, SHA-256 `d7ea0b39752015615fe84e30db6dd724da8d0a27a506b75f3aa83814d84cf6d4`.
+- APT signature verification succeeded; recommendations remained excluded. No `.deb` archives downloaded or installed.
+- Workflow [50654670739](https://github.com/shubinlabs/human-life-architecture/actions/runs/50654670739), SUCCESS; job `156303762409`; artifact [17377835831](https://github.com/shubinlabs/human-life-architecture/actions/runs/50654670739/artifacts/17377835831), SHA-256 `90d7e51b7d22bc36148c197e8dc3f115c733e66c000dc56e61c1e6ac03517182`.
+- Existing mandatory closure run [50574899857](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857) remains SUCCESS and unchanged.
+
+### Files / commits
+- HLA branch: `stage-03/p07-wsc-wse-contracts-v1`.
+- CA audit script commit: `a9bbe39b00fbb0000dd3dcc7e986040a18dc069a`.
+- CA audit workflow commit: `2e2571b02242a9caeb0e331b0d01c21ecf55af88`.
+- Optional CA closure document commit: `90c289c695a9b68adc5df517f782ea6bdfc91a0c`.
+- Runtime recipe CA evidence update: `7975041a1f489cdea13f47b41eb13db5e7985788`.
+- Runtime parity CA evidence update: `acfe198d0dc2c610bd94a3c14e921ec97a36616c`.
+- Latest HLA branch comparison: 7 commits ahead of prior checkpoint `a161b9f1de5141137e2f519e80fa2a5403853ebc`, 0 behind.
+- Recipe, optional CA closure and parity audit were fetched from the HLA branch after updates; their content and blob SHAs were read back.
+
+### Decisions / open issues
+- CA variant selection remains OPEN. Variant B is operationally recommended; its 3-package / 1,770,644-byte empty-status delta is now metadata-pinned. Variant A remains viable with explicit CA file configuration for every TLS client.
+- The 3-package delta is not the actual incremental change against the pinned Python base. Base package inventory remains UNKNOWN; no image pull was performed.
+- Runtime recipe remains a non-executable skeleton pending base-aware APT plan and hash-verified Python installer/export.
+- Proposed hardening settings (UID/GID 10001:10001, read-only root FS, drop all capabilities, no-new-privileges, etc.) still require owner ratification.
+- No image pull/build, package download/install, provisioning, container/engine startup, candidate load or benchmark was performed.
+- HLA PR #68 and PCS PR #7 remain Draft / Open / Unmerged; no merge/deployment performed.
+- Global stage: Stage 3/16 — Data Model, In Progress. Track: P-07.5 — Unified Evidence Closure & Physical Model Re-Audit.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+CA Variant B is owner-approved. Next continue with documentation/metadata-only runtime closure work; do not pull/build/install/provision or start containers without separate explicit authorization. UID/GID and container hardening decisions remain open.
+
+
+## Owner decision: include Debian system CA trust store — 2026-12-20
+
+### Decision
+- Owner explicitly approved Variant B for the common ARM64 Python runtime.
+- Include Debian `ca-certificates=20250419+deb13u1` from snapshot `20261219T084158Z`.
+- Approved reference closure: 21 packages / 9,511,444 bytes from empty installed-package status; +3 packages / 1,770,644 bytes versus the no-CA reference (`ca-certificates`, `debconf`, `openssl`).
+- Exact package SHA-256 values and snapshot evidence remain in HLA `WS_C_DEBIAN_ARM64_CA_CERTIFICATES_OPTIONAL_CLOSURE_V1.md`.
+- Actual incremental delta against the pinned Python base remains UNKNOWN; the base inventory has not been inspected.
+
+### HLA records updated
+- `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- `WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- `WS_C_DEBIAN_ARM64_CA_CERTIFICATES_OPTIONAL_CLOSURE_V1.md`
+- `P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+
+### HLA commits
+- `d7b10c2249a9f91aff92d0bda237258bed22910a` — runtime recipe approval.
+- `11643addee6fcf9faae788fd4834f0d19af31a37` — parity audit approval.
+- `a9459107863c34d9557c7a0e1b9a4808cf687523` — CA closure approval.
+- `6418efe55853e79bd9c2e133a8de6e5fcedd9821` — candidate environment manifest.
+
+### Authorization boundary
+The owner decision explicitly does not authorize image pull/build, package archive download, package installation, provisioning, container/engine startup, candidate loading, TLS endpoint testing or benchmark execution. No such actions were performed. UID/GID and container hardening baseline remain separate owner decisions.
+
+HLA PR #68 and PCS PR #7 remain Draft / Open / Unmerged; no merge or deployment was performed.
+
+
+## 2026-12-20 — Owner approval: common ARM64 Python runtime UID/GID
+
+### Done
+- Owner explicitly approved UID/GID `10001:10001` for the shared ARM64 Python runtime used by PG-FTS, OS-AUTH and HYBRID (disposable synthetic validation only).
+- Recorded the decision in HLA runtime recipe/hardening, runtime parity audit and candidate environment manifest.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md`
+
+### Decisions / boundaries
+- Approved runtime identity: UID `10001`, GID `10001`.
+- This approval is limited to UID/GID. Read-only root filesystem, drop-all-capabilities, `no-new-privileges`, secret mounts, network/egress policy and other hardening settings remain separate proposals/decisions.
+- Image build/install is explicitly NOT AUTHORIZED. No image pull/build, package download/install, provisioning, container/engine startup, candidate loading, endpoint test or benchmark is authorized or performed.
+- PR #68 (HLA) and PR #7 (PCS) remain Draft/Open/Unmerged; no merge or deployment requested.
+- Revision-007 remains FROZEN / UNCHANGED; P07-G04 OPEN; P07-G10 NOT PASSED.
+
+### Next step
+Continue documentation/metadata-only runtime closure. Resolve the hash-verified Python installer/export and base-aware APT plan without pulling/building an image or installing packages. Seek separate owner decisions for each remaining hardening control before implementation.
+
+
+## 2026-12-20 — Owner approval: P-07.5 container hardening baseline
+
+### Done
+- Owner approved the common ARM64 Python runtime container hardening baseline for PG-FTS, OS-AUTH and HYBRID disposable synthetic-validation candidates:
+  - read-only root filesystem;
+  - drop all Linux capabilities;
+  - enable `no-new-privileges`;
+  - read-only secret mounts;
+  - private candidate network, with no publicly exposed DB/search ports;
+  - no general internet egress during measurement windows.
+- The approval was recorded in three HLA runtime/candidate documents.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md`
+
+### Decisions / boundaries
+- The above hardening controls are owner-approved design requirements, alongside previously approved UID/GID `10001:10001`.
+- Approval is configuration-only. Provisioning and container creation/startup are NOT AUTHORIZED. Image pull/build and package download/install remain NOT AUTHORIZED. No engine startup, candidate load, endpoint test or benchmark is authorized or performed.
+- PR #68 (HLA) and PR #7 (PCS) remain Draft/Open/Unmerged; no merge or deployment requested.
+- Revision-007 remains FROZEN / UNCHANGED; P07-G04 OPEN; P07-G10 NOT PASSED.
+
+### Next step
+Continue documentation/metadata-only runtime closure and identify any remaining implementation details without provisioning, pulling/building images, installing packages or launching containers.
