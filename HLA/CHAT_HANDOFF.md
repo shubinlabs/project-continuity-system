@@ -1408,3 +1408,14 @@ Complete Debian snapshot and transitive package closure, then submit the runner/
 
 ### Next step
 Complete the documentary runtime recipe/hardening decision, including whether CA certificates and other optional recommendations are required; then submit runner/container/network topology and numeric resource/operational limits for owner approval. Do not download package payloads, pull/build images, install packages, provision containers, start engines, load candidate data or launch benchmarks without separate explicit authorization.
+
+
+## Final read-back checkpoint — 2026-12-20
+
+- HLA branch `stage-03/p07-wsc-wse-contracts-v1` latest verified HEAD: `a161b9f1de5141137e2f519e80fa2a5403853ebc`.
+- HLA PR #68: Draft / Open / Unmerged.
+- PCS PR #7: Draft / Open / Unmerged; its body now reflects the owner-ratified pins and verified Debian dependency closure.
+- HLA closure document read back: `docs/data-model/p07-workstreams/WS_C_DEBIAN_ARM64_LIBPQ5_DEPENDENCY_CLOSURE_V1.md`; all 18 package records and the snapshot timestamp are present.
+- HLA runtime parity, candidate manifest, campaign manifest and OD/closure record were read back. Stale pending-ratification and pending-snapshot status lines were reconciled.
+- HLA Mermaid validation for HEAD `a161b9f1de5141137e2f519e80fa2a5403853ebc`: run [50575111752](https://github.com/shubinlabs/human-life-architecture/actions/runs/50575111752), still queued/in progress at read-back; verify terminal result before claiming pass.
+- Debian snapshot closure workflow remains SUCCESS on source commit `5963846a94c2582c0d029123b5b4863cf60d3989`; its audit artifact is [17345306228](https://github.com/shubinlabs/human-life-architecture/actions/runs/50574899857/artifacts/17345306228).
