@@ -1549,3 +1549,31 @@ HLA PR #68 and PCS PR #7 remain Draft / Open / Unmerged; no merge or deployment 
 
 ### Next step
 Continue documentation/metadata-only runtime closure. Resolve the hash-verified Python installer/export and base-aware APT plan without pulling/building an image or installing packages. Seek separate owner decisions for each remaining hardening control before implementation.
+
+
+## 2026-12-20 — Owner approval: P-07.5 container hardening baseline
+
+### Done
+- Owner approved the common ARM64 Python runtime container hardening baseline for PG-FTS, OS-AUTH and HYBRID disposable synthetic-validation candidates:
+  - read-only root filesystem;
+  - drop all Linux capabilities;
+  - enable `no-new-privileges`;
+  - read-only secret mounts;
+  - private candidate network, with no publicly exposed DB/search ports;
+  - no general internet egress during measurement windows.
+- The approval was recorded in three HLA runtime/candidate documents.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_PARITY_AUDIT.md`
+- HLA: `docs/data-model/p07-workstreams/P07_WS_C_CANDIDATE_ENVIRONMENT_MANIFESTS_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md`
+
+### Decisions / boundaries
+- The above hardening controls are owner-approved design requirements, alongside previously approved UID/GID `10001:10001`.
+- Approval is configuration-only. Provisioning and container creation/startup are NOT AUTHORIZED. Image pull/build and package download/install remain NOT AUTHORIZED. No engine startup, candidate load, endpoint test or benchmark is authorized or performed.
+- PR #68 (HLA) and PR #7 (PCS) remain Draft/Open/Unmerged; no merge or deployment requested.
+- Revision-007 remains FROZEN / UNCHANGED; P07-G04 OPEN; P07-G10 NOT PASSED.
+
+### Next step
+Continue documentation/metadata-only runtime closure and identify any remaining implementation details without provisioning, pulling/building images, installing packages or launching containers.
