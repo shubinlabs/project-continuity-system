@@ -1434,3 +1434,30 @@ Complete a separately controlled metadata-only ARM64 export using the exact uv 0
 
 ### Next step
 Owner reviews the updated RT-04 evidence and decides whether to accept metadata-only closure or require a separately specified and approved final build-time installer invocation. Do not merge PR #70 or #71, change the local checkout, or alter Revision-007 without explicit authorization. Continue other documentary evidence only within existing safety boundaries.
+
+
+## 2026-12-21 — Owner accepted WS-C RT-04 metadata-only evidence; RT-04 CLOSED
+
+### Done
+- Owner explicitly accepted the metadata-only ARM64 installer/export evidence as sufficient for RT-04 closure.
+- Updated the HLA RT-04 evidence record to v0.3.0: owner disposition recorded; RT-04 CLOSED.
+- Prepared a separate HLA runtime-recipe status update marking RT-04 CLOSED and linking the successful evidence. Kept the caveat explicit: the existing pip-based project dependency-install path was not exercised or hardened by this metadata-only run.
+- No merges performed.
+
+### Files / commits
+- HLA evidence record: `docs/data-model/p07-workstreams/WS_C_RT04_INSTALLER_EXPORT_EVIDENCE_V1.md`; branch `docs/p07-wsc-rt04-installer-export-evidence`; commit `8d09e9665ac83067291bbbc3fbb1c4521b242b5e`.
+- HLA runtime recipe: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`; branch `docs/p07-rt04-owner-accepted-status`; commit `f5f967dd5bb90e97867923bada04386ccb511fdb`.
+- HLA PR #70 remains Draft/Open/Unmerged; PR #71 remains Draft/Open/Unmerged. A separate status PR is being opened for the runtime-recipe row.
+- PCS update: `HLA/CHAT_HANDOFF.md` on `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; this commit.
+
+### Read-back / checks
+- Owner disposition and RT-04 CLOSED are reflected in the evidence record.
+- Runtime recipe row is changed to RT-04 CLOSED — OWNER ACCEPTED METADATA-ONLY EVIDENCE.
+- Exact evidence remains: run #10 SUCCESS (`50893781397`); `uv.lock` SHA-256 `78d6aba1753e0c98ed73c2b697579ae85571776adbb9ffdc5763f13951e713e4`; export SHA-256 `d7ae962551c4391e2627c8bda7c2e4e4900d3ac7104cf15bdbf6e00743c62078`; 15/15 package/version pairs; 80/80 hash references; two byte-identical exports.
+- RT-01 UNKNOWN; RT-02 OPEN; RT-07 UNKNOWN unchanged.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED unchanged.
+- Revision-007 remains FROZEN / UNCHANGED.
+- No project dependency installation, image pull/build, provisioning, container/engine startup, candidate loading, endpoint testing or benchmark. No merge or local checkout mutation.
+
+### Next step
+- Review the separate HLA status PR for the RT-04 CLOSED row. Merge PR #70 / #71 / status PR only with explicit owner authorization. Continue P-07.5 work on remaining evidence gaps without changing Revision-007.
