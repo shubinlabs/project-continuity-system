@@ -1461,3 +1461,39 @@ Owner reviews the updated RT-04 evidence and decides whether to accept metadata-
 
 ### Next step
 - Review the separate HLA status PR for the RT-04 CLOSED row. Merge PR #70 / #71 / status PR only with explicit owner authorization. Continue P-07.5 work on remaining evidence gaps without changing Revision-007.
+
+
+## 2026-12-21 — HLA WS-C RT-01 base-image inventory evidence requirements
+
+### Done
+- Inspected the owner-pinned Python ARM64 child image evidence already available in HLA: OCI index/child manifest/config metadata, Docker Hub layer-history page for the exact child digest, and the upstream Docker Official Image Dockerfile at immutable source commit `152874b138f0b1c4699fbdcb52b174608cfbfff5`.
+- Established the RT-01 evidence threshold. A metadata-only closure requires a complete producer-published or trusted-scanner SBOM/package manifest explicitly bound to child digest `sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72` and `linux/arm64/v8`, with Debian package names, full versions, architectures, provenance/tool/time and verifiable artifact hash.
+- Recorded why manifest/config metadata, layer command history, upstream Dockerfile, Python lockfile and empty-status Debian dependency closures are insufficient to prove the final installed OS package inventory.
+- Defined a no-pull decision path: search for an existing digest-bound SBOM/attestation; if none qualifies, RT-01 remains OPEN. A read-only extraction of `dpkg-query` / dpkg status from the exact image is a fallback only after separate owner authorization.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_RT01_BASE_IMAGE_PACKAGE_INVENTORY_EVIDENCE_V1.md`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits / PRs
+- HLA branch: `docs/p07-rt01-base-package-inventory-evidence`.
+- HLA latest commit: `ff2548b61b01b19917ce38cb1ff1d3c524e85569`.
+- New evidence file blob SHA: `5a0d19e8494c0f344795171b8f5c879aa72bcf1a`.
+- Updated runtime recipe blob SHA: `40854085fede872c06e2e0afeb6ace2ffe1d2b59`.
+- HLA PR #73: Draft / Open / Unmerged; https://github.com/shubinlabs/human-life-architecture/pull/73. It is intentionally stacked on owner-status branch `docs/p07-rt04-owner-accepted-status` / PR #72.
+- HLA PR #70 (RT-04 evidence), #71 (metadata-only ARM64 workflow), #72 (RT-04 runtime status) remain Draft / Open / Unmerged. No merge was performed.
+- PCS update remains on `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; PCS PR #7 remains Draft / Open / Unmerged.
+
+### Checks / disposition
+- HLA branch read-back confirmed the RT-01 evidence record and runtime-recipe status note.
+- Compare against PR #73 base: exactly two commits ahead, zero behind; exactly two files changed (one added evidence document, one runtime-recipe status update).
+- RT-01 remains OPEN: no qualifying complete digest-bound SBOM/package inventory has yet been verified.
+- RT-02 remains OPEN and depends on RT-01 plus package-manager state needed for a base-aware APT simulation.
+- RT-04 remains CLOSED by explicit owner acceptance of metadata-only evidence.
+- Runtime recipe remains NOT BUILD-READY.
+- Global P-07.5 statuses unchanged: R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No image pull/build, image-layer download/extraction, package archive download/install, provisioning, container/engine startup, PostgreSQL/OpenSearch startup, endpoint test, candidate load or benchmark. No local checkout mutation.
+
+### Next step
+Search for an existing SBOM/package manifest/attestation bound to the exact ARM64 child digest using metadata/attestation endpoints only. If no qualifying artifact exists, record the negative result and keep RT-01 OPEN; do not perform image-layer inspection without separate explicit authorization. Then proceed to RT-02 only when the actual package inventory and required package-manager state are available.
