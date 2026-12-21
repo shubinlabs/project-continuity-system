@@ -1388,3 +1388,49 @@ Continue documentary closure of runtime metadata gaps, beginning with evidence n
 
 ### Next step
 Complete a separately controlled metadata-only ARM64 export using the exact uv 0.10.0 artifact after its digest-verification path is selected; compute SHA-256 for the exact `uv.lock` bytes and generated export, then validate export-to-lock equivalence. Keep RT-01, RT-02 and RT-07 at their current statuses until their separate evidence prerequisites are met.
+
+
+## 2026-12-21 — HLA WS-C RT-04 ARM64 export executed and verified
+
+### Done
+- Recovered the local HLA Git history without changing the user's checkout: the two local trigger commits `c0a1f3f` and `858dce5` were on the stale target-branch history; the runtime recipe had no net diff against remote `d8fcad1`. No push, reset, rebase, cherry-pick or merge was performed on the user's local branch.
+- Created isolated HLA validation branch `verify/p07-rt04-uv010-arm64-corrected` from remote target commit `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- Corrected the workflow's regular expressions, shell escaping, requirements continuation-line parsing, and deterministic repeat-export comparison (both runs use the same output path).
+- Added CI verification of each exported package/version and each exported SHA-256 against the matching `uv.lock` package record.
+- Executed successful metadata-only ARM64 run #10. Downloaded the resulting artifact ZIP, verified its digest independently, inspected its contents, and re-computed the exact lock/export SHA-256 values.
+- Updated the HLA RT-04 evidence record to v0.2.0 with the completed export evidence and retained RT-04 OPEN pending owner disposition.
+
+### Files
+- HLA workflow: `.github/workflows/p07-rt04-metadata-only-arm64-export.yml`
+- HLA evidence: `docs/data-model/p07-workstreams/WS_C_RT04_INSTALLER_EXPORT_EVIDENCE_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits / PRs
+- HLA validation branch: `verify/p07-rt04-uv010-arm64-corrected`; latest workflow commit: `fa7fec2dfd536ef2258c1ffbf823beac5dec7397`.
+- HLA workflow PR #71: Draft / Open / Unmerged; https://github.com/shubinlabs/human-life-architecture/pull/71
+- HLA evidence PR #70: Draft / Open / Unmerged; https://github.com/shubinlabs/human-life-architecture/pull/70
+- HLA evidence branch latest commit: `f41b3c15b123e0074197c8830c4c967d0b827c65`.
+- PCS update remains on `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; existing PCS PR #7 remains Draft / Open / Unmerged. No merge was performed.
+
+### Checks / exact evidence
+- GitHub Actions run #10: SUCCESS; run ID `50893781397`; https://github.com/shubinlabs/human-life-architecture/actions/runs/50893781397
+- Runner: `ubuntu-24.04-arm`, `aarch64`; Python `3.13.18`; uv `0.10.0`.
+- uv official ARM64 release archive SHA-256 was verified against `c300afd5f2d31df039fe6a26a2d68a76b62832098c272a43e1e74ab9efd4fbd7`; sidecar SHA-256 verified against `e3aa959ca48bcc3da3ee44646f73dc10cb30558d266e55e302f88f742ac43072`; the sidecar's archive checksum matched the downloaded archive.
+- Exact `uv.lock`: 28,241 bytes; SHA-256 `78d6aba1753e0c98ed73c2b697579ae85571776adbb9ffdc5763f13951e713e4`.
+- Export `wsc-runtime-requirements.txt`: 7,796 bytes; SHA-256 `d7ae962551c4391e2627c8bda7c2e4e4900d3ac7104cf15bdbf6e00743c62078`.
+- Reproducibility: two exports byte-identical.
+- Lock membership: 15/15 exported package/version pairs present.
+- Hash references: 80/80 exported SHA-256 hashes present in the matching lock package/version entries.
+- Direct dependencies: all 3 exact pins present.
+- Independent artifact read-back: 15 exported package names exactly match the 15-package lock dependency-graph closure rooted at the three direct dependencies (marker expressions not evaluated).
+- Artifact ID `17478411164`; ZIP size 13,021 bytes; GitHub artifact digest and independent ZIP SHA-256 `e151bd5c5656758666de7944c0ac0988b21908360499296c378994b3b581103b`. Artifact contents and manifest were read back successfully.
+
+### Decisions / boundaries
+- RT-04 remains OPEN pending owner acceptance of the metadata-only evidence and a decision on whether the existing dependency-install CI must replace or further harden its pip-based uv installer path. The successful workflow verifies the standalone uv tool used for export; it does not install project dependencies.
+- RT-01 remains UNKNOWN; RT-02 remains OPEN; RT-07 remains UNKNOWN.
+- Global P-07.5 remains unchanged: R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No project dependency packages were downloaded/installed. No image pull/build, provisioning, container/engine startup, candidate loading, endpoint tests or benchmark were performed. Only the standalone uv tool archive was downloaded to the ephemeral metadata-only ARM64 runner.
+- The local user checkout remains on `stage-03/p07-wsc-wse-contracts-v1` at `858dce5`, ahead 2 / behind 2 relative to origin. It was not mutated by these GitHub-side branch/PR operations.
+
+### Next step
+Owner reviews the updated RT-04 evidence and decides whether to accept metadata-only closure or require a separately specified and approved final build-time installer invocation. Do not merge PR #70 or #71, change the local checkout, or alter Revision-007 without explicit authorization. Continue other documentary evidence only within existing safety boundaries.
