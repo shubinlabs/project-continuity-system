@@ -1935,3 +1935,46 @@ Present the verified PR review to the owner. Any merge must be separately author
 - Readiness disposition: RT07-A PARTIAL (A-01 CLOSED, A-02 OPEN); RT07-B contract-level only / NOT IMPLEMENTED (B-01 through B-05 OPEN); runtime recipe NOT BUILD-READY. RT-01/RT-02/RT-03/RT-04 remain CLOSED within their accepted bounded evidence scopes. RT-07 remains UNKNOWN.
 - No image pull/layer download, package download/install, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark was performed. No build/provisioning authorization is implied.
 - Revision-007 remains FROZEN / UNCHANGED.
+
+
+## HLA P-07 RT-07 A-02 closure and B-01..B-05 re-audit — 2026-12-22
+
+### Done
+- Closed A-02 within RT07-A's bounded scope by deriving a deterministic package manifest from the exact RT-02 machine-readable evidence.
+- Source RT-02 JSON SHA-256: `6eb8be254dd72b1125a80be41769684054f3a5e1dc79323cccac70bc36320132`.
+- Manifest: `HLA/docs/data-model/p07-workstreams/evidence/P07_RT02_BASE_AWARE_PACKAGE_MANIFEST_V1.json`; exact-byte SHA-256: `968bd95d00cde88285f387574d24f83fddf6b9424413160397467e3ca74d1c09`; sidecar: `.json.sha256`.
+- Manifest contents: 10 sorted ARM64 package records, 1,070,980 aggregate archive bytes; package filenames, versions, dependency fields, per-package SHA-256 values and sizes. Generator uses Python standard library only and supports `--check`; no APT, package, image or network operation.
+- Canonical HLA runtime recipe updated to v0.1.2 and now binds the exact manifest path, source digest and manifest digest.
+- RT07 evidence package updated to v0.2.1. A-01 and A-02 CLOSED; RT07-A CLOSED within its bounded input-consolidation scope.
+- Re-audited B-01..B-05 independently after A-02 closure. All five remain OPEN:
+  - B-01 environment path / stage-transfer / runtime PATH and entrypoint undefined.
+  - B-02 exact final fail-closed binary-only invocation and hash enforcement not proven as an integrated final-image path; tested ARM64 candidate `uv sync --locked --no-install-project --no-build` remains command-level evidence only.
+  - B-03 same-layer cleanup and final-stage exclusion not implemented.
+  - B-04 executable Dockerfile/build script absent; canonical recipe remains skeleton.
+  - B-05 full build-context manifest/receipt schema absent; A-02 manifest covers only OS package delta.
+- Conclusion unchanged: RT07-B contract-only / not implemented; runtime recipe NOT BUILD-READY.
+
+### Files / commits
+- HLA feature branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA current head: `d497c22a157086b53b22500154489798b929aee3`.
+- New manifest: `docs/data-model/p07-workstreams/evidence/P07_RT02_BASE_AWARE_PACKAGE_MANIFEST_V1.json`.
+- New checksum sidecar: `docs/data-model/p07-workstreams/evidence/P07_RT02_BASE_AWARE_PACKAGE_MANIFEST_V1.json.sha256`.
+- New deterministic generator: `scripts/p07/generate_rt02_package_manifest.py`.
+- New CI workflow: `.github/workflows/p07-rt02-package-manifest.yml`.
+- Updated runtime recipe: `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` v0.1.2.
+- Updated RT-07 package: `WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` v0.2.1.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; head `d497c22a157086b53b22500154489798b929aee3`; base main `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+
+### Checks
+- Independent byte-level verification: RT-02 source SHA-256 matches the source digest recorded inside the manifest; exact manifest bytes match sidecar digest; 10 records and aggregate size 1,070,980 verified; zero-upgrade/removal/not-upgraded invariants retained.
+- Package-manifest CI run [#50928739255](https://github.com/shubinlabs/human-life-architecture/actions/runs/50928739255) completed SUCCESS on exact HLA head `d497c22a157086b53b22500154489798b929aee3`: committed manifest check, SHA-256 sidecar and deterministic regeneration all passed.
+- Mermaid validation run [#50928739232](https://github.com/shubinlabs/human-life-architecture/actions/runs/50928739232) was still running on exact head at handoff update; do not claim success until checked.
+- Earlier package-manifest CI failure #50928451030 was caused only by checksum verification running from repository root while sidecar contained a same-directory filename. Workflow was corrected to `cd` into evidence directory; final exact-head package-manifest run passed.
+- No image pull/layer download, package archive download/install, build, provisioning, container/engine startup, endpoint test, candidate load or benchmark performed.
+- HLA main unchanged; PR #79 and PCS PR #8 remain Open / Draft / Unmerged.
+
+### Decisions / next step
+- RT07-C image build and RT07-D runtime verification each require separate explicit authorization.
+- Do not infer build/provisioning authorization from A-02 closure or CI success.
+- Revision-007 remains FROZEN / UNCHANGED.
+- Next: finish Mermaid CI check on exact HLA PR #86 head; then preserve final exact-head status in this handoff. Continue B-01..B-05 only as static design/specification work unless a separate implementation scope is approved.
