@@ -1,6 +1,6 @@
 # HLA — PCS Chat Handoff
 
-**Updated:** 2026-12-19
+**Updated:** 2026-12-22
 **Confidence:** RECONSTRUCTED from current HLA canonical GitHub documents and verified repository metadata.
 **Purpose:** Initial HLA continuity entry in PCS. This is not a substitute for the remaining seven project registers.
 
@@ -1629,3 +1629,31 @@ Metadata-only enrichment is exhausted for the missing architecture qualifiers. R
 
 ### Next step
 Present the verified PR review to the owner. Any merge must be separately authorized and performed in dependency order. Before merging the root HLA chain into `main`, reconcile the 282-ahead / 82-behind stage branch history; do not fast-forward or merge that branch into `main` without a dedicated diff and history review. Continue remaining WS-C gates only within the existing authorization boundary; no runtime image build or provisioning.
+
+
+## 2026-12-22 — HLA Stage 03 integration and PR #78 checkpoint
+
+### Done
+- Resolved the HLA Stage 03 integration conflict on temporary branch `integration/stage-03-p07-wsc-into-main-2026-12-22` using a two-parent merge commit. Main parent: `242ef0756a98a40def74f7c59810860a4cbbb618`; Stage 03 parent: `d8fcad19fb5af72c9601fba409dd540e214663c5`; integration commit: `0a7ff8bba99aa2c4eb19fd1f08882862fe49caed`.
+- Reconciled `PROJECT_STATE.md` and `HANDOFF.md`: retained current main prototype/editorial history, appended Stage 03 Package 2/5/6 checkpoint records, and preserved the newer main handoff rather than replacing it with the older Stage 03 copy.
+- Opened HLA PR #78 from the temporary integration branch to `main`: Draft/Open/Unmerged. Latest head `a2ac65e3576fa03ba24cef98c2654a2f5e159740`; base `main` remains `242ef0756a98a40def74f7c59810860a4cbbb618`.
+- PR #77 is closed/merged into the temporary integration branch only; this does not mean a merge to `main`.
+- HLA project docs read back: `PROJECT_STATE.md` 1.1.88; `HANDOFF.md` 1.3.68. Prototype renderer, CSS, index, author-image manifest, editorial standard, WORK_LOG and CHAT_LOG blob SHAs match `main` exactly.
+
+### Files / commits
+- HLA integration merge: `0a7ff8bba99aa2c4eb19fd1f08882862fe49caed` (59 Stage 03 source paths plus reconciled handoff).
+- HLA documentation follow-up: `1cbb98c42ee66ad4a55a550164cfffe0818abe4d`.
+- HLA CI safeguard and current docs: `a2ac65e3576fa03ba24cef98c2654a2f5e159740`; made `.github/workflows/p07-wsc-arm64-runtime-manifest-audit.yml` manual-dispatch only to prevent automatic package-payload downloads.
+- HLA PR #78: https://github.com/shubinlabs/human-life-architecture/pull/78.
+
+### Checks / disposition
+- Compare `main...integration`: 284 commits ahead, 0 behind; 60 changed paths. Compare Stage 03...integration: 83 commits ahead, 0 behind; 32 main-only paths (including prototype/editorial work) are preserved.
+- Latest PR #78 head exact-head workflows SUCCESS: Mermaid #50907552516; P07-E readiness #50907552537; Debian CA metadata closure #50907552521; Debian snapshot closure #50907552536; Package 5 synthetic growth profile #50907552587.
+- Earlier integration-head run #50907101495 and docs-follow-up run #50907365911 both downloaded `libpq5_17.12-0+deb13u1_arm64.deb` to verify SHA-256 and package metadata. Neither installed it. This is a deviation from the earlier “no .deb payload downloaded or installed” record; it is disclosed in HLA PR #78 and HLA project handoff. The automatic trigger has been removed; no manual dispatch was performed. The separate snapshot closure audits used signed metadata and `apt-get -s` with no package payload download or installation.
+- No target-runtime package installation, image build/provisioning, container/engine startup, PostgreSQL/OpenSearch startup, endpoint test, candidate load or benchmark occurred. Mermaid CLI was installed only as an ephemeral CI validation tool.
+- HLA PRs #72–#76 remain Draft/Open/Unmerged; GitHub reports mergeable/clean and each is ahead of its immediate base with 0 behind. Exact-head CI: #74, #75, #76 SUCCESS; #72 and #73 have no exact-head runs. No PR #72–#76 merge was performed.
+- RT-01 CLOSED; RT-02 CLOSED; RT-04 CLOSED. RT-03 base-aware CA incremental delta UNKNOWN; RT-07 derived-image digest/build receipt UNKNOWN. R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED. Runtime recipe remains NOT BUILD-READY.
+- HLA `main` remains unchanged at `242ef0756a98a40def74f7c59810860a4cbbb618`. HLA PR #78 remains Draft/Open/Unmerged and must not be merged without separate explicit owner approval.
+
+### Next step
+- Owner review of HLA PR #78's 60-file diff and the disclosed CI package-payload download deviation. Keep PR #78 Draft and do not merge. After owner disposition, recheck the separate PR #72–#76 chain against the final base before considering sequential merges.
