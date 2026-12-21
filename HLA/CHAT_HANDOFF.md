@@ -1602,3 +1602,30 @@ Metadata-only enrichment is exhausted for the missing architecture qualifiers. R
 - Re-read the updated HLA/PCS files and PR metadata; verify exact-head PR checks for #75 and #76, and check the full stacked diff against the correct integration base.
 - Resolve whether the full HLA chain can safely be integrated without bringing unrelated/diverged history into main; do not retarget or merge automatically.
 - Present the final review and request separate explicit owner approval before any merge.
+
+
+## 2026-12-22 — HLA/PCS read-back and final PR review checkpoint
+
+### Exact branch heads
+- HLA #72 head `f5f967dd5bb90e97867923bada04386ccb511fdb`; base `stage-03/p07-wsc-wse-contracts-v1` at `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- HLA #73 head `7ef3c13e18294df3978bb0fb4a365bf73692f482`; base #72 branch.
+- HLA #74 head `0aea3aabfd228da40c8632db9fd6a6f3a5da0f2a`; base #73 branch. Exact-head PR run #50904492983 SUCCESS.
+- HLA #75 head `c77374774accc00aae30ef10589fa638cc2d8958`; base #74 branch. Exact-head PR run #50904501058 SUCCESS; workflow is present on both #74 base and #75 head with matching blob SHA `53f859ea1a63b97f144efc780096ce80c7ffc41c`.
+- HLA #76 head `c184e7071f3139f7f1c357846b15ecccc502e700`; base #75 branch. Exact-head PR run #50904250282 SUCCESS.
+- PCS #8 head `4ce3997b44c436c50f5171eeef13ad5813386403`; base `main` at `2f541d1379dd5f17a735a72dd9a1ffdbb9f845fd`. Compare: 13 commits ahead, 0 behind; mergeable=true.
+
+### PR-chain comparison
+- #74 relative to #73: 11 commits ahead, 0 behind; GitHub reports mergeable=true.
+- #75 relative to current #74: 6 commits ahead, 2 behind; GitHub reports mergeable=true. The two behind commits are the later workflow-enablement updates on #74; the workflow file has identical blob SHA on base and head.
+- #76 relative to current #75: 15 commits ahead, 2 behind; GitHub reports mergeable=true. The two behind commits are the later #75 workflow-enablement updates. The compare status is `diverged`, but GitHub's PR metadata currently reports no merge conflict (`mergeable=true`). Recheck after each parent PR integration; do not infer merge readiness solely from this flag.
+- Root HLA base branch `stage-03/p07-wsc-wse-contracts-v1` versus HLA `main`: 282 commits ahead / 82 behind, status `diverged`. The stacked P-07.5 chain targets this stage branch, not `main`; a separate integration/reconciliation decision is required before bringing that stage branch into `main`.
+
+### Final review disposition
+- HLA #72–#76 and PCS #8 remain Draft / Open / Unmerged. No PR merge or main-branch change occurred.
+- Exact-head PR CI: #74 SUCCESS, #75 SUCCESS, #76 SUCCESS. #72 and #73 have no workflow runs associated with their exact heads; do not report CI green for those two PRs.
+- HLA runtime recipe and RT-01 evidence were read back after correction. PCS handoff, RT-01 checkpoint addendum and RT-02 checkpoint were read back. Historical OPEN statements are explicitly superseded by later checkpoint evidence.
+- RT-01 CLOSED; RT-02 CLOSED; RT-04 CLOSED. RT-03 base-aware CA package delta remains UNKNOWN; RT-07 derived-image digest/build receipt remains UNKNOWN. Runtime recipe NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED. Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Present the verified PR review to the owner. Any merge must be separately authorized and performed in dependency order. Before merging the root HLA chain into `main`, reconcile the 282-ahead / 82-behind stage branch history; do not fast-forward or merge that branch into `main` without a dedicated diff and history review. Continue remaining WS-C gates only within the existing authorization boundary; no runtime image build or provisioning.
