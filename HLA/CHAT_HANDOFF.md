@@ -1728,3 +1728,40 @@ Present the verified PR review to the owner. Any merge must be separately author
 
 ### Next step
 - Owner review / disposition of the completed PR #78 diff and the historical CI boundary deviation. If approved, obtain a separate explicit merge authorization; otherwise keep all PRs open and main unchanged.
+
+
+## 2026-12-22 — HLA PR #78 merged into main
+
+### Done
+- Owner explicitly authorized merge after a final pre-merge check. Immediately before merge, PR #78 was Open / Ready for review / mergeable=true, head remained `2bc66df65a50b05132870afc7348711d744a4c01`, and base/main remained `242ef0756a98a40def74f7c59810860a4cbbb618`.
+- All six check-runs on that exact head were completed SUCCESS: Mermaid validation, no-deb payload guard, CA metadata closure, libpq5 signed snapshot closure, P07-E readiness self-test, and Package 5 synthetic growth profile.
+- PR #78 merged using GitHub merge method `merge` (merge commit), with expected head SHA supplied to the merge operation.
+- Merge commit: `ff846b537aa3fdddb6640606ed4bdd41df39b755`; GitHub confirmed `merged=true`.
+- Post-merge read-back confirmed PR #78 CLOSED/MERGED and HLA `main` now points exactly to `ff846b537aa3fdddb6640606ed4bdd41df39b755`.
+
+### Files / commits
+- HLA PR: https://github.com/shubinlabs/human-life-architecture/pull/78
+- HLA merge commit: `ff846b537aa3fdddb6640606ed4bdd41df39b755`.
+- Merged PR head: `2bc66df65a50b05132870afc7348711d744a4c01`.
+- This PCS handoff update is recorded on the existing PCS PR #8 branch in a separate documentation commit.
+
+### Checks
+- Pre-merge exact-head CI: 6/6 SUCCESS.
+- Post-merge: HLA main ref verified at the merge commit; PR #78 state verified CLOSED/MERGED.
+- PR #79 remains OPEN/DRAFT/UNMERGED.
+- PCS PR #8 remains OPEN/DRAFT/UNMERGED.
+- No provisioning, package installation, image build, container/engine/database startup, endpoint test, candidate load or benchmark occurred.
+- Revision-007 remains FROZEN / UNCHANGED. RT-03 and RT-07 remain UNKNOWN; R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; runtime recipe remains NOT BUILD-READY.
+
+### Decisions
+- PR #78 was merged only after the separate explicit owner confirmation, using a merge commit.
+- PR #79 and PCS PR #8 were expressly excluded and were not merged.
+- HLA main now includes the integrated Stage 03 P-07.5 evidence and the metadata-only WS-C safeguards. This does not authorize provisioning or alter Revision-007.
+
+### Open issues
+- Historical CI boundary deviation remains disclosed: earlier runs #50907101495 and #50907365911 downloaded the libpq5 .deb payload without installing it.
+- Dependency-lock workflow with `contents: write` and manual Package 5 benchmark workflow were not executed; they remain separately controlled.
+- RT-03 / RT-07 and P-07.5 gate statuses remain open as above.
+
+### Next step
+- Continue P-07.5 evidence closure from the merged main baseline. Keep PR #79 and PCS PR #8 separate; do not merge either without separate explicit approval. No provisioning or Revision-007 change without new authorization.
