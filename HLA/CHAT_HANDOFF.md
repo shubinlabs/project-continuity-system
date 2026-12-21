@@ -1275,3 +1275,45 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 - R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 - Physical topology and numeric CPU/memory/storage/network/time/spend ceilings remain unresolved.
 - Next: define the remaining candidate environment envelope (runner/container topology, system-library parity, numeric resource/time/spend ceilings) as explicit owner-decision items. Do not pull images, provision, start engines, load candidate data or launch a benchmark without separate owner approval.
+
+
+## 2026-12-21 — WS-C runtime recipe status synchronization
+
+### Done
+- Updated the current-state sections of `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` to reflect the owner-approved CA Variant B, UID/GID `10001:10001`, and the approved common container hardening controls.
+- Reclassified RT-05 and RT-06 as APPROVED while preserving the historical owner-decision records in §§15–17.
+- Kept RT-01 UNKNOWN, RT-02 OPEN, RT-04 OPEN and RT-07 UNKNOWN. The runtime recipe remains NOT BUILD-READY.
+- Preserved the distinction between the empty-status CA package closure and the still-unknown incremental delta against the pinned Python base.
+- Created HLA Draft PR #69, stacked on `stage-03/p07-wsc-wse-contracts-v1`: https://github.com/shubinlabs/human-life-architecture/pull/69
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits
+- HLA feature commit: `5acdea3cd908744f9552902ec4e02a3e282fd905`.
+- HLA PR #69: Draft / Open / Unmerged; one file changed.
+- PCS update is on branch `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; not merged.
+
+### Checks
+- Read-back from HLA feature branch confirmed all requested owner approvals, RT-05/RT-06 status updates, RT-01/RT-02/RT-04/RT-07 unresolved states, retained §§15–17 history, and the NOT BUILD-READY boundary.
+- PR #69 changed-file check: exactly one file, the runtime recipe.
+- No GitHub Actions runs were present for the HLA feature commit at the time checked; no CI success is claimed.
+- Local WS-C checkout: Python 3.13.18 / macOS arm64; `uv sync --locked --no-install-project --no-build` and `uv tree --locked` succeeded. `opensearchpy` import succeeded. `psycopg` import is blocked because macOS `libpq` is unavailable; no additional packages or system libraries were installed.
+- No image pull/build, package download beyond the already completed local uv sync, provisioning, container/engine startup, candidate loading, endpoint tests or benchmark were performed. No Revision-007 changes.
+
+### Decisions
+- CA Variant B is owner-approved: `ca-certificates=20250419+deb13u1`, snapshot `20261219T084158Z`.
+- Runtime identity UID/GID `10001:10001` is owner-approved.
+- Read-only root filesystem, drop all Linux capabilities, `no-new-privileges`, read-only secret mounts, private candidate network/no public DB or search ports, and no general internet egress during measurement windows are owner-approved.
+- These approvals do not authorize implementation/provisioning or image/container execution.
+
+### Open issues
+- RT-01: actual package inventory of the pinned Python base — UNKNOWN.
+- RT-02: base-aware exact incremental APT plan — OPEN.
+- RT-04: Python installer/export artifact and hashes derived from `uv.lock` — OPEN.
+- RT-07: final derived image digest/SBOM/build receipt — UNKNOWN.
+- Global P-07.5 statuses unchanged: R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Continue documentary closure of runtime metadata gaps, beginning with evidence needed for RT-01 and RT-04; do not pull/build images, install packages, provision or start containers/engines without separate explicit authorization.
