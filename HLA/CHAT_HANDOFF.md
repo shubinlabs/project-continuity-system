@@ -1892,4 +1892,4 @@ Present the verified PR review to the owner. Any merge must be separately author
 ### RT-07A/B PR CI update — 2026-12-22
 - After PR #86 was opened, GitHub started pull_request workflow run #50927178416 on exact head `1c0331af02d0259e8094ea127ff2ae29d954129e` (HLA Mermaid validation).
 - At this checkpoint the run is IN_PROGRESS; setup steps succeeded and Mermaid CLI installation is running. No CI success is claimed until the exact-head run completes.
-- PCS handoff read-back blob SHA after this update: pending immediate read-back.
+- PCS handoff read-back blob SHA after this update: `df46d122385335635b477b43364d1e2c372b0897`.
