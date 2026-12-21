@@ -1818,3 +1818,43 @@ Present the verified PR review to the owner. Any merge must be separately author
 
 ### Next action
 - Present the HLA PR #82 review result and wait for the owner's separate merge decision. If merge is authorized later, recheck the exact head and all checks immediately before merge. Only after the separate decision may work continue to RT-07 evidence planning; no image build or provisioning without explicit authorization.
+
+
+
+## 2026-12-22 — HLA PR #82 merged after explicit owner authorization
+
+### Done
+- Owner explicitly authorized merge of HLA PR #82 using a merge commit, with immediate exact-head and CI recheck.
+- Pre-merge PR head remained `cba9f6e06a12c28b08da218a43da20441a8a17fb`; base/main was `03b61423e38dac59316f390607c081d831d01e8b`; compare 3 ahead / 0 behind; GitHub reported mergeable=true.
+- Exact-head CI rechecked immediately before merge: all 4 jobs SUCCESS — Mermaid #50925966525; RT-02 simulation #50925966288; CA closure comparison and RT-03 base-aware simulation #50925966302 (both jobs SUCCESS).
+- PR #82 was changed from Draft to Ready for review as the required GitHub transition for merging; no code/head changes resulted.
+- PR #82 merged with method `merge` (merge commit), passing expected head SHA to GitHub. GitHub returned merged=true.
+- Post-merge read-back confirms PR #82 CLOSED/MERGED; merge commit `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`; HLA `main` points exactly to that SHA. Merge commit has the expected two parents: prior main `03b61423e38dac59316f390607c081d831d01e8b` and PR head `cba9f6e06a12c28b08da218a43da20441a8a17fb`.
+
+### Files / commits
+- HLA PR: https://github.com/shubinlabs/human-life-architecture/pull/82
+- HLA merge commit: `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- Merged PR head: `cba9f6e06a12c28b08da218a43da20441a8a17fb`.
+- PCS handoff update committed separately on the existing PCS PR #8 branch.
+
+### Checks
+- Pre-merge exact-head CI: 4/4 SUCCESS.
+- Post-merge HLA PR metadata and `main` branch ref independently read back; both identify the same merge commit.
+- HLA PR #79 remains OPEN / DRAFT / UNMERGED (head `005691811ac912a7551a7d6bd64dab16c6e72bdb`).
+- PCS PR #8 remains OPEN / DRAFT / UNMERGED. Its branch is updated only with this handoff checkpoint; no merge to PCS main.
+- No provisioning, package installation, image build, container/engine/database startup, endpoint test, candidate load or benchmark occurred. Revision-007 remains FROZEN / UNCHANGED.
+
+### Decisions
+- PR #82 merged only under the separate explicit owner authorization, with merge commit strategy and expected-head protection.
+- PR #79 and PCS PR #8 explicitly excluded; neither was merged.
+- The PR #82 merge does not authorize RT-07 image build or provisioning.
+
+### Open issues / current P-07.5 status
+- RT-01, RT-02, RT-03, RT-04 CLOSED within bounded evidence scopes.
+- RT-07 remains UNKNOWN; runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED.
+- Revision-007 FROZEN / UNCHANGED.
+- Historical CI boundary deviation remains disclosed in the preceding checkpoint.
+
+### Next step
+- Continue RT-07 evidence planning only; do not build an image or provision anything without separate explicit authorization. Keep HLA PR #79 and PCS PR #8 unmerged absent their own separate approvals.
