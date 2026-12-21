@@ -1497,3 +1497,46 @@ Owner reviews the updated RT-04 evidence and decides whether to accept metadata-
 
 ### Next step
 Search for an existing SBOM/package manifest/attestation bound to the exact ARM64 child digest using metadata/attestation endpoints only. If no qualifying artifact exists, record the negative result and keep RT-01 OPEN; do not perform image-layer inspection without separate explicit authorization. Then proceed to RT-02 only when the actual package inventory and required package-manager state are available.
+
+
+## 2026-12-21 — HLA RT-01 registry SBOM/provenance discovered and assessed
+
+### Done
+- Retrieved the exact pinned Docker Official Image OCI index by digest and confirmed the `linux/arm64/v8` child manifest digest remains `sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72`.
+- Found the matching index attestation descriptor (`vnd.docker.reference.type=attestation-manifest`, `vnd.docker.reference.digest` equal to the pinned child) and retrieved its attestation manifest by digest.
+- Retrieved only the two referenced `application/vnd.in-toto+json` blobs: SPDX 2.3 SBOM and SLSA v0.2 provenance. Verified registry response digest, local SHA-256, descriptor size, and both in-toto subject digests against the pinned ARM64 child.
+- Read back the GitHub Actions evidence artifact ZIP and independently verified its SHA-256.
+
+### Exact evidence
+- OCI index: `sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534`.
+- ARM64 child: `sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72`.
+- Attestation manifest: `sha256:17b9711d097eae6e1c428e319ae2461e695bbe2e67e708675f9ebabef06345a9`.
+- SPDX 2.3 SBOM blob: `sha256:a2c7cfa7d9c4df5c8c16723199ed4c12a63b4d6455870c28b4a9557ae89d64e9`, 2,179,103 bytes. Created 2026-12-19T03:15:23Z; creators Docker, Inc, docker-scout-1.30.0 and buildkit-0.16.0-tianon.
+- SLSA v0.2 provenance blob: `sha256:a40f565335962907fe193e31984d0022f6808944203dbc62f8d69a904cbe785f`, 25,196 bytes. Builder `https://github.com/docker-library`; BuildKit build type; source commit `152874b138f0b1c4699fbdcb52b174608cfbfff5`; five materials; provenance metadata marks parameters, environment and materials complete; reproducible=false.
+- SBOM: 169 total SPDX package records; 148 Debian PURL records; 122 unique Debian package/version PURLs; all Debian records have package name/version; 74 unique PURLs explicitly say arm64, 13 say all, and 35 omit architecture. 26 PURL records are duplicate entries.
+- Actions run #50896678619: SUCCESS; https://github.com/shubinlabs/human-life-architecture/actions/runs/50896678619
+- Artifact ID `17479192017`; ZIP SHA-256 `d15c46f4e3e47326ee28af9f2aa5726484adb9d1530cc4e566757b08673fb1af`.
+
+### Completeness / trust disposition
+- The SBOM and provenance are genuinely digest-bound to the pinned child; this is not merely Dockerfile/layer-history inference.
+- RT-01 nevertheless remains OPEN. Architecture is absent from 35 unique Debian PURLs, and the SBOM does not expose the installed dpkg status database, package-manager installed state, manual/automatic marks or held state. No architecture is inferred for those 35 records.
+- The in-toto statements are not separately verified DSSE/cosign signatures. Digest integrity and subject binding were verified; no independent publisher-signature/transparency-log verification is claimed.
+- This is accepted as strong partial evidence, not a complete installed package inventory.
+
+### Files / commits / PR
+- HLA evidence: `docs/data-model/p07-workstreams/WS_C_RT01_BASE_IMAGE_PACKAGE_INVENTORY_EVIDENCE_V1.md`, version 1.1.0; blob SHA `7736b32c27919b24a10bf4c115bee0258c12098b`.
+- HLA runtime recipe: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`; blob SHA `45f2fffa8b05e49be56ed064ca8d6622c3d47f91`.
+- HLA metadata-only workflow: `.github/workflows/p07-rt01-arm64-attestation-audit.yml`; blob SHA `8fb65fcbe0de3a783f4667d493c4738594ebc60e`.
+- HLA branch `docs/p07-rt01-base-package-inventory-evidence`; latest commit `7ef3c13e18294df3978bb0fb4a365bf73692f482`.
+- PR #73: Draft / Open / Unmerged; https://github.com/shubinlabs/human-life-architecture/pull/73. It is stacked on PR #72 / `docs/p07-rt04-owner-accepted-status`; compare reports 7 commits ahead, 0 behind, exactly 3 files changed. No merge.
+- PCS branch `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; PCS PR #7 remains Draft / Open / Unmerged.
+
+### Checks / safety
+- HLA evidence and runtime-recipe files were fetched back from the branch; compare/read-back confirms exactly three files changed.
+- RT-01 OPEN; RT-02 OPEN; RT-04 CLOSED by explicit owner acceptance.
+- Runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No runnable image layers pulled/downloaded, no package archives downloaded/installed, no build, provisioning, container/engine startup, PostgreSQL/OpenSearch startup, endpoint test, candidate load or benchmark. Only OCI index/manifest metadata and the two in-toto attestation blobs were retrieved. No local checkout mutation.
+
+### Next step
+Resolve the 35 missing architecture qualifiers against authoritative Debian Snapshot binary-package metadata where possible, using metadata endpoints only and downloading no .deb files. This may enrich the SBOM but must not be treated as proof of installed dpkg status. If RT-01 still cannot be closed from metadata, retain OPEN and seek separate owner authorization for a read-only package-database inspection. Do not proceed to RT-02 until a sufficiently complete inventory and required package-manager state are available.
