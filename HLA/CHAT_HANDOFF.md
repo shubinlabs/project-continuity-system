@@ -1348,3 +1348,43 @@ Continue documentary closure of runtime metadata gaps, beginning with evidence n
 - Runtime recipe remains NOT BUILD-READY: RT-01 UNKNOWN; RT-02 OPEN; RT-04 OPEN; RT-07 UNKNOWN. RT-05 and RT-06 are approved, with implementation verification and base-aware incremental package delta still pending as documented.
 - Global P-07.5 statuses unchanged: R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 - Next: continue documentary closure of RT-01 and RT-04 evidence requirements. Do not pull/build images, install packages, provision or start containers/engines without separate explicit authorization.
+
+
+## 2026-12-21 — HLA WS-C RT-04 installer/export evidence record
+
+### Done
+- Reviewed the merged HLA target branch after PR #69 and inspected the existing WS-C ARM64 dependency workflow, dependency audit, runtime parity audit, `pyproject.toml` and `uv.lock`.
+- Created a documentary RT-04 evidence record using repository contents and published artifact metadata only.
+- Captured published SHA-256 metadata for the uv 0.10.0 ARM64 PyPI wheel and the official ARM64 Linux GNU release archive.
+- Explicitly kept uncomputed/nonexistent artifacts marked as gaps rather than inventing hashes.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_RT04_INSTALLER_EXPORT_EVIDENCE_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits / PRs
+- HLA source commit: `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- HLA evidence commit: `145b84bc6c08d52aa05e43309443e45f5b2f02ae`.
+- HLA PR #70: Draft / Open / Unmerged; one new evidence file: https://github.com/shubinlabs/human-life-architecture/pull/70
+- PCS update remains on branch `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; existing PCS PR #7 remains Draft / Open / Unmerged. No duplicate PCS PR was created.
+
+### Evidence and checks
+- Lockfile identity: Git blob SHA-1 `1b63a253ddbbc5ada48d243705252faf46bc22ab`; this is explicitly distinguished from a SHA-256 file checksum. Exact lockfile SHA-256 remains NOT COMPUTED.
+- PyPI uv 0.10.0 ARM64 wheel published SHA-256: `d4b621bcc5d0139502789dc299bae8bf55356d07b95cb4e57e50e2afcc5f43e1`.
+- Official GitHub uv 0.10.0 ARM64 Linux GNU archive asset digest: `c300afd5f2d31df039fe6a26a2d68a76b62832098c272a43e1e74ab9efd4fbd7`.
+- Current CI uses `python -m pip install ... uv==0.10.0` without pinning pip or requiring a wheel hash; installer integrity is therefore not enforced by the current workflow.
+- Export artifact was NOT GENERATED; no export SHA-256 exists. Proposed exact uv 0.10.0 `uv export --locked` step and validation requirements are recorded in the HLA evidence file.
+- HLA evidence read-back: 8/8 targeted checks passed (RT-04 OPEN, export not generated, no fabricated lock SHA-256, both installer metadata hashes present, no prohibited package/image actions, RT-01/RT-02/RT-07 unchanged, Revision-007 frozen).
+- PR #70 compare: one commit ahead, zero behind; exactly one added file, 128 lines. No CI success is claimed.
+
+### Decisions / boundaries
+- RT-04 remains OPEN; this record is partial metadata evidence only.
+- RT-01 remains UNKNOWN pending separately authorized image-layer inspection.
+- RT-02 remains OPEN pending base-aware package inventory and APT simulation.
+- RT-07 remains UNKNOWN pending separately authorized image build and immutable build receipt.
+- Runtime recipe remains NOT BUILD-READY.
+- No package, wheel, installer binary or source archive was downloaded or installed; no image pull/build, provisioning, container/engine startup, candidate load, endpoint test or benchmark was performed or authorized.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Next step
+Complete a separately controlled metadata-only ARM64 export using the exact uv 0.10.0 artifact after its digest-verification path is selected; compute SHA-256 for the exact `uv.lock` bytes and generated export, then validate export-to-lock equivalence. Keep RT-01, RT-02 and RT-07 at their current statuses until their separate evidence prerequisites are met.
