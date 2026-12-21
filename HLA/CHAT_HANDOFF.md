@@ -1647,7 +1647,7 @@ Present the verified PR review to the owner. Any merge must be separately author
 - HLA PR #78: https://github.com/shubinlabs/human-life-architecture/pull/78.
 
 ### Checks / disposition
-- Compare `main...integration`: 284 commits ahead, 0 behind; 60 changed paths. Compare Stage 03...integration: 83 commits ahead, 0 behind; 32 main-only paths (including prototype/editorial work) are preserved.
+- Compare `main...integration`: 285 commits ahead, 0 behind; 60 changed paths. Compare Stage 03...integration: 83 commits ahead, 0 behind; 32 main-only paths (including prototype/editorial work) are preserved.
 - Latest PR #78 head exact-head workflows SUCCESS: Mermaid #50907552516; P07-E readiness #50907552537; Debian CA metadata closure #50907552521; Debian snapshot closure #50907552536; Package 5 synthetic growth profile #50907552587.
 - Earlier integration-head run #50907101495 and docs-follow-up run #50907365911 both downloaded `libpq5_17.12-0+deb13u1_arm64.deb` to verify SHA-256 and package metadata. Neither installed it. This is a deviation from the earlier “no .deb payload downloaded or installed” record; it is disclosed in HLA PR #78 and HLA project handoff. The automatic trigger has been removed; no manual dispatch was performed. The separate snapshot closure audits used signed metadata and `apt-get -s` with no package payload download or installation.
 - No target-runtime package installation, image build/provisioning, container/engine startup, PostgreSQL/OpenSearch startup, endpoint test, candidate load or benchmark occurred. Mermaid CLI was installed only as an ephemeral CI validation tool.
