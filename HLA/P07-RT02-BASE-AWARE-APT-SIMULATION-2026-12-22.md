@@ -35,7 +35,7 @@
 | `libkrb5-3` | `1.21.3-5+deb13u2` | 309,152 | `613608b23bf38abc0ddbf167e6498e443e3cfb3d48e397f01a1af4d3497779f7` |
 | `libkrb5support0` | `1.21.3-5+deb13u2` | 33,236 | `637bc4633e83c7d46c08aa00e1680440bd63a1329e5e552955dab59579ddf1d4` |
 | `libldap2` | `2.6.10+dfsg-1` | 179,312 | `38fae6af20d41e4b0a8ea1b96d0b81a7a5551a61595bc866c9af870eadfdf1bd` |
-| `libpq5` | `17.12-0+deb13u1` | 228,808 | `bd9032e803a1513fa85aea93e9b239cf4ecbebf9ec0f87b5ecd595e3e` |
+| `libpq5` | `17.12-0+deb13u1` | 228,808 | `bd9032e803a1513fa85aea93e9b239cf4ecbebf9ec0f87b5ecd70448f9c1c3bb` |
 | `libsasl2-2` | `2.1.28+dfsg1-9` | 55,628 | `6431628c62524c8397255c1c4a7c7ef63661b801f3be9a59ad41e7a2e46e6210` |
 | `libsasl2-modules-db` | `2.1.28+dfsg1-9` | 20,144 | `ed6eb05f8ded71ab16a0369845805b373fc8a71c0e7d33f73fa2fb11e83a1977` |
 
