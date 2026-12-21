@@ -1793,3 +1793,28 @@ Present the verified PR review to the owner. Any merge must be separately author
 
 ### Next step
 - Owner review of consolidated HLA PR #82; no merge until separate explicit authorization. Continue RT-07 evidence planning without image build or provisioning. Keep PR #79 and PCS PR #8 separate and unmerged.
+
+
+## 2026-12-22 — HLA PR #82 review completed; merge decision pending
+
+### Review outcome
+- Reviewed consolidated HLA PR #82 (20 changed paths) against current HLA main. Main is `03b61423e38dac59316f390607c081d831d01e8b`; PR #82 final head is `cba9f6e06a12c28b08da218a43da20441a8a17fb`; compare 3 ahead / 0 behind; GitHub reports mergeable=true.
+- Review found two fixable issues, both corrected on the PR branch before final CI: (1) stale RT-03 UNKNOWN text in the CA closure and runtime recipe was reconciled to RT-03 CLOSED / zero incremental CA actions, and both document versions/dates updated; (2) RT-02 simulation code now fails if APT reports any upgrades, removals or not-upgraded packages and verifies that newly-installed count equals parsed `Inst` actions. Machine-readable RT-02 evidence now includes the exact action summary/counts.
+- Final exact-head checks: 4/4 SUCCESS — Mermaid #50925966525; RT-02 simulation #50925966288; CA metadata comparison and RT-03 base-aware simulation #50925966302 (two jobs, both SUCCESS).
+- RT-02 artifact #17491543693, ZIP SHA-256 `8deba96d0f113b0593e44cfec80a476d01206c03e7065366cb50cadcab3536ba`; summary `0 upgraded, 10 newly installed, 0 to remove and 0 not upgraded`; 1,070,980 bytes of signed package metadata; no .deb payload download or installation.
+- RT-03 artifact #17491922425, ZIP SHA-256 `38d9104f40bb874a6145e8a6bcfd5da406da5a8cd5ff024eeaf102c8ffcf5e55`; summary `0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded`; no .deb payload download or installation.
+- Mermaid artifact #17490708064, digest `sha256:b9efe27d196ced114e2f04c34953976586f833a1eca05911e14022dd30ba29c1`.
+- PR #82 remains OPEN / DRAFT / UNMERGED. This review is not a merge authorization. The owner must make a separate merge decision.
+
+### P-07.5 disposition
+- RT-01, RT-02, RT-03, RT-04 CLOSED within their bounded evidence scopes.
+- RT-07 remains UNKNOWN; runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No image build, provisioning, package installation, container/engine/database startup, endpoint test, candidate load or benchmark occurred.
+
+### Preserved PR boundaries
+- HLA PR #79 remains OPEN / DRAFT / UNMERGED, head `005691811ac912a7551a7d6bd64dab16c6e72bdb`, base `integration/stage-03-p07-wsc-into-main-2026-12-22`; compare to current HLA main 8 ahead / 6 behind. Do not merge or retarget without separate authorization.
+- PCS PR #8 remains OPEN / DRAFT / UNMERGED, head `b1cb2b45154d1d1e7641eb44060d0b99cadafa8e`, compare to PCS main 20 ahead / 0 behind. Do not merge without separate authorization.
+
+### Next action
+- Present the HLA PR #82 review result and wait for the owner's separate merge decision. If merge is authorized later, recheck the exact head and all checks immediately before merge. Only after the separate decision may work continue to RT-07 evidence planning; no image build or provisioning without explicit authorization.
