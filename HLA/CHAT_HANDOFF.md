@@ -1317,3 +1317,34 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 
 ### Next step
 Continue documentary closure of runtime metadata gaps, beginning with evidence needed for RT-01 and RT-04; do not pull/build images, install packages, provision or start containers/engines without separate explicit authorization.
+
+
+## 2026-12-21 — HLA PR #69 merge verification
+
+### Done
+- Removed Draft from HLA PR #69 after explicit owner approval.
+- Rechecked mergeability immediately before merge: PR open, non-draft, `mergeable=true`; head unchanged; target branch was not ahead of the feature branch; feature branch was one commit ahead and zero behind.
+- Successfully merged PR #69 into `stage-03/p07-wsc-wse-contracts-v1`.
+- Post-merge read-back confirmed the runtime recipe is present on the target branch with the approved owner-decision status and CA Variant B / hardening updates.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits
+- HLA feature commit: `5acdea3cd908744f9552902ec4e02a3e282fd905`.
+- HLA merge commit: `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- HLA PR #69: CLOSED / MERGED; target branch `stage-03/p07-wsc-wse-contracts-v1`.
+- PCS update is on branch `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; not merged.
+
+### Checks
+- Immediately pre-merge: `mergeable=true`, `draft=false`, `state=open`; base SHA `5d558686098ef6e4b8949cb85c946eccb58fad25`; head SHA `5acdea3cd908744f9552902ec4e02a3e282fd905`.
+- GitHub merge API returned `merged=true` and merge commit `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- Post-merge PR read-back: `state=closed`, `merged=true`, `draft=false`; target-branch file SHA `132c98b6e2e2f39a950e81b9f74749f9fb8c21de`.
+- No workflow runs, commit status checks, reviews, review threads or issue comments were present for PR #69. CI success is NOT claimed.
+- No image pull/build, package install, provisioning, container/engine startup, candidate loading, endpoint testing or benchmark was performed. Revision-007 remains FROZEN / UNCHANGED.
+
+### Open issues / next step
+- Runtime recipe remains NOT BUILD-READY: RT-01 UNKNOWN; RT-02 OPEN; RT-04 OPEN; RT-07 UNKNOWN. RT-05 and RT-06 are approved, with implementation verification and base-aware incremental package delta still pending as documented.
+- Global P-07.5 statuses unchanged: R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- Next: continue documentary closure of RT-01 and RT-04 evidence requirements. Do not pull/build images, install packages, provision or start containers/engines without separate explicit authorization.
