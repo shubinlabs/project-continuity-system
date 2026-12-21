@@ -1694,3 +1694,37 @@ Present the verified PR review to the owner. Any merge must be separately author
 
 ### Next step
 - Re-review PR #78's full diff and the corrected CI evidence, then present a final disposition. Any merge requires a separate explicit owner approval. Keep main, provisioning and Revision-007 untouched.
+
+
+## 2026-12-22 — HLA PR #78 final integration-head CI and review checkpoint
+
+### Done
+- Ported the metadata-only WS-C safeguard from PR #79 into HLA PR #78 integration branch as commit `4affe8bc9d70ab6afdd8e2ed9b923eac50e83277`; this was a narrow workflow transplant, not a merge of PR #79.
+- Updated HLA project records on the PR #78 integration branch in commit `2bc66df65a50b05132870afc7348711d744a4c01`: PROJECT_STATE v1.1.89, HANDOFF v1.3.69, WORK_LOG and CHAT_LOG. Read-back confirmed exact blob SHAs: PROJECT_STATE `0eb67adb763da5961f9c2f8edb0749dd7c4d9894`; HANDOFF `ba4c4e7dcd3c4a5bec250579b410640d10713b79`; WORK_LOG `577af75f83692883b73a34c5255bb9641ad13715`; CHAT_LOG `823f15e2ecc80a565a1491c5b715e0f412903808`.
+- Latest HLA PR #78 head is `2bc66df65a50b05132870afc7348711d744a4c01`. All six exact-head checks completed SUCCESS: Mermaid #50917892970; P07-E readiness #50917892907; no-deb payload guard #50917892973; Package 5 synthetic growth #50917892892; Debian CA metadata closure #50917892895; Debian libpq5 signed snapshot closure #50917892897. Mermaid completed ER-view coverage, every fenced Mermaid render and SVG artifact upload.
+- Guard confirms runtime-manifest workflow is metadata-only and manual-dispatch only. Debian snapshot/CA closure audits use signed metadata and simulation; no package payload downloaded by these checks.
+
+### Files / commits
+- HLA integration branch: `integration/stage-03-p07-wsc-into-main-2026-12-22`; latest head `2bc66df65a50b05132870afc7348711d744a4c01`.
+- HLA documentation commit: `2bc66df65a50b05132870afc7348711d744a4c01` (four project docs updated in one commit).
+- This PCS handoff update is recorded in a separate commit on the existing PCS PR #8 branch.
+
+### Checks
+- HLA PR #78 remains Draft/Open/Unmerged; GitHub reports mergeable=true. Compare against HLA main: 287 commits ahead / 0 behind, 64 changed files. HLA main remains `242ef0756a98a40def74f7c59810860a4cbbb618`.
+- Final exact-head CI is fully green on `2bc66df`, not merely on the earlier workflow-transplant commit.
+- Historical CI boundary deviation remains disclosed: runs #50907101495 and #50907365911 downloaded the pinned libpq5 .deb payload but did not install it. The corrective safeguard prevents automatic PR/push execution; it does not erase the historical event.
+- Final diff review: 64 files, comprising the original Stage 03 evidence/integration set plus the three safeguard workflows and four documentation updates. Risk-bearing workflow controls were inspected: dependency-lock workflow has `contents: write` and branch push behavior but was not run; Package 5 benchmark can start PostgreSQL 17 and OpenSearch 2.19.1 service containers on manual dispatch but was not run. Both remain outside authorization.
+- No provisioning, package installation, image build, container/engine/database startup, endpoint test, candidate load or benchmark occurred. Revision-007 remains FROZEN / UNCHANGED.
+
+### Decisions
+- Treat CI as complete for PR #78 latest head, but keep technical CI readiness distinct from merge authorization.
+- Keep PR #78 Draft/Open/Unmerged; PR #79 and PCS PR #8 remain unmerged. Do not merge without separate explicit owner approval.
+- Do not change HLA main, execute provisioning or modify Revision-007.
+
+### Open issues
+- RT-03 base-aware CA incremental delta UNKNOWN; RT-07 derived-image digest/build receipt UNKNOWN.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED. Runtime recipe NOT BUILD-READY.
+- Historical .deb download deviation remains disclosed. Dependency-lock write-capable workflow and manual benchmark workflow were not executed.
+
+### Next step
+- Owner review / disposition of the completed PR #78 diff and the historical CI boundary deviation. If approved, obtain a separate explicit merge authorization; otherwise keep all PRs open and main unchanged.
