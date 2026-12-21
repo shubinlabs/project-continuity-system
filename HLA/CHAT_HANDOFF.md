@@ -1275,3 +1275,36 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 - R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 - Physical topology and numeric CPU/memory/storage/network/time/spend ceilings remain unresolved.
 - Next: define the remaining candidate environment envelope (runner/container topology, system-library parity, numeric resource/time/spend ceilings) as explicit owner-decision items. Do not pull images, provision, start engines, load candidate data or launch a benchmark without separate owner approval.
+
+
+## HLA editorial decision — article presentation standard v1.0.0 (2026-12-22)
+
+### Done
+- Documented the approved HLA standard for presenting research articles in `docs/editorial-research/ARTICLE_PRESENTATION_STANDARD_V1.md`.
+- Fixed the five required elements, in order: main research-question title; academic subtitle; conceptual subtitle; research subject; research result.
+- Recorded the approved article 1.1 and 1.2 formulations and the rule that the two articles are independent but complementary, without detailed content duplication.
+- Explicitly separated this presentation standard from the forthcoming standard for article content, research logic, argumentation and evidence.
+
+### Files
+- HLA: `docs/editorial-research/ARTICLE_PRESENTATION_STANDARD_V1.md` (v1.0.0).
+
+### Commits and checks
+- HLA branch: `docs/editorial-article-presentation-standard-v1`.
+- HLA commit: `aaec44739c122ebe01d945d70a1701f04d66f469`.
+- HLA Draft PR #88: https://github.com/shubinlabs/human-life-architecture/pull/88 — Open / Draft / Unmerged.
+- The new standard was read back from the feature branch after creation. Its five-part structure, article examples, non-duplication rule and scope boundary were verified.
+- Documentation-only change. No published article text, author registry, bibliography, source code or deployment was changed.
+
+### Decisions
+- The five-part article presentation structure is the approved editorial standard for HLA research articles.
+- Article 1.1: “Что такое человек?” / “Понятие человека” / “Человек как объект исследования”.
+- Article 1.2: “Как мы познаём человека?” / “Человек в системе научного и философского знания” / “Человекознание как система исследования человека”.
+- The “Предмет исследования” and “Результат исследования” labels are part of the required presentation structure.
+- The content standard is a separate next deliverable and has not yet been approved or documented.
+
+### Open issues
+- Review and accept/merge HLA PR #88 separately; no merge authorization has been given.
+- Develop and approve the HLA standard for article content.
+
+### Next step
+Develop the content standard for HLA research articles, covering research question and scope, section architecture, claims and argumentation, evidence and source quality, uncertainty and limitations, interdisciplinary integration, and editorial quality control. Keep it concise and compatible with the approved presentation standard.
