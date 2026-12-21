@@ -1540,3 +1540,33 @@ Search for an existing SBOM/package manifest/attestation bound to the exact ARM6
 
 ### Next step
 Resolve the 35 missing architecture qualifiers against authoritative Debian Snapshot binary-package metadata where possible, using metadata endpoints only and downloading no .deb files. This may enrich the SBOM but must not be treated as proof of installed dpkg status. If RT-01 still cannot be closed from metadata, retain OPEN and seek separate owner authorization for a read-only package-database inspection. Do not proceed to RT-02 until a sufficiently complete inventory and required package-manager state are available.
+
+
+## 2026-12-21 — HLA P-07.5 RT-01 Debian Snapshot crosswalk completed
+
+### Done
+- Completed the metadata-only source-to-binary crosswalk for all 35 Debian package/version PURLs in the digest-bound ARM64 SBOM that lacked an architecture qualifier.
+- Debian Snapshot `/mr/package/{name}/{version}/binpackages`: 35/35 HTTP 200; 1,149 binary candidate records.
+- `/mr/binary/{name}/`: HTTP 200 for 13 names and 404 for 22; 11 exact binary-version matches.
+- 11 names have a same-name binary package and exact version match. Their published architecture sets are multi-valued (8–20 architectures, including arm64), so the installed architecture cannot be uniquely inferred.
+- The remaining 24 source package names map to differently named binary packages; this does not establish which binaries are installed in the pinned image.
+- Conclusion: metadata enrichment does not establish the actual installed binary package set, per-package architecture, dpkg status, manual/automatic marks or held state. RT-01 remains OPEN; RT-02 remains OPEN and is not started.
+
+### Exact evidence
+- HLA workflow [#50898966959](https://github.com/shubinlabs/human-life-architecture/actions/runs/50898966959), SUCCESS; workflow commit `056779223121c63349490638de907c01f1df60c3`.
+- Artifact #17479563145; ZIP SHA-256 `4e699a9dbb059754295d5ef928d3ebb1700b61c2c87b1ad2bf7ab56dfe35b437`.
+- Normalized `architecture-resolution.json` SHA-256 `d8395d877a6b87bf24708a7321ad8f6bb6bf9488119e7d9427f2159612879d6d`.
+- Raw API evidence: 70 JSON response files; no `.deb` download.
+- HLA evidence doc updated: `docs/data-model/p07-workstreams/WS_C_RT01_BASE_IMAGE_PACKAGE_INVENTORY_EVIDENCE_V1.md`, new §2.6; runtime recipe RT-01 row updated.
+- HLA PR #74: Draft / Open / Unmerged; head branch `audit/p07-rt01-debian-snapshot-architecture`; latest head commit `cb60969ecd540b6075f4f78aafbfa9eff2ed754b`; three files changed. PR body records crosswalk and safety boundary.
+- No PR merged; `main` unchanged.
+
+### Checks / safety
+- HLA evidence, runtime recipe and workflow were fetched back from the branch after updates; content hashes and commit IDs recorded in the PR.
+- RT-04 CLOSED by explicit owner acceptance; RT-01 OPEN; RT-02 OPEN.
+- Runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No runnable image layers or `.deb` archives downloaded; no packages installed; no build, provisioning, container/engine startup, PostgreSQL/OpenSearch startup, endpoint test, candidate load or benchmark. No local checkout mutation.
+
+### Decision required / next step
+Metadata-only enrichment is exhausted for the missing architecture qualifiers. Request separate owner authorization for a narrowly scoped, read-only inspection of the package database belonging to exact child digest `sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72`. This would require accessing the image filesystem / necessary OCI layers and reading only dpkg status and package-manager mark state; no package mutation, installation, build, provisioning or container startup. No such access has been performed or is authorized yet. Do not proceed to RT-02 until the installed inventory and required package-manager state are established.
