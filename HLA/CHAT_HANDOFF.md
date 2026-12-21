@@ -1858,3 +1858,32 @@ Present the verified PR review to the owner. Any merge must be separately author
 
 ### Next step
 - Continue RT-07 evidence planning only; do not build an image or provision anything without separate explicit authorization. Keep HLA PR #79 and PCS PR #8 unmerged absent their own separate approvals.
+
+
+## HLA RT-07A / RT-07B preparation — 2026-12-22
+
+### Done
+- Created HLA feature branch `docs/p07-rt07-a-b-inputs-procedure-2026-12-22` from verified HLA main `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` (v0.1.0): RT07-A approved input consolidation; RT07-B deterministic procedure contract; explicit blockers and authorization boundaries.
+- Opened HLA PR #86 as Draft/Open/Unmerged: https://github.com/shubinlabs/human-life-architecture/pull/86.
+
+### Files / commits
+- HLA file: `docs/data-model/p07-workstreams/WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md`.
+- HLA commit / PR head: `1c0331af02d0259e8094ea127ff2ae29d954129e`.
+- PCS handoff updated in this PCS PR branch; read-back required after commit.
+
+### Checks / review
+- HLA branch compare: 1 commit ahead / 0 behind main; exactly one new documentation file (212 additions, 0 deletions).
+- File read-back verified; PR patch reviewed. No Actions run was returned for the exact head (push and pull_request event queries both empty at checkpoint); no CI success is claimed.
+- PR #86 currently reports mergeable=true, but remains Draft/Open/Unmerged. No merge authorization was given or attempted.
+
+### Decisions / constraints
+- RT07-A PARTIAL: approved base/snapshot/OS/Python/runtime pins consolidated; exact uv ARM64 asset URL/name/SHA-256 still needs recovery and the RT-02 package list must be bound to a deterministic recipe input manifest.
+- RT07-B is specified at contract level only, not implemented. Environment path/stage transfer, exact install invocation, fail-closed binary-only enforcement and final-stage cleanup remain open.
+- Runtime recipe remains NOT BUILD-READY; RT-07 remains UNKNOWN.
+- No image pull, image-layer download/inspection, package archive download/install, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark was performed in this task.
+- RT07-C (image build receipt) and RT07-D (runtime verification) require separate explicit owner authorization. Revision-007 remains FROZEN / UNCHANGED.
+- HLA PR #79 and PCS PR #8 remain Open / Draft / Unmerged; neither was merged.
+
+### Next step
+- Complete the technical review and close the RT07-A/B documentary blockers on the feature branch. Recheck exact-head CI if a relevant workflow is enabled. Then present a separate readiness decision; do not infer build authorization from readiness.
