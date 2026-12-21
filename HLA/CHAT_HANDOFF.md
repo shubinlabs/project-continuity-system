@@ -1893,3 +1893,33 @@ Present the verified PR review to the owner. Any merge must be separately author
 - After PR #86 was opened, GitHub started pull_request workflow run #50927178416 on exact head `1c0331af02d0259e8094ea127ff2ae29d954129e` (HLA Mermaid validation).
 - At this checkpoint the run is IN_PROGRESS; setup steps succeeded and Mermaid CLI installation is running. No CI success is claimed until the exact-head run completes.
 - PCS handoff read-back blob SHA after this update: `df46d122385335635b477b43364d1e2c372b0897`.
+
+
+## HLA RT-07A/B technical review and CI update — 2026-12-22
+
+### Done
+- Completed technical review of HLA PR #86 and reconciled the RT-07A/B evidence document against the canonical runtime recipe, RT-01 inventory JSON, RT-02 base-aware APT simulation JSON, RT-03 CA simulation, RT-04 installer/export evidence and the immutable RT-04 workflow source.
+- Recovered the previously omitted uv installer identity from successful RT-04 workflow run #50893781397 and immutable source commit `fa7fec2dfd536ef2258c1ffbf823beac5dec7397`: asset `uv-aarch64-unknown-linux-gnu.tar.gz`, target `aarch64-unknown-linux-gnu`, archive SHA-256 `c300afd5f2d31df039fe6a26a2d68a76b62832098c272a43e1e74ab9efd4fbd7`, sidecar SHA-256 `e3aa959ca48bcc3da3ee44646f73dc10cb30558d266e55e302f88f742ac43072`. A-01 is CLOSED as a documentary provenance gap.
+- Corrected the RT-01 references and reconciled status with the canonical digest-bound inventory JSON: 87 installed package records (74 arm64, 13 all), artifact #17481295994; RT-01 remains CLOSED. RT-02 remains CLOSED; RT-03 and RT-04 remain CLOSED within their bounded evidence scopes.
+- Retained A-02 OPEN: the 10-package RT-02 incremental package delta still needs a deterministic, hashed manifest bound to the final recipe input. B-01 through B-05 remain OPEN because the exact environment path/stage transfer, fail-closed install command, final-stage cleanup, executable Dockerfile and build-context/receipt manifest are not implemented.
+- Conclusion: RT07-A PARTIAL; RT07-B contract-level only / not implemented; runtime recipe NOT BUILD-READY.
+
+### Files / commits
+- HLA: `docs/data-model/p07-workstreams/WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md`.
+- HLA feature branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA latest review commit: `eb6f7c71472c9e5366c1749d704acb66951abae8`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; base main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- HLA main was not changed. PR #79 remains Open / Unmerged. PCS PR #8 remains Open / Draft / Unmerged.
+
+### Checks
+- Initial PR #86 Mermaid validation run #50927178416 completed SUCCESS on exact original head `1c0331af02d0259e8094ea127ff2ae29d954129e`.
+- A subsequent run #50927714771 was created for intermediate head `d49ef39f180ad385608ac1f993e7e8915a9f43ee`; it was pending at last check. The final documentation-reference correction advanced the PR to `eb6f7c71472c9e5366c1749d704acb66951abae8`; no workflow run was yet returned for this final exact head. Do not claim final-head CI success until it is observed.
+- No image pull, layer download, package download/install, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark was performed.
+
+### Decisions / authorization boundaries
+- This readiness conclusion is not authorization for RT07-C image build or RT07-D runtime verification.
+- Any image build, layer pull/download or provisioning requires separate explicit owner authorization.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Next step
+- Verify Mermaid CI on exact final PR #86 head `eb6f7c71472c9e5366c1749d704acb66951abae8`; if no run is triggered, inspect PR check/status records and resolve only the documentation-validation gap. No merge or build authorization is implied.
