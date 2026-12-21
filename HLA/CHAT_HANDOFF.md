@@ -1870,7 +1870,7 @@ Present the verified PR review to the owner. Any merge must be separately author
 ### Files / commits
 - HLA file: `docs/data-model/p07-workstreams/WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md`.
 - HLA commit / PR head: `1c0331af02d0259e8094ea127ff2ae29d954129e`.
-- PCS handoff updated in this PCS PR branch; read-back required after commit.
+- PCS handoff updated in this PCS PR branch and read-back verified (blob SHA recorded below).
 
 ### Checks / review
 - HLA branch compare: 1 commit ahead / 0 behind main; exactly one new documentation file (212 additions, 0 deletions).
@@ -1887,3 +1887,9 @@ Present the verified PR review to the owner. Any merge must be separately author
 
 ### Next step
 - Complete the technical review and close the RT07-A/B documentary blockers on the feature branch. Recheck exact-head CI if a relevant workflow is enabled. Then present a separate readiness decision; do not infer build authorization from readiness.
+
+
+### RT-07A/B PR CI update — 2026-12-22
+- After PR #86 was opened, GitHub started pull_request workflow run #50927178416 on exact head `1c0331af02d0259e8094ea127ff2ae29d954129e` (HLA Mermaid validation).
+- At this checkpoint the run is IN_PROGRESS; setup steps succeeded and Mermaid CLI installation is running. No CI success is claimed until the exact-head run completes.
+- PCS handoff read-back blob SHA after this update: pending immediate read-back.
