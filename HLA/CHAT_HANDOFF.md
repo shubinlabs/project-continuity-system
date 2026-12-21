@@ -1657,3 +1657,40 @@ Present the verified PR review to the owner. Any merge must be separately author
 
 ### Next step
 - Owner review of HLA PR #78's 60-file diff and the disclosed CI package-payload download deviation. Keep PR #78 Draft and do not merge. After owner disposition, recheck the separate PR #72–#76 chain against the final base before considering sequential merges.
+
+
+
+## 2026-12-22 — P-07.5 PR #79 metadata-only audit closure checkpoint
+
+### Done
+- Added PR-triggered metadata-only workflow to HLA PR #79; commit `7ba08c99ac6b15c21bf3d7a8de30bddf3230609d`; workflow blob `179da73d18cbaf7e980a3a4b6a96f823e1b5ff48`.
+- Exact-head CI: metadata-only audit run #50916662203 SUCCESS; no-deb guard run #50916662143 SUCCESS.
+- Downloaded and inspected artifact #17486484230 (`p07-wsc-pr-metadata-only-closure`): JSON records 18 ARM64 packages, target `libpq5=17.12-0+deb13u1`, signed-metadata SHA-256 `bd9032e803a1513fa85aea93e9b239cf4ecbebf9ec0f87b5ecd70448f9c1c3bb`; flags confirm no package payload download, no package installation, and no container/image creation. ZIP SHA-256 `0bffec69a64aecd592efefac1a570a09c6a31e04f3af6d21663069bc507b5a79`.
+- PR #78 changed workflows reviewed. The old runtime manifest workflow contained the explicit `.deb` download and is corrected in PR #79. Other changed workflows reviewed: metadata-only CA/snapshot audits, synthetic readiness/growth checks, Python dependency install/import smoke, dependency-lock workflow, and manual-only Package 5 engine benchmark workflow. The latter can start PostgreSQL/OpenSearch service containers but was not run; dependency-lock workflow has write permission and branch-push behavior but was not run. No provisioning or benchmark execution was performed.
+- Historical PR #78 runs #50907101495 and #50907365911 downloaded the package payload; neither installed it. This remains a disclosed historical deviation.
+
+### Files / commits
+- HLA `docs/project/PROJECT_STATE.md`: v1.1.89; commit `0f62a2057787a488c7064bf33ea3e7aa5a1fce3d`; blob `6c8957ddade40e24ec9c2ae41e7c44b32847e5d1`.
+- HLA `docs/project/HANDOFF.md`: v1.3.69; commit `5452515bb2d737a9c4d277e0d271aef36386bf20`; blob `828aabbc1cd7318a5fc5f604dee6952552d2d99a`.
+- HLA PR #79 branch: `fix/p07-wsc-metadata-only-no-deb-download-2026-12-22`.
+- PCS `HLA/CHAT_HANDOFF.md`: updated in this commit.
+
+### Checks
+- Both HLA docs read back after write; version headers, new checkpoint entries and exact evidence identifiers verified.
+- Artifact ZIP opened; JSON parsed; target identity, 18-package count, published digest and all three false flags verified.
+- PR #79 exact-head workflow runs both SUCCESS. PR #78 historic applicable CI runs remain SUCCESS as listed in HLA state; no new unsafe workflow was dispatched.
+- HLA PR #78 and #79 remain Draft/Open/Unmerged. HLA `main` unchanged at `242ef0756a98a40def74f7c59810860a4cbbb618`. PCS PR #8 remains Draft/Open/Unmerged.
+- No merge, provisioning, package installation, image build, container/engine/database startup, endpoint test, candidate load or benchmark. Revision-007 FROZEN / UNCHANGED.
+
+### Decisions
+- Treat Debian's signed-metadata SHA-256 as publisher-declared evidence only, not a byte-level independent verification of a downloaded archive.
+- Preserve the prior package-payload download as a historical deviation; the corrective run does not erase it.
+- Keep PR #78 and #79 unmerged pending separate explicit owner authorization. Do not invoke the manual Package 5 benchmark or write-capable dependency-lock workflow within this scope.
+
+### Open issues
+- RT-03 base-aware CA incremental delta UNKNOWN; RT-07 derived-image digest/build receipt UNKNOWN.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED. Runtime recipe NOT BUILD-READY.
+- Historical `.deb` download deviation remains part of the record; no package was installed in those runs.
+
+### Next step
+- Re-review PR #78's full diff and the corrected CI evidence, then present a final disposition. Any merge requires a separate explicit owner approval. Keep main, provisioning and Revision-007 untouched.
