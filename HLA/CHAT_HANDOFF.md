@@ -1570,3 +1570,35 @@ Resolve the 35 missing architecture qualifiers against authoritative Debian Snap
 
 ### Decision required / next step
 Metadata-only enrichment is exhausted for the missing architecture qualifiers. Request separate owner authorization for a narrowly scoped, read-only inspection of the package database belonging to exact child digest `sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72`. This would require accessing the image filesystem / necessary OCI layers and reading only dpkg status and package-manager mark state; no package mutation, installation, build, provisioning or container startup. No such access has been performed or is authorized yet. Do not proceed to RT-02 until the installed inventory and required package-manager state are established.
+
+
+## 2026-12-22 — HLA P-07.5 RT-01/RT-02 closure and PR-chain reconciliation
+
+### Done
+- Re-read current GitHub state for HLA PRs #72–#76 and PCS PR #8. All remain Draft / Open / Unmerged; no merge was performed and no main branch was changed.
+- Confirmed the actual HLA stack: #72 (RT-04 owner status) → #73 (RT-01 metadata evidence) → #74 (Debian Snapshot crosswalk) → #75 (read-only dpkg inventory) → #76 (base-aware APT simulation). Each child PR targets the preceding feature branch, not main.
+- Confirmed RT-01 and RT-02 closure evidence in HLA PRs #75 and #76. RT-04 remains closed by owner acceptance. Runtime recipe remains NOT BUILD-READY.
+- Corrected the stale RT-01 metadata-only assessment in the current HLA evidence branch: §6 is explicitly historical and superseded by §2.7, which records the owner-authorized read-only inspection and complete inventory reconciliation.
+- Corrected the stale RT-01/RT-02 statements in the current HLA runtime recipe: §2 now distinguishes the 18-package empty-status reference closure from the verified 10-package base-aware delta; §8 records the actual RT-01 and RT-02 evidence and preserves RT-03/RT-07 as unresolved.
+- Added a pull_request trigger to the RT-01 read-only inspection workflow on PR #75, in addition to its existing push trigger.
+- Kept the PR bodies' original historical scope intact and added explicit downstream/current disposition notes to prevent earlier OPEN/UNKNOWN states being mistaken for the latest state.
+
+### Files / commits
+- HLA PR #75 branch audit/p07-rt01-readonly-dpkg-inspection: .github/workflows/p07-rt01-readonly-dpkg-inspection.yml; commit 60fd1bcaa796def95af26bdcd0d1b577bf0e35cd; blob ad34cc6da0e487d0bfbdd0f7a00b3f13d2cc7a46.
+- HLA PR #76 branch audit/p07-rt02-base-aware-apt-simulation: WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md; commit b9f51dc5eb331f85e33e370558daf19b48c2ba57; blob 1c05db806523fd61ffa7e91a882f185229319207.
+- HLA PR #76 branch: WS_C_RT01_BASE_IMAGE_PACKAGE_INVENTORY_EVIDENCE_V1.md; commit c184e7071f3139f7f1c357846b15ecccc502e700; blob f7ab091b3a5b7a49b7eee0e9a107bbbadf652269.
+- PCS PR #8: this handoff append plus checkpoint addenda.
+
+### Checks / disposition
+- RT-01: CLOSED — INSTALLED INVENTORY VERIFIED; 87 installed records (74 arm64, 13 all), all 87 qualified binary PURLs reconcile exactly; the 35 unqualified PURLs are source-package references.
+- RT-02: CLOSED — BASE-AWARE APT SIMULATION VERIFIED; 10 incremental ARM64 packages, 1,070,980 bytes, zero upgrades/removals/not-upgraded.
+- RT-04: CLOSED — OWNER ACCEPTED METADATA-ONLY EVIDENCE.
+- RT-03 base-aware CA package delta remains UNKNOWN; RT-07 final derived image digest/build receipt remains UNKNOWN.
+- Runtime recipe remains NOT BUILD-READY. R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED. Revision-007 FROZEN / UNCHANGED.
+- The new PR-triggered RT-01 workflow has not yet been observed running on the updated head; exact-head PR CI must be checked after the branch update propagates. Existing push-run success is not substituted for PR validation.
+- All PRs remain Draft / Open / Unmerged. No merge, build, provisioning, package installation, container/engine startup, database startup, endpoint test, candidate load or benchmark was performed.
+
+### Next step
+- Re-read the updated HLA/PCS files and PR metadata; verify exact-head PR checks for #75 and #76, and check the full stacked diff against the correct integration base.
+- Resolve whether the full HLA chain can safely be integrated without bringing unrelated/diverged history into main; do not retarget or merge automatically.
+- Present the final review and request separate explicit owner approval before any merge.
