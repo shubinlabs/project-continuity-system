@@ -1765,3 +1765,31 @@ Present the verified PR review to the owner. Any merge must be separately author
 
 ### Next step
 - Continue P-07.5 evidence closure from the merged main baseline. Keep PR #79 and PCS PR #8 separate; do not merge either without separate explicit approval. No provisioning or Revision-007 change without new authorization.
+
+
+## 2026-12-22 — HLA P-07.5 continuation after PR #78 merge
+
+### Done
+- HLA PR #78 merged by merge commit after separate owner approval. Merge commit: `ff846b537aa3fdddb6640606ed4bdd41df39b755`; subsequent HLA main activity advanced main to `6bc29f258bb7a4e0d6d65fb73980bb4eca3e1c87`.
+- Reviewed the stale dependent evidence chain PR #72 → #73 → #74 → #75 → #76. Their branch ancestry is 89 commits behind the then-current main and they are not safe to merge as a chain. Their evidence was selectively consolidated into HLA PR #82; original PRs remain separate and unmerged.
+- PR #82 current head: `85fa122e75fc516681711373101e0bbe7234036f`; base main `6bc29f258bb7a4e0d6d65fb73980bb4eca3e1c87`; compare 1 ahead / 0 behind; GitHub reports mergeable=true; PR remains OPEN/DRAFT/UNMERGED.
+- Exact-head PR #82 CI: 4/4 SUCCESS — Mermaid rendering #50924070587; signed Debian CA empty-status comparison #50924070603; RT-02 base-aware libpq5 simulation #50924070598; RT-03 CA base-aware simulation is job #157199706320 within run #50924070603. All four check-runs completed successfully.
+- RT-01 read-only inventory artifact #17481295994 ZIP SHA-256 verified as `ab75a4a30cf55fa9c3356256fe7c64b1b4b9b022e503d82051d9d7221905c985`: 87 installed records (74 arm64, 13 all), four OCI layers downloaded and digest-verified during the previously owner-authorized read-only inspection; only selected dpkg/APT database paths extracted; image not run.
+- RT-02 base-aware simulation artifact #17491037645 ZIP SHA-256 `cb72bee2c256acc256fd0462dff527b4f82333dc379fd9cbf3792344b99ad60a`: 10 new ARM64 packages, 1,070,980 bytes of signed metadata; zero upgrades/removals; no .deb payload downloaded or installed.
+- RT-03 base-aware CA simulation artifact #17491121346 ZIP SHA-256 `5cc3cb3bf37054953971b4da4dddd138b73c090b936e0c20cfc3604018e9dd17`: approved `ca-certificates=20250419+deb13u1:all` already installed; APT summary `0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded`; no package payload download or installation.
+- RT-04 run #50893781397 and artifact #17478411164 were verified: two byte-identical ARM64 uv exports; 15 package/version pairs, 80 SHA-256 references, 3 direct pins. A missing evidence document is included in PR #82.
+- Temporary PRs #81 and #83 were closed without merge as superseded by consolidated PR #82.
+
+### P-07.5 status
+- RT-01 CLOSED; RT-02 CLOSED; RT-03 CLOSED; RT-04 CLOSED.
+- RT-07 remains UNKNOWN; runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED.
+- Revision-007 remains FROZEN / UNCHANGED.
+- No image build, provisioning, package installation, container/engine/database startup, endpoint test, candidate load or benchmark occurred. RT-01's earlier owner-authorized OCI layer inspection is disclosed separately and was read-only.
+
+### Preserved PR boundaries
+- HLA PR #79 remains OPEN/DRAFT/UNMERGED, head `005691811ac912a7551a7d6bd64dab16c6e72bdb`, base `integration/stage-03-p07-wsc-into-main-2026-12-22`; current compare to HLA main: 8 ahead / 5 behind. Do not merge or retarget without separate owner authorization.
+- PCS PR #8 remains OPEN/DRAFT/UNMERGED, head `eafa074a5f8e6884b5803280f48948d5cd4c1a15`, base main; compare 19 ahead / 0 behind. Do not merge without separate owner authorization.
+
+### Next step
+- Owner review of consolidated HLA PR #82; no merge until separate explicit authorization. Continue RT-07 evidence planning without image build or provisioning. Keep PR #79 and PCS PR #8 separate and unmerged.
