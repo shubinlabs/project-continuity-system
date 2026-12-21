@@ -51,3 +51,8 @@ The authorization excluded image execution, package installation, provisioning a
 ## Safety checks
 
 No image command/entrypoint executed; no container or VM started; no package manager invoked; no package installed, removed or upgraded; no image build or provisioning; no PostgreSQL/OpenSearch startup; no endpoint test, candidate load or benchmark.
+
+
+## Subsequent checkpoint — RT-02 completed (2026-12-22)
+
+This RT-01 document records the state immediately after inventory inspection, when RT-02 was still open. That historical statement is superseded by the later RT-02 checkpoint in P07-RT02-BASE-AWARE-APT-SIMULATION-2026-12-22.md: RT-02 is now CLOSED — BASE-AWARE APT SIMULATION VERIFIED (10 new packages; zero upgrades/removals/not-upgraded). RT-01 and RT-04 remain CLOSED. The runtime recipe remains NOT BUILD-READY pending remaining WS-C gates. See the latest dated section in HLA/CHAT_HANDOFF.md for the current combined status.
