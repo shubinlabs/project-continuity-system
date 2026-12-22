@@ -2257,3 +2257,34 @@ All checks are tied to HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f0
 - The exact-head Mermaid validation run #50937299247 completed SUCCESS, but its job log/step summary shows that the existing workflow executed the step named **Install pinned Mermaid CLI** before rendering diagrams.
 - This is separate from Dockerfile frontend, APT and uv operations; no Dockerfile parser/build was invoked. However, the Mermaid tool-install step may fetch npm package artifacts. The run's step summary does not establish whether all dependencies were already cached, so package-fetch activity cannot be ruled out.
 - Record this as a bounded CI execution-boundary caveat, not as evidence of Dockerfile build or runtime readiness. Do not trigger further package-installing validation workflows until the package-download boundary is explicitly clarified.
+
+
+## HLA WS-C RT-07 — GitHub Actions ARM64 builder capture procedure (2026-12-22)
+
+### Done
+- Owner selected GitHub Actions as the intended HLA build environment.
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_GITHUB_ACTIONS_ARM64_BUILDER_CAPTURE_PROCEDURE_V1.md` v1.0.0 to the existing HLA feature branch.
+- Proposed `ubuntu-24.04-arm` for the fixed `linux/arm64/v8` target. This is a proposed runner label, not a captured builder identity.
+- Procedure defines read-only capture of runner image revision, OS/architecture, Docker context name, Docker client/server versions, Buildx version, currently selected builder, driver, redacted endpoint class, node/platforms and BuildKit version. It explicitly prohibits bootstrap, builder creation/switching, daemon lifecycle operations, tool installation, image/package pulls, build and provisioning.
+- Procedure accounts for GitHub-hosted runner ephemerality: a future separately authorized build must repeat and compare the capture in the same job before any build operation.
+- HLA external-input/builder register updated to record the owner direction and cross-reference the procedure.
+
+### Files / commits
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — expected to remain Draft/Open/Unmerged; no merge requested.
+- New procedure: `WS_C_RT07_GITHUB_ACTIONS_ARM64_BUILDER_CAPTURE_PROCEDURE_V1.md` v1.0.0.
+- Updated register: `WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`.
+- HLA main remains unchanged; Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks / limitations
+- Procedure and register must be read back from the feature branch after the updates.
+- No capture workflow was added or run. No Docker/Buildx command was executed; actual Docker Engine, Buildx, selected builder and BuildKit identity remain NOT RECORDED.
+- No new CI run is claimed. The existing Mermaid workflow's possible npm package-fetch caveat remains unresolved; do not trigger package-installing validation workflows until that boundary is clarified.
+
+### Decisions / open issues / next step
+- GitHub Actions is the owner-selected environment; `ubuntu-24.04-arm` remains a proposed ARM64 runner label pending execution/capture.
+- Package 2 remains OPEN until actual read-only identity evidence is captured and accepted.
+- Package 1 remains OPEN pending both exact Debian signing-key files and independent SHA-256/fingerprint preflight.
+- Package 3 (Pre-Build Readiness Review) must wait until Packages 1 and 2 close.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED. No frontend pull/parser validation, image/package download, package installation, build, provisioning, container startup, endpoint test, candidate load or benchmark is authorized.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge or main update authorized.
