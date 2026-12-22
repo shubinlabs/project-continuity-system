@@ -1324,3 +1324,46 @@ PR #89 integrated 8 files:
 
 ### Next step
 - Separately inspect and reconcile PR #90 against the new canonical `main` only when the owner authorizes that next stage. Preserve the no-build/no-runtime boundary and require its own exact-head checks and explicit merge authorization.
+
+
+
+## 2026-12-22 — RT-07 PR #91 merged into canonical HLA main
+
+### Done
+- Completed the final read-only audit of HLA PR #91 before the separately authorized merge. Reconfirmed base `main`, exact head `2bfcee5d8d78aec80b71cbdd9b6888a06f15b2ba`, two commits, one added file (+146/-0), and `mergeable=true`.
+- Merged PR #91, `docs(p07): specify non-build RT-07 secret preflight`, using a merge commit with an expected-head guard set to the exact PR head.
+- Post-merge read-back confirmed PR #91 Closed/Merged and canonical HLA `main` points to the resulting merge commit.
+- Verified merge ancestry and GitHub signature.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_RT07_NONBUILD_SECRET_PREFLIGHT_SPEC_V1.md` (146 lines added).
+- PCS: `HLA/CHAT_HANDOFF.md` (this checkpoint).
+
+### Commits
+- Prior HLA main / first parent: `83c7dd9e5c46b7fc8f9dc2c3278d022ac618df8d`.
+- PR #91 head / second parent: `2bfcee5d8d78aec80b71cbdd9b6888a06f15b2ba`.
+- HLA merge commit and verified canonical `main` HEAD: `130302a1dcf87cf847fb531a37d4758cc6b9c140`.
+- PCS baseline `main` before this update: `ca885b3095a7f2a578344289539d19ee141e4579`.
+
+### Checks
+- Pre-merge: base `main`; base SHA `83c7dd9e5c46b7fc8f9dc2c3278d022ac618df8d`; exact head SHA unchanged; two commits; one file; +146/-0; mergeable=true; no new diff changes.
+- Exact-head CI for PR #91 was absent (zero workflow runs, check runs and commit statuses). Successful descendant checks were treated only as transitive evidence, not mislabeled as exact-head CI.
+- Post-merge: PR API confirmed `state=closed`, `merged=true`, merge SHA `130302a1dcf87cf847fb531a37d4758cc6b9c140`; `main` ref equals that SHA.
+- Merge commit parents: first `83c7dd9e5c46b7fc8f9dc2c3278d022ac618df8d`, second `2bfcee5d8d78aec80b71cbdd9b6888a06f15b2ba`.
+- GitHub commit verification: `verified=true`, reason `valid`.
+- No workflows were launched as part of the merge or this PCS update.
+
+### Decisions
+- Owner explicitly authorized merge commit for PR #91; no commits or PR contents were changed.
+- This merge integrates the non-build secret-preflight design specification only. It does not authorize Environment provisioning/configuration, secret access or mutation, preflight dispatch/execution, Docker/Buildx/BuildKit/builder operations, downloads/installations, image builds, container startup, runtime tests or benchmarks.
+- PR #96/#97 were not accessed or modified. PCS `ROADMAP.md` and all other PCS files were not changed.
+- HLA RT-07 remains `NOT BUILD-READY / BUILD NOT AUTHORIZED`. Revision-007 remains `FROZEN / UNCHANGED`.
+
+### Open issues
+- Exact-head CI remains absent for PR #91; descendant CI is supplementary evidence only.
+- The §4 subsection order in the merged specification remains editorially non-sequential (§4.1, §4.3, §4.2); it was not changed during this merge.
+- Actual GitHub Environment protection/ref/reviewer configuration is not established by this document and remains separately unverified.
+- RT-07 operational prerequisites and separate owner authorizations remain outstanding.
+
+### Next step
+- Continue only with the next separately owner-authorized RT-07 documentation/static-validation task. Do not proceed to PR #96/#97, run workflows, provision secrets, dispatch preflight, or perform build/runtime operations without their respective explicit authorizations.
