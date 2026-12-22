@@ -2066,3 +2066,39 @@ Present the verified PR review to the owner. Any merge must be separately author
 - Next permitted specification task is B-03 (same-layer APT cleanup and final-stage exclusion contract), followed by B-04 and B-05; no executable Dockerfile/build script is being created in this phase.
 - No image layers, package archives, package installation, image build, provisioning or runtime action is authorized. Each such action requires separate explicit owner authorization. CI success does not grant it.
 - HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
+
+
+## HLA RT-07 B-03 APT cleanup and stage exclusions — 2026-12-22
+
+### Done
+- B-03 was specified and closed at the static-specification level only.
+- New authoritative specification: `docs/data-model/p07-workstreams/WS_C_B03_APT_LAYER_CLEANUP_AND_STAGE_EXCLUSIONS_STATIC_SPEC_V1.md`, v1.0.0.
+- Canonical runtime recipe updated to v0.1.5; RT-07 evidence package updated to v0.2.4.
+- The exact ten-package RT-02 ARM64 base-aware delta and versions are bound to the deterministic package manifest: 10 packages / 1,070,980 bytes from signed metadata; zero upgrades, removals and not-upgraded packages. The already-installed `ca-certificates=20250419+deb13u1` is excluded from incremental installation.
+- Same-layer contract: snapshot-only signed `apt-get update`, exact version-pinned install with `--no-install-recommends`, `apt-get clean`, deletion of `/var/lib/apt/lists/*` and `/var/cache/apt/archives/*`, and removal of temporary APT sources/configuration in one final-stage Dockerfile `RUN` instruction. Signature validation remains enabled.
+- Temporary snapshot signing material must be supplied through an ephemeral/non-persisting mount or equivalent; it must not be copied into the final image.
+- Builder-only material includes pinned uv installer/tool, any justified fetch/verification utility, caches, temporary artifacts and any future build tools. The final stage excludes these and receives only the approved runtime OS libraries, B-01 `/opt/venv`, and separately enumerated application/runtime inputs.
+- Preserve `/var/lib/dpkg`, runtime libraries, system CA bundle and base-managed trust files; remove only transient recipe-specific APT state and exclude builder-only materials.
+
+### Files / commits
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; current head `725555a3268867ed3e612fe05404c5a8e72a3e80`; base main `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- New B-03 spec: `WS_C_B03_APT_LAYER_CLEANUP_AND_STAGE_EXCLUSIONS_STATIC_SPEC_V1.md`.
+- Updated canonical recipe: `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` v0.1.5.
+- Updated RT-07 evidence: `WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` v0.2.4.
+- PR #86 description updated; B-01/B-02/B-03 are marked closed at static-specification level only.
+
+### Checks / B-03 completeness review
+- Read back B-03 spec, canonical recipe and RT-07 evidence from the HLA feature branch.
+- Parsed the exact ten package/version targets from the B-03 specification and compared them with the RT-02 manifest: exact match, no missing or extra package records.
+- Confirmed the one-RUN APT update/install/clean/list/archive cleanup requirement; temporary snapshot source/key exclusion; builder-only installer/cache/tool separation; final-stage copy boundary; and preservation of dpkg/runtime trust state.
+- Static completeness review: PASS. This is a document/manifest consistency review only, not Dockerfile implementation or image-layer verification.
+- No exact-current-head CI result is claimed for B-03 documentation; prior package-manifest CI success #50931637015 belongs to the earlier B-01/B-02 head `e4502598445d83fdc5a9e7d1bd88c45127eb2735`.
+- No repository indexes, image layers or package archives were downloaded; no APT command, package installation, image build, provisioning, container/engine startup, endpoint test or benchmark was performed.
+
+### Decisions / open issues / next step
+- B-01, B-02 and B-03 are CLOSED at static-specification level only; implementation and runtime verification remain unperformed.
+- B-04 and B-05 remain OPEN. Runtime recipe remains NOT BUILD-READY.
+- Next permitted work: B-04 static Dockerfile/build-script design and review only after B-05 context/receipt requirements are sufficiently specified, or sequence per owner direction; no executable Dockerfile/build script is being implemented or run in this B-03 task.
+- No image-layer/package download, installation, image build, provisioning or runtime action is authorized. Each requires separate explicit owner authorization. CI success does not grant it.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
