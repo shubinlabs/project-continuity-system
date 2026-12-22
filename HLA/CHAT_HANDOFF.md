@@ -2689,11 +2689,10 @@ Review HLA PR #91. Only after a separate explicit authorization may Environment 
 - Package 3 remains REVIEW COMPLETE — NOT READY; HLA remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
 
 ### Open issues
-1. Exact-head static CI must complete successfully before treating the synthetic verifier as statically validated.
-2. The narrow OpenPGP parser has not been tested against the two actual pinned key files; actual-key validation belongs only to a separately authorized non-build preflight.
-3. Environment creation/configuration and secret provisioning remain unperformed and require separate explicit authorization.
-4. Preflight execution requires separate explicit authorization for the exact Environment, repository/ref and workflow.
-5. Same-job builder recapture/configuration/entitlement evidence remains open; frontend/parser validation and runtime launch profile remain open; build receipt remains NOT CREATED.
+1. The narrow OpenPGP parser has not been tested against the two actual pinned key files; actual-key validation belongs only to a separately authorized non-build preflight.
+2. Environment creation/configuration and secret provisioning remain unperformed and require separate explicit authorization.
+3. Preflight execution requires separate explicit authorization for the exact Environment, repository/ref and workflow.
+4. Same-job builder recapture/configuration/entitlement evidence remains open; frontend/parser validation and runtime launch profile remain open; build receipt remains NOT CREATED.
 
 ### Next step
 Review HLA PR #92 as a static implementation package. The synthetic verifier is validated at repository CI scope only; actual-key/Environment preflight remains a separate future operation requiring explicit Environment, provisioning and execution authorizations. Do not create Environment, access secrets, execute preflight, download/install, provision, build or run containers.
