@@ -1490,3 +1490,44 @@ Review the proposed controlled vocabulary and the two pilot cards; then refine t
 ### Next step
 - Continue the bounded primary-source and exact-locator audit for the pilot, especially the new linguistic-relativity cards; do not promote preliminary assessments to final without that verification.
 - After the source audit, review whether the content-standard draft is ready for a dedicated HLA Draft PR. Do not merge without separate explicit authorization.
+
+
+## HLA checkpoint — first language-and-thought source audit (2026-12-22)
+
+### Work completed
+- Began the practical validation of the accepted three-level model: article text → claim card → linked research base.
+- Added `docs/editorial-research/LANGUAGE_THOUGHT_RESEARCH_BASE_P12_U03_U04_V0.1.md` on HLA branch `editorial/article-content-standard-draft-v0.1`.
+- Updated `docs/editorial-research/CLAIM_CARD_PILOT_1_1_1_2_V0.1.md` with a link to the research base and the first source-audit findings.
+- Read back both HLA files after the changes.
+
+### First source-audit findings
+- Checked the full text and exact locators for Boroditsky (2001), January & Kako (2007), Li et al. (2011), and Winawer et al. (2007).
+- Added contemporary synthesis sources: Wolff & Holmes (2011), Bohnemeyer (2020), Imai et al. (2020), Gleitman & Papafragou (2020), Lupyan et al. (2020), Fedorenko et al. (2024), Kapelle & Flecken (2025), and the Stanford Encyclopedia of Philosophy entry “Whorfianism”.
+- Boroditsky (2001) supports a bounded effect in a temporal-priming task; January & Kako (2007) report six unsuccessful attempts to reproduce that specific effect. These six samples were tested by one team and only in the English-speaking population; they are not six independent research groups.
+- Li et al. (2011) provide a separate spatial-cognition line showing flexible reasoning by Tseltal speakers in tasks requiring a frame of reference not aligned with habitual linguistic encoding.
+- Winawer et al. (2007) support a bounded language-related effect in color categorization; the author team partially overlaps with Boroditsky’s research line.
+- Kapelle & Flecken (2025) map 72 experimental color-perception papers and report substantial variation in task design and conditions, limiting definitive conclusions and meta-analysis.
+
+### Pilot assessment update
+- P12-U03 retains the preliminary values: “Обосновано с ограничениями”, “Активная дискуссия”, and “Частично”. The source base now supports limited, domain-specific effects, not a global claim about all thought.
+- P12-U04 retains “Имеющиеся основания противоречат утверждению” and “Не обнаружено” for independent confirmation within the bounded search.
+- P12-U04’s consensus value was changed from “Позиция меньшей части специалистов” to “Состояние согласия не установлено”. The reviewed sources characterize strong determinism as implausible or poorly supported, but do not provide a sufficiently reliable distribution of positions across the relevant research community. This avoids presenting an unmeasured prevalence claim as established.
+- The controlled glossary itself was not changed.
+
+### HLA commits
+- Research base: `c59bbd967eb62f8a261b3540d3500458a5ae2a9d`.
+- Pilot update: `6e0029237fdd080ea49a63a42c67f435ccf94f70`.
+- HLA content-standard branch head after this iteration: `6e0029237fdd080ea49a63a42c67f435ccf94f70`.
+
+### Checks and boundaries
+- Both updated HLA files were fetched again from the feature branch. The research base contains the four primary-study audits, methodology/sample details, exact page locators, limitations, independence analysis and preliminary assessment table.
+- The pilot links to the research base and now uses “Состояние согласия не установлено” for P12-U04; the old minority-position assessment is no longer present in that card.
+- No article text, published edition, bibliography, author registry, production source registry records, source-registry schema, application code or deployment was changed.
+- HLA PR #87 and #88 remain Draft/Open/Unmerged. PCS PR #9 remains Draft/Open/Unmerged. No PR was merged and no new PR was opened.
+
+### Remaining work
+- Broaden the primary-source and literature review for P12-U03/P12-U04, including additional domains and replication/critical studies.
+- Determine whether reliable sources support a prevalence label for the strong deterministic position; otherwise retain “Состояние согласия не установлено”.
+- Continue the reader-usability check on all four pilot cards: P11-C01, P12-U02, P12-U03 and P12-U04.
+- Complete the source audits for P11-C01 and P12-U02, including exact passage/edition locators.
+- Continue to hold any article, bibliography, author-registry and production source-registry changes pending separate approval.
