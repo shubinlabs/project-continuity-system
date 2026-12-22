@@ -2883,7 +2883,7 @@ Conduct owner review of HLA PR #96's exact workflow commit and static security b
 - No Environment was queried, created or configured; no secret inventory/value was accessed or provisioned; no workflow/preflight was dispatched or executed; no build-related operation, merge or `main` change occurred. Revision-007 remains FROZEN / UNCHANGED.
 
 ### Next step
-Wait for PR #97 exact-head static CI. If successful, update this handoff with the final run result and read it back. Then request owner confirmation of the literal Environment name and policy document only; do not perform Environment creation/configuration or any later operational action without its separate authorization.
+The current PR #97 head has not received a verified CI result. Keep PR #97 Draft/Open/Unmerged; do not claim CI PASS. A separate owner decision is needed to confirm the literal Environment name and accept the static policy document. Environment creation/configuration, secret provisioning, merge, preflight execution and build operations remain separately unauthorized.
 
 ### Verification correction — HLA PR #97 (2026-12-22)
 - HLA PR #97 was updated after the first static CI run. Current branch HEAD: `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`; compare against PR #96 base remains 4 commits ahead / 0 behind, with the same three changed files.
