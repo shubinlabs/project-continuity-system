@@ -2885,3 +2885,9 @@ Conduct owner review of HLA PR #96's exact workflow commit and static security b
 ### Next step
 Wait for PR #97 exact-head static CI. If successful, update this handoff with the final run result and read it back. Then request owner confirmation of the literal Environment name and policy document only; do not perform Environment creation/configuration or any later operational action without its separate authorization.
 
+### Verification correction — HLA PR #97 (2026-12-22)
+- HLA PR #97 was updated after the first static CI run. Current branch HEAD: `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`; compare against PR #96 base remains 4 commits ahead / 0 behind, with the same three changed files.
+- First exact-head CI run #50961229011 ran on prior head `1376dafa1ad2a48915727a67786d96879e55134e` and failed only in the new document assertion `test_creation_precedes_merge_and_dispatch`. The other 71 tests passed; subsequent workflow steps were skipped due to fail-fast sequencing.
+- Corrected the assertion text to match the actual document wording and read back the corrected test file. The current exact head has not yet received a new CI result; do not mark CI PASS. The policy document and test were read back from the current feature branch.
+- No additional workflow/preflight was dispatched. No Environment or secret operation, merge, `main` change or build-related operation occurred.
+
