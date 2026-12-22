@@ -2549,3 +2549,50 @@ Resolve the static B-05 manifest-instance validation gap without introducing dow
 
 ### Next step
 Address the remaining secret-delivery and builder-evidence design questions using static/read-only work only. Keep frontend retrieval/parser invocation, package/image downloads, installation, build, provisioning, container startup and runtime operations blocked pending separate explicit authorization.
+
+
+## HLA WS-C RT-07 — secret delivery and builder evidence static specifications (2026-12-22)
+
+### Done
+- Owner accepted GitHub Actions Environment secrets as the target static provider for the two verified Debian archive signing-key files.
+- Added a dedicated BuildKit secret-delivery specification: protected Environment scope, separate Base64 transport values, exact byte-length/SHA-256/OpenPGP fingerprint preflight, temporary files outside checkout/context, BuildKit secret-only transfer, redacted evidence and cleanup.
+- Added a builder configuration/entitlements specification: same-job recapture, workflow/runner provenance, Docker client/Engine, Buildx, selected builder/driver/nodes, BuildKit/platforms, safely observable configuration and explicit `NOT_EXPOSED` semantics.
+- Updated the RT-07 register and Package 3 readiness review with the new contracts and current gate dispositions.
+- Read back all four HLA documents from the final feature branch.
+
+### Files
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_BUILDKIT_SECRET_DELIVERY_STATIC_SPEC_V1.md`.
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_BUILDER_CONFIGURATION_AND_ENTITLEMENTS_SPEC_V1.md`.
+- Updated `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md` to v1.1.0.
+- Updated `docs/data-model/p07-workstreams/WS_C_RT07_PACKAGE_3_PRE_BUILD_READINESS_REVIEW_V1.md` to v1.1.0.
+
+### HLA branch / PR / commits
+- Branch: `docs/p07-rt07-secrets-builder-static-spec-2026-12-22`.
+- HLA PR #90: https://github.com/shubinlabs/human-life-architecture/pull/90.
+- PR #90 is Draft/Open/Unmerged, stacked on PR #89 branch `fix/p07-b05-manifest-instance-validator-2026-12-22`.
+- Final HLA HEAD: `f74c0d60053e0cd0844b7803ab88130854332848`.
+- PR #89 and PR #86 remain Draft/Open/Unmerged; no merge and no `main` change.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks
+- Read-back confirmed both new specifications and both updated documents on HLA branch at HEAD `f74c0d60053e0cd0844b7803ab88130854332848`.
+- No workflow was executed for secret preflight or builder recapture. No builder configuration was inspected or changed.
+- No Environment or secret was provisioned; no secret value was accessed or transmitted.
+- No image/frontend/package download, installation, parser invocation, builder bootstrap, build, provisioning, container startup or runtime test was performed.
+- No runtime or package-installing validation is claimed for PR #90.
+
+### Decisions
+- GitHub Actions Environment secrets are the accepted target provider for static design only.
+- The future builder capture must happen in the same job/runner as any separately authorized build and before secret values are exposed.
+- For the Docker driver, unavailable effective BuildKit configuration/entitlement data must be marked `NOT_EXPOSED`, not inferred disabled; required unknowns fail closed.
+- Package 3 remains REVIEW COMPLETE — NOT READY; overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+
+### Open issues
+1. Environment creation and secret provisioning remain unperformed and require separate explicit authorization.
+2. Non-build secret preflight remains unperformed and requires separate explicit authorization.
+3. Same-job builder recapture/configuration/entitlement evidence remains open.
+4. Dockerfile frontend/parser validation remains NOT VERIFIED and requires separate authorization before retrieval/invocation.
+5. Runtime launch profile remains open; build receipt remains NOT CREATED.
+
+### Next step
+Obtain owner review of HLA PR #90 and, only after separate explicit authorization, decide whether to provision the protected Environment and run a non-build secret preflight. Keep all downloads, installations, parser/frontend invocation, builder bootstrap, build, provisioning and runtime operations blocked.
