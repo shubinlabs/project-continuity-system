@@ -1348,3 +1348,49 @@ Develop the content standard for HLA research articles, covering research questi
 
 ### Next step
 Review the draft standard and pilot findings; then refine the criteria and run the bounded claim-traceability test before proposing v1.0.0 for approval.
+
+
+## HLA editorial standards — claim cards, source registry and reader navigation (2026-12-22)
+
+### Done
+- Extended the HLA article presentation standard from v1.0.0 to v1.1.0 with internal author navigation, source/bibliography links, claim-assessment display and explanatory tooltips.
+- Extended the HLA content-standard draft with the seven-part claim card, three independent assessment parameters, a shared source registry and claim-to-source functional roles.
+- Preserved the distinction between the content standard (research requirements) and presentation standard (reader navigation and display).
+- Kept claim cards selective: they are used for independently significant or complex claims, not for every sentence. All material claims remain subject to verification even when no separate card is created.
+
+### Files
+- HLA: `docs/editorial-research/ARTICLE_PRESENTATION_STANDARD_V1.md` — version 1.1.0, approved presentation standard.
+- HLA: `docs/editorial-research/ARTICLE_CONTENT_STANDARD_DRAFT_V0.1.md` — working draft v0.1.0, updated with the claim-card and source-registry model.
+- PCS: `HLA/CHAT_HANDOFF.md`.
+
+### Commits
+- HLA content-standard branch `editorial/article-content-standard-draft-v0.1`: `55565fa63708b14ccffcd92a518d16c59a657182`.
+- HLA presentation-standard branch `docs/editorial-article-presentation-standard-v1`: final commit `f46967f0788d86494822864d71b6a9268b85f77b`.
+- PCS branch: updated by the present handoff commit.
+
+### Checks
+- Read back both HLA documents after updates.
+- Verified the seven claim-card elements, the separate evaluation dimensions (degree of justification, state of research consensus, independent confirmation), mandatory independent-confirmation check for key empirical conclusions, per-claim source roles, and the rule that not every sentence receives a separate card.
+- Verified presentation rules for internal links to authors, links from source citations to bibliography/source records, direct open-access full-text links where available, author links in bibliography, and tooltips for both parameter names and selected values.
+- Verified tooltip behavior for hover, keyboard focus and touch, with placement above the parameter when space permits and a visual-design consistency requirement.
+- Corrected and re-read a duplicated checklist introduction in the presentation standard.
+- HLA PR #88 remains Draft / Open / Unmerged; no merge was performed. No PR has yet been opened for the content-standard draft.
+- Documentation only: no article text, published article 1.2 v0.5.0, author registry data, bibliography records, application code or deployment was changed.
+
+### Decisions
+- The claim card is based on seven elements: claim; type; degree of justification; state of research consensus; independent confirmation; limitations; review history.
+- Short assessment appears in the article; detailed rationale and source trail are available in the full card.
+- Every assessment parameter and each displayed value receives a concise, centrally maintained definition, available on hover, keyboard focus and touch.
+- HLA uses one shared source registry. Source function is assigned to the claim-source relationship (substantiation, discourse, independent confirmation, or criticism/limitation), not permanently to the source record.
+- Authors mentioned in the text and authors in the bibliography receive internal links to an HLA author card or a substantive in-article author mention.
+- A source citation connects to its bibliography/source-registry record and to the open full text when legally and reliably available; where closed, a stable DOI or official publication page is used when available.
+- Exact vocabularies and definitions for assessment values remain subject to further editorial agreement; inapplicable, unverified and undetermined states must not be conflated.
+
+### Open issues
+- Further refine and approve the controlled vocabulary and definitions for the three assessment parameters.
+- Specify the machine-readable/source-registry record model and its stable identifiers.
+- Pilot the claim cards and source navigation on a bounded set of claims from articles 1.1 and 1.2. This is a methodological pilot only; it does not authorize editing either article.
+- HLA PR #88 and PCS PR #9 remain Draft / Open / Unmerged. No merge is authorized.
+
+### Next step
+Continue editorially refining the assessment-value glossary and source-registry schema, then run a bounded claim-card pilot on selected claims from articles 1.1 and 1.2 before preparing the content standard for formal approval.
