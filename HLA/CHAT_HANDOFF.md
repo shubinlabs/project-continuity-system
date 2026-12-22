@@ -2366,3 +2366,30 @@ Synchronize the HLA RT-07 external-input/builder register to reflect owner accep
 - The step **Install pinned Mermaid CLI** completed SUCCESS, followed by Mermaid validation/rendering and artifact upload. The workflow therefore did execute its tool-install step; whether npm bytes were fetched from the network or served from cache is not established by the step summary.
 - This run was not part of the owner-authorized builder capture. Do not describe it as cancelled or as a no-install run. No additional HLA workflow was triggered by the Package 2 acceptance comment.
 - This correction supersedes the preceding note that the install step was still in progress.
+
+
+## HLA WS-C RT-07 — Package 1 Debian signing-key verification (2026-12-22)
+
+### Done
+- Owner retrieved both official Debian `debian-archive-keyring` 2025.1 Trixie key files locally; key bytes remain outside Git, PCS, PR attachments, CI artifacts and image context.
+- `debian-archive-trixie-automatic.asc`: 11,861 bytes; SHA-256 `6f1d277429dd7ffedcc6f8688a7ad9a458859b1139ffa026d1eeaadcbffb0da7`; primary OpenPGP v4 fingerprint `04B54C3CDCA79751B16BC6B5225629DF75B188BD`.
+- `debian-archive-trixie-security-automatic.asc`: 11,873 bytes; SHA-256 `844c07d242db37f283afab9d5531270a0550841e90f9f1a9c3bd599722b808b7`; primary fingerprint `5E04A1E3223A19A20706E20F9904613D4CCE68C6`.
+- Both byte lengths, SHA-256 values and primary fingerprints match the existing immutable pins. The automatic key's fingerprint was computed from its OpenPGP v4 primary public-key packet using Python standard-library parsing because local GPG and third-party Python OpenPGP packages were unavailable. The security key's fingerprint was previously verified with GPG.
+- No package/tool installation was performed; no key bytes were committed.
+
+### Files / PR
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86.
+- A PR comment records both key verification results and the scope boundary.
+- HLA PR #86 was read as Open / Draft / Unmerged, head `838c1436a7cb0d10944e4b879493db52f57edba5`; HLA main remains unchanged at `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- Canonical HLA register update is deliberately pending: the existing `.github/workflows/mermaid-validation.yml` runs on every PR update and includes `npm install --global @mermaid-js/mermaid-cli@11.4.2`. Updating the HLA register on PR #86 would automatically trigger that package-installing workflow. No new HLA commit was made, to preserve the no-package-install boundary. The PR comment records the evidence without triggering Actions.
+
+### Decisions / boundaries
+- Package 1 evidence is complete and matches all existing pins; the canonical HLA register has not yet been synchronized and must not be described as formally CLOSED there until that update is safely completed.
+- Package 2 remains owner-accepted based on capture run #50938910229; the canonical register still needs its formal status synchronization.
+- Package 3 Pre-Build Readiness Review remains NOT STARTED.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+- No Dockerfile frontend pull/parser validation, image/layer pull, package-index/archive download, uv installer download, APT/uv execution, package installation, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark is authorized.
+- Revision-007 remains FROZEN / UNCHANGED. HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No main update or merge is authorized.
+
+### Next step
+Resolve the HLA Mermaid workflow's automatic npm-install trigger before synchronizing the canonical HLA register. Then update the register with Package 1 verification and Package 2 owner acceptance, read it back, and run only validations that do not cross the package-download/install boundary. Do not begin Package 3 until the canonical register is synchronized and the owner separately authorizes the next stage.
