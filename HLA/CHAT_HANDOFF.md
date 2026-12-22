@@ -2359,3 +2359,10 @@ All checks are tied to HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f0
 
 ### Next step
 Synchronize the HLA RT-07 external-input/builder register to reflect owner acceptance without triggering the Mermaid npm-install workflow; keep Package 1 and all build/runtime operations blocked.
+
+
+### Mermaid run #50939014903 — final status correction (2026-12-22)
+- Read-only job summary now confirms the automatically triggered Mermaid workflow completed SUCCESS.
+- The step **Install pinned Mermaid CLI** completed SUCCESS, followed by Mermaid validation/rendering and artifact upload. The workflow therefore did execute its tool-install step; whether npm bytes were fetched from the network or served from cache is not established by the step summary.
+- This run was not part of the owner-authorized builder capture. Do not describe it as cancelled or as a no-install run. No additional HLA workflow was triggered by the Package 2 acceptance comment.
+- This correction supersedes the preceding note that the install step was still in progress.
