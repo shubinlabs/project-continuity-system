@@ -2696,3 +2696,30 @@ Review HLA PR #91. Only after a separate explicit authorization may Environment 
 
 ### Next step
 Review HLA PR #92 as a static implementation package. The synthetic verifier is validated at repository CI scope only; actual-key/Environment preflight remains a separate future operation requiring explicit Environment, provisioning and execution authorizations. Do not create Environment, access secrets, execute preflight, download/install, provision, build or run containers.
+
+## HLA PR #92 — owner review (2026-12-22)
+
+### Review result
+- Reviewed exact HLA HEAD `fcb43f4fdb040c1a4659a31e08ecc9b1721e995e`, comparing verifier, OpenPGP parser, tests and static workflow with the accepted RT-07 non-build preflight specification in PR #91.
+- GitHub owner review submitted as COMMENT (review ID `6451986874`); three inline comments recorded. The connector/GitHub API does not permit REQUEST_CHANGES on the repository owner's own PR, so the review is a COMMENT with an explicit "changes required before acceptance" disposition.
+- Review URL: https://github.com/shubinlabs/human-life-architecture/pull/92#pullrequestreview-6451986874
+- PR #92 remains Draft/Open/Unmerged at the reviewed HEAD. No code changes were made as part of this review.
+
+### Findings
+1. **Blocking fail-closed defect:** `verify_environment(environ, expected_inputs)` accepts caller-defined expected pins and does not enforce the exact two required input names. An empty expected-input mapping returns `passed=True` because `all([])` is true; a one-item mapping can also return PASS. This violates the immutable two-key contract and no-partial-PASS rules in preflight spec §§3, 5.7 and 7. Production verification must be fixed to the two immutable `EXPECTED_INPUTS`; synthetic injection should move to a private test helper; empty/subset pairs must fail closed.
+2. **Missing pair-level negative tests:** the current 20 synthetic cases include a successful pair and individual value failures, but do not test missing either pair member, one pass/one fail, empty expected inputs or a one-item expected set.
+3. **AST no-I/O guard is incomplete:** it allows the `os` module while blacklisting only a small list of calls; e.g. `os.open`, `os.write`, `os.execv`, `os.fork` and `os.spawn*` are not rejected. Restrict permitted `os` usage to `os.environ` or implement a positive AST allowlist; add negative guard fixtures. Remove unused `sys` if not needed.
+
+### Positive observations
+- Strict/canonical Base64, exact byte length, SHA-256, optional CRC-24, v4 fingerprint framing and definite packet length bounds are implemented correctly on static inspection.
+- The parser requires one primary v4 key packet first, checks primary/subkey public-key packet structure for supported algorithms, and rejects unsupported tags/algorithms and partial/indeterminate lengths.
+- Diagnostics currently use fixed labels/categories and do not print supplied values.
+- Exact-head static CI #50952000316 passed 39 tests, including 20 synthetic verifier tests. This remains repository-side synthetic evidence only.
+
+### Parser and scope limitations
+- Synthetic fixtures exercise generated RSA v4 packet shapes, not the two real pinned Debian public-key files. Parser compatibility with those exact bytes remains unproven until a separately authorized non-build preflight.
+- Signature, user-ID, trust and user-attribute packet bodies receive only shallow non-empty checks. This is a narrow fingerprint extractor, not a complete OpenPGP certificate validator; keep that limitation explicit.
+- No Environment creation/configuration, secret provisioning/access, preflight workflow creation/dispatch/execution, downloads, installations, provisioning, Docker/BuildKit operation, build, container startup or runtime tests occurred. No merge or `main` change. Revision-007 remains FROZEN / UNCHANGED.
+
+### Next step
+Address findings 1–3 on the existing HLA feature branch, add pair-level and AST-guard negative tests, rerun exact-head static CI, read back the final files, and request a fresh owner review. Do not perform operational preflight or any build-related action.
