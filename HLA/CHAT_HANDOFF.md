@@ -2093,7 +2093,7 @@ Present the verified PR review to the owner. Any merge must be separately author
 - Parsed the exact ten package/version targets from the B-03 specification and compared them with the RT-02 manifest: exact match, no missing or extra package records.
 - Confirmed the one-RUN APT update/install/clean/list/archive cleanup requirement; temporary snapshot source/key exclusion; builder-only installer/cache/tool separation; final-stage copy boundary; and preservation of dpkg/runtime trust state.
 - Static completeness review: PASS. This is a document/manifest consistency review only, not Dockerfile implementation or image-layer verification.
-- No exact-current-head CI result is claimed for B-03 documentation; prior package-manifest CI success #50931637015 belongs to the earlier B-01/B-02 head `e4502598445d83fdc5a9e7d1bd88c45127eb2735`.
+- Package-manifest CI run #50932393842 completed SUCCESS on the exact B-03 head `725555a3268867ed3e612fe05404c5a8e72a3e80`. Mermaid validation #50932393914 was IN_PROGRESS on the same exact head at read-back; no success claim is made yet. Earlier package-manifest #50931637015 and Mermaid #50931637745 belong to the previous B-01/B-02 head.
 - No repository indexes, image layers or package archives were downloaded; no APT command, package installation, image build, provisioning, container/engine startup, endpoint test or benchmark was performed.
 
 ### Decisions / open issues / next step
