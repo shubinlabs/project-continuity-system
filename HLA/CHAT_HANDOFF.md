@@ -2863,3 +2863,38 @@ Obtain owner decisions on the two design conflicts (Environment consumer model a
 
 ### Next step
 Conduct owner review of HLA PR #96's exact workflow commit and static security boundary. After that, prepare the exact Environment allowed-ref/protection configuration as a separate review artifact. Environment creation, secret provisioning, default-branch merge, one exact preflight execution and every build-related operation require separate explicit authorizations.
+
+## HLA RT-07 — Environment protection static specification (2026-12-22)
+
+### Completed documentary work
+- Prepared HLA PR #97: https://github.com/shubinlabs/human-life-architecture/pull/97 — Draft/Open/Unmerged, stacked on PR #96's reviewed feature branch.
+- PR #97 head at handoff update: `1376dafa1ad2a48915727a67786d96879e55134e`; base `feat/p07-rt07-preflight-workflow-guard-final-2026-12-22` at `1156cb0cc5d4a7b57e2e9f0ef21cc0e0a6ae4b0e`.
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_GITHUB_ACTIONS_ENVIRONMENT_PROTECTION_STATIC_SPEC_V1.md`.
+- Proposed exact Environment name: `rt07-build-secrets`; it remains a proposal and has not been separately confirmed by the owner.
+- Recommended deployment protection: Selected branches and tags; branch `main` only; no tag patterns. Explicitly reject unrestricted deployment and Protected branches only as a substitute.
+- Current single-owner reviewer policy: no Required reviewers unless a second trusted reviewer is explicitly designated; no fabricated reviewer. Wait timer none. Disallow administrator bypass of configured protection rules where available.
+- Document records the two approved consumers (non-build preflight and separately authorized future build), exact future workflow paths, static path/job boundary, and creation/configuration-before-merge-or-dispatch ordering. It warns that a workflow referencing a missing Environment can implicitly create it without protection rules.
+- Four operational decisions remain separate and unauthorized: Environment creation/configuration, secret provisioning, default-branch merge, and one exact preflight run. Build authorization remains separate.
+
+### Static validation integration
+- Added `tests/p07/test_rt07_environment_protection_spec.py` to assert name status, exactly-two-consumer intent, main-only selected-branch policy, single-owner reviewer boundary and safe activation ordering.
+- Extended `.github/workflows/p07-b04-b05-static.yml` path filters so the document and test trigger existing P-07 static CI.
+- HLA PR #97 current exact head `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`; exact-head static CI run #50961329285 completed SUCCESS. All 13 displayed job steps succeeded, including the new Environment protection boundary check.
+- No Environment was queried, created or configured; no secret inventory/value was accessed or provisioned; no workflow/preflight was dispatched or executed; no build-related operation, merge or `main` change occurred. Revision-007 remains FROZEN / UNCHANGED.
+
+### Next step
+PR #97 exact-head static CI #50961329285 completed SUCCESS. Keep PR #97 Draft/Open/Unmerged until a separate owner merge decision. A separate owner decision is needed to confirm the literal Environment name and accept the static policy document. Environment creation/configuration, secret provisioning, merge, preflight execution and build operations remain separately unauthorized.
+
+### Verification correction — HLA PR #97 (2026-12-22)
+- HLA PR #97 was updated after the first static CI run. Current branch HEAD: `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`; compare against PR #96 base remains 4 commits ahead / 0 behind, with the same three changed files.
+- First exact-head CI run #50961229011 ran on prior head `1376dafa1ad2a48915727a67786d96879e55134e` and failed only in the new document assertion `test_creation_precedes_merge_and_dispatch`. The other 71 tests passed; subsequent workflow steps were skipped due to fail-fast sequencing.
+- Corrected the assertion text to match the actual document wording and read back the corrected test file. A new exact-head static CI run #50961329285 then completed SUCCESS. All 13 displayed job steps passed. The policy document and test were read back from the current feature branch.
+- No additional workflow/preflight was dispatched. No Environment or secret operation, merge, `main` change or build-related operation occurred.
+
+### Owner-authorized exact-head static CI verification (2026-12-22)
+- Owner explicitly authorized a repeat of static CI only for HLA PR #97 HEAD `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`, prohibiting preflight, Environment/secret access, merge, `main` changes and build-related operations.
+- GitHub reported workflow run [#50961329285](https://github.com/shubinlabs/human-life-architecture/actions/runs/50961329285), workflow `P-07 B-04/B-05 static contracts`, event `pull_request`, exact head as requested, status `completed`, conclusion `success`.
+- Job `static-contracts` completed successfully. All 13 displayed steps succeeded, including synthetic P-07 verifier tests, RT-07 no-checkout preflight workflow and Environment boundary checks, B-05 schema checks, static Dockerfile/context-policy checks (no parser/build), register/manifest validation and metadata-only manifest artifact upload. This is static CI only; no RT-07 preflight workflow was dispatched or executed.
+- PCS `HLA/CHAT_HANDOFF.md` updated with the exact run and authorization boundary; read-back confirmed at blob `d703b3ef20491f51024b571f7e8c2fb4994d0189`.
+- No Environment was queried, created or configured. No secret inventory or values were accessed, provisioned, read, transmitted or exposed. No Docker/Buildx/BuildKit/builder operation, download, installation, provisioning, image build, container startup or runtime test occurred. No merge or `main` change occurred. Revision-007 remains FROZEN / UNCHANGED.
+
