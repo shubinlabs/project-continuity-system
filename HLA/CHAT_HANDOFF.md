@@ -1423,7 +1423,7 @@ Continue editorially refining the assessment-value glossary and source-registry 
 - Claim-source-link JSON Schema: `9b1dad1c1b026526df1ce164c2ac0e1c958ae87f`.
 - Pilot source links: `a414d3769d5dd0c8d51c9b073225a975a77ba778`.
 - Content-standard linked-documents update: `d047743b9f0c1f7f766927c712afb925f2422639`.
-- The HLA branch head after these changes is `d047743b9f0c1f7f766927c712afb925f2422639`.
+- The HLA branch head after the source-link schema enum correction is `7ae6a0811b61bfda5873e65335b2b76a0d4d282b` (supersedes the previously recorded `d047743b9f0c1f7f766927c712afb925f2422639`). The claim-source schema now accepts the pilot's explicit `independent_genomic_data` basis value.
 
 ### Checks
 - All five new artifacts and the updated content-standard draft were read back from the HLA branch.
