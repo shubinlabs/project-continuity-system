@@ -2140,3 +2140,10 @@ Present the verified PR review to the owner. Any merge must be separately author
 
 ### Next step
 Recheck exact-head CI #50933370092 and #50933370125. Continue B-04 only in static mode: resolve the frontend digest and specify solver-plan assertion/context allow-list. No build, pull, download, installation, provisioning or runtime action without separate explicit authorization.
+
+
+### CI status correction — exact HLA B-04/B-05 head
+- Mermaid validation #50933370125 completed SUCCESS on exact HLA HEAD 93d66949a8a88395f9dd48c96e65142b5fbdc8ee.
+- B-04/B-05 static-contract workflow #50933370092 completed SUCCESS on the same exact HEAD.
+- Package-manifest workflow #50933370064 also completed SUCCESS on that exact HEAD.
+- PCS handoff read-back below supersedes the earlier in-progress Mermaid status.
