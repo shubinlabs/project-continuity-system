@@ -1,6 +1,6 @@
 # HLA — PCS Chat Handoff
 
-**Updated:** 2026-12-19
+**Updated:** 2026-12-22
 **Confidence:** RECONSTRUCTED from current HLA canonical GitHub documents and verified repository metadata.
 **Purpose:** Initial HLA continuity entry in PCS. This is not a substitute for the remaining seven project registers.
 
@@ -1275,3 +1275,312 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 - R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 - Physical topology and numeric CPU/memory/storage/network/time/spend ceilings remain unresolved.
 - Next: define the remaining candidate environment envelope (runner/container topology, system-library parity, numeric resource/time/spend ceilings) as explicit owner-decision items. Do not pull images, provision, start engines, load candidate data or launch a benchmark without separate owner approval.
+
+
+## HLA editorial decision — article presentation standard v1.0.0 (2026-12-22)
+
+### Done
+- Documented the approved HLA standard for presenting research articles in `docs/editorial-research/ARTICLE_PRESENTATION_STANDARD_V1.md`.
+- Fixed the five required elements, in order: main research-question title; academic subtitle; conceptual subtitle; research subject; research result.
+- Recorded the approved article 1.1 and 1.2 formulations and the rule that the two articles are independent but complementary, without detailed content duplication.
+- Explicitly separated this presentation standard from the forthcoming standard for article content, research logic, argumentation and evidence.
+
+### Files
+- HLA: `docs/editorial-research/ARTICLE_PRESENTATION_STANDARD_V1.md` (v1.0.0).
+
+### Commits and checks
+- HLA branch: `docs/editorial-article-presentation-standard-v1`.
+- HLA commit: `aaec44739c122ebe01d945d70a1701f04d66f469`.
+- HLA Draft PR #88: https://github.com/shubinlabs/human-life-architecture/pull/88 — Open / Draft / Unmerged.
+- The new standard was read back from the feature branch after creation. Its five-part structure, article examples, non-duplication rule and scope boundary were verified.
+- Documentation-only change. No published article text, author registry, bibliography, source code or deployment was changed.
+
+### Decisions
+- The five-part article presentation structure is the approved editorial standard for HLA research articles.
+- Article 1.1: “Что такое человек?” / “Понятие человека” / “Человек как объект исследования”.
+- Article 1.2: “Как мы познаём человека?” / “Человек в системе научного и философского знания” / “Человекознание как система исследования человека”.
+- The “Предмет исследования” and “Результат исследования” labels are part of the required presentation structure.
+- The content standard is a separate next deliverable and has not yet been approved or documented.
+
+### Open issues
+- Review and accept/merge HLA PR #88 separately; no merge authorization has been given.
+- Develop and approve the HLA standard for article content.
+
+### Next step
+Develop the content standard for HLA research articles, covering research question and scope, section architecture, claims and argumentation, evidence and source quality, uncertainty and limitations, interdisciplinary integration, and editorial quality control. Keep it concise and compatible with the approved presentation standard.
+
+
+## HLA editorial work — content standard draft and pilot (2026-12-22)
+
+### Done
+- Reviewed the current article 1.1 editorial draft v0.3 and published article 1.2 v0.5.0 on HLA main, plus the preliminary research dossiers and inter-article matrix on their research branch.
+- Created a working draft of the universal HLA article content/research-quality standard, preserving flexible composition rather than prescribing a fixed outline.
+- Covered the seven agreed requirements: research problem/question/scope; section logic and composition; claims and argumentation; sources and bibliography; evidence and claim traceability; interdisciplinary work/alternatives/limitations; publication-readiness criteria.
+- Added a pilot review of articles 1.1 and 1.2 against the draft standard. The pilot is preliminary and does not constitute a full source audit.
+
+### Files
+- HLA: `docs/editorial-research/ARTICLE_CONTENT_STANDARD_DRAFT_V0.1.md` — draft v0.1.0, not approved.
+- HLA: `docs/editorial-research/ARTICLE_CONTENT_STANDARD_PILOT_REVIEW_1_1_1_2_V0.1.md` — preliminary pilot assessment.
+- HLA branch: `editorial/article-content-standard-draft-v0.1`.
+- HLA standard commit: `8e384e06c388be7c7b2c8f0b94c3379f24d4f13e`.
+- HLA pilot commit: `01c00ae17f72023844b3863704703512c3e89121`.
+
+### Checks
+- Both documents were read back from the feature branch after creation.
+- Verified all seven requirements are present, the no-fixed-outline rule is explicit, and the claim-check schema includes type, basis, status and limitation.
+- Pilot confirms different article forms can satisfy common quality requirements without identical section structures.
+- Documentation-only. Article texts, published v0.5.0, author registry, bibliography, source code and deployment were not changed.
+- No HLA PR has been opened for this draft yet; it is being held for editorial review before PR creation.
+
+### Decisions / current position
+- The seven-part content-standard framework is the agreed development basis.
+- The content standard remains a working draft, not an approved normative standard.
+- Material claims should have a clear research status and suitable support; an explicit claim register is used when scale/complexity warrants it, not mandated for every article.
+- Evidence criteria must fit the research type: empirical, theoretical, historical, interpretive, philosophical or normative.
+- Article 1.1: conceptually oriented, with further work needed on synthesis and traceability of key claims.
+- Article 1.2: has explicit claim blocks (type/status/basis/limitation); future review should deepen method comparison and integration, without changing published status.
+- The pilot did not verify every source/page and does not authorize editing either article.
+
+### Open issues
+- Editorial review and refinement of content standard v0.1.0.
+- Select a bounded set of key claims from each article and perform a deeper traceability test: claim → type → source/basis → status → limitation.
+- Only after review/owner acceptance, prepare a dedicated HLA PR for the content standard.
+
+### Next step
+Review the draft standard and pilot findings; then refine the criteria and run the bounded claim-traceability test before proposing v1.0.0 for approval.
+
+
+## HLA editorial standards — claim cards, source registry and reader navigation (2026-12-22)
+
+### Done
+- Extended the HLA article presentation standard from v1.0.0 to v1.1.0 with internal author navigation, source/bibliography links, claim-assessment display and explanatory tooltips.
+- Extended the HLA content-standard draft with the seven-part claim card, three independent assessment parameters, a shared source registry and claim-to-source functional roles.
+- Preserved the distinction between the content standard (research requirements) and presentation standard (reader navigation and display).
+- Kept claim cards selective: they are used for independently significant or complex claims, not for every sentence. All material claims remain subject to verification even when no separate card is created.
+
+### Files
+- HLA: `docs/editorial-research/ARTICLE_PRESENTATION_STANDARD_V1.md` — version 1.1.0, approved presentation standard.
+- HLA: `docs/editorial-research/ARTICLE_CONTENT_STANDARD_DRAFT_V0.1.md` — working draft v0.1.0, updated with the claim-card and source-registry model.
+- PCS: `HLA/CHAT_HANDOFF.md`.
+
+### Commits
+- HLA content-standard branch `editorial/article-content-standard-draft-v0.1`: `55565fa63708b14ccffcd92a518d16c59a657182`.
+- HLA presentation-standard branch `docs/editorial-article-presentation-standard-v1`: final commit `f46967f0788d86494822864d71b6a9268b85f77b`.
+- PCS branch: updated by the present handoff commit.
+
+### Checks
+- Read back both HLA documents after updates.
+- Verified the seven claim-card elements, the separate evaluation dimensions (degree of justification, state of research consensus, independent confirmation), mandatory independent-confirmation check for key empirical conclusions, per-claim source roles, and the rule that not every sentence receives a separate card.
+- Verified presentation rules for internal links to authors, links from source citations to bibliography/source records, direct open-access full-text links where available, author links in bibliography, and tooltips for both parameter names and selected values.
+- Verified tooltip behavior for hover, keyboard focus and touch, with placement above the parameter when space permits and a visual-design consistency requirement.
+- Corrected and re-read a duplicated checklist introduction in the presentation standard.
+- HLA PR #88 remains Draft / Open / Unmerged; no merge was performed. No PR has yet been opened for the content-standard draft.
+- Documentation only: no article text, published article 1.2 v0.5.0, author registry data, bibliography records, application code or deployment was changed.
+
+### Decisions
+- The claim card is based on seven elements: claim; type; degree of justification; state of research consensus; independent confirmation; limitations; review history.
+- Short assessment appears in the article; detailed rationale and source trail are available in the full card.
+- Every assessment parameter and each displayed value receives a concise, centrally maintained definition, available on hover, keyboard focus and touch.
+- HLA uses one shared source registry. Source function is assigned to the claim-source relationship (substantiation, discourse, independent confirmation, or criticism/limitation), not permanently to the source record.
+- Authors mentioned in the text and authors in the bibliography receive internal links to an HLA author card or a substantive in-article author mention.
+- A source citation connects to its bibliography/source-registry record and to the open full text when legally and reliably available; where closed, a stable DOI or official publication page is used when available.
+- Exact vocabularies and definitions for assessment values remain subject to further editorial agreement; inapplicable, unverified and undetermined states must not be conflated.
+
+### Open issues
+- Further refine and approve the controlled vocabulary and definitions for the three assessment parameters.
+- Specify the machine-readable/source-registry record model and its stable identifiers.
+- Pilot the claim cards and source navigation on a bounded set of claims from articles 1.1 and 1.2. This is a methodological pilot only; it does not authorize editing either article.
+- HLA PR #88 and PCS PR #9 remain Draft / Open / Unmerged. No merge is authorized.
+
+### Next step
+Continue editorially refining the assessment-value glossary and source-registry schema, then run a bounded claim-card pilot on selected claims from articles 1.1 and 1.2 before preparing the content standard for formal approval.
+
+
+## HLA editorial assessment glossary, source registry and claim-card pilot (2026-12-22)
+
+### Done
+- Drafted a central controlled vocabulary for all three claim-assessment parameters, including short tooltip definitions and expanded editorial criteria.
+- Drafted a shared HLA source registry model distinguishing intellectual work (`work_id`) from the exact source manifestation/edition (`source_id`).
+- Defined claim-specific source relationships and roles: substantiation, discourse position, independent confirmation, critique/limitation and context.
+- Added preliminary JSON Schemas for a source record and a claim-source relationship.
+- Ran a bounded claim-card pilot on one normative/legal-philosophical claim from article 1.1 and one biological/empirical claim (U-02) from article 1.2.
+- Added direct source links in the pilot to primary texts, official documents, academic reference pages, PubMed/PMC and institutional synthesis pages.
+
+### Files
+- HLA: `docs/editorial-research/CLAIM_ASSESSMENT_GLOSSARY_DRAFT_V0.1.md`.
+- HLA: `docs/editorial-research/HLA_SOURCE_REGISTRY_SCHEMA_DRAFT_V0.1.md`.
+- HLA: `docs/editorial-research/CLAIM_CARD_PILOT_1_1_1_2_V0.1.md`.
+- HLA: `docs/editorial-research/HLA_SOURCE_RECORD_JSON_SCHEMA_V0.1.json`.
+- HLA: `docs/editorial-research/HLA_CLAIM_SOURCE_LINK_JSON_SCHEMA_V0.1.json`.
+- HLA: `docs/editorial-research/ARTICLE_CONTENT_STANDARD_DRAFT_V0.1.md` now links all companion specifications.
+- PCS: `HLA/CHAT_HANDOFF.md`.
+
+### Commits
+- HLA branch: `editorial/article-content-standard-draft-v0.1`.
+- Glossary: `cadbb3e71da49c3101e966f1fc295fb22418bbc3`.
+- Source registry design: `ae01656fe50cf24e741ebe5aabf860b11b9483a3`.
+- Source-record JSON Schema: `71814a4386f1137930c352f653804f7632addc19`.
+- Claim-source-link JSON Schema: `9b1dad1c1b026526df1ce164c2ac0e1c958ae87f`.
+- Pilot source links: `a414d3769d5dd0c8d51c9b073225a975a77ba778`.
+- Content-standard linked-documents update: `d047743b9f0c1f7f766927c712afb925f2422639`.
+- The HLA branch head after the source-link schema enum correction is `7ae6a0811b61bfda5873e65335b2b76a0d4d282b` (supersedes the previously recorded `d047743b9f0c1f7f766927c712afb925f2422639`). The claim-source schema now accepts the pilot's explicit `independent_genomic_data` basis value.
+
+### Checks
+- All five new artifacts and the updated content-standard draft were read back from the HLA branch.
+- Both JSON Schema files parsed as valid JSON and declare JSON Schema Draft 2020-12.
+- Verified all proposed controlled values are present, including distinctions between insufficient support / conflicting evidence, not found / not checked, and not applicable.
+- Verified source-model distinction between work and exact edition, functional roles on each claim-source link, access/rights separation, verification states and source locators.
+- Pilot source links were added for all nine temporary source records.
+- Pilot explicitly marks full-text limitations: Hublin et al. metadata/abstract checked, full text not checked; Green et al. metadata and available PMC excerpts checked, not an exhaustive full-paper review; the exact Kant translation/edition and licence are not verified.
+- No schema was applied to a production database. No SQL/DDL/migration/physical-model change was made.
+- Article 1.1 and published article 1.2 v0.5.0 were not modified. Author registry, bibliography data, application code and deployment were not changed.
+
+### Decisions / working proposal
+- Degree of justification values: `Хорошо обосновано`, `Обосновано с ограничениями`, `Предварительно обосновано`, `Недостаточно обосновано`, `Имеющиеся основания противоречат утверждению`, `Не оценено`.
+- State of research consensus values: `Устойчивый консенсус`, `Преобладающая позиция`, `Активная дискуссия`, `Миноритарная позиция`, `Состояние согласия не установлено`, `Неприменимо`. A research domain/community must be named; the value is not inferred by counting citations.
+- Independent confirmation values: `Есть`, `Частично`, `Не обнаружено`, `Не проверено`, `Неприменимо`. For key empirical conclusions, the search for independent confirmation is mandatory. Independence must be grounded in the provenance of data, samples, teams, methods or documentary witnesses, not merely a separate citation.
+- Pilot P11-C01 (human dignity): `Обосновано с ограничениями`; consensus `Неприменимо` for a project normative principle without a named philosophical community; independent confirmation `Неприменимо`. Kant and UDHR provide distinct philosophical and legal-normative grounds, not empirical replication.
+- Pilot P12-U02 (human biological status): `Хорошо обосновано`; `Устойчивый консенсус` for the narrow core claim about *Homo sapiens* and evolutionary biology; independent confirmation `Есть`, based on distinct palaeontological and genomic lines. Smithsonian/NHGRI pages are synthesis/context, not separate primary studies; NCBI is taxonomic reference, not evolutionary proof.
+- All glossary, source-registry, schemas and pilot documents remain working drafts pending editorial approval.
+
+### Open issues
+- Owner approval/refinement of all controlled assessment values and tooltip wording.
+- Decide if all fields in the draft registry record are sufficient and whether a separate `work_id` record/schema is required.
+- Complete primary-source locator checks (exact passages/pages); confirm Kant translation and edition; perform full-text verification of primary empirical papers before upgrading source verification states.
+- Expand the pilot if needed to test a claim with an active scientific controversy and a genuinely minority position.
+- HLA PR #88 and PCS PR #9 remain Draft / Open / Unmerged. No merge authorization has been given. No HLA PR has yet been opened for the content-standard branch.
+
+### Next step
+Review the proposed controlled vocabulary and the two pilot cards; then refine the source-registry record fields and, after approval, decide whether to prepare the content-standard change as a dedicated HLA Draft PR.
+
+
+## HLA editorial decisions — assessment glossary and source registry (2026-12-22)
+
+### Decisions confirmed by owner
+- Approved the controlled vocabulary and definitions for all three claim-assessment parameters: degree of justification, state of research consensus, and independent confirmation.
+- Replaced the reader-facing label "Миноритарная позиция" with "Позиция меньшей части специалистов". This describes prevalence, not evidential strength, and may only be assigned when the distribution of positions is supported by suitable sources; it must not be inferred from raw publication/citation counts.
+- Accepted source-registry option C: every concrete publication/edition has its own required `source_id`; `work_id` is optional and is used only to group related editions, translations or versions of one intellectual work.
+- Asked to extend the article 1.2 pilot with a claim that tests both an active research debate and a less-supported position.
+
+### Files updated on HLA branch `editorial/article-content-standard-draft-v0.1`
+- `docs/editorial-research/CLAIM_ASSESSMENT_GLOSSARY_DRAFT_V0.1.md` — owner-approved vocabulary; reader-facing wording clarified.
+- `docs/editorial-research/HLA_SOURCE_REGISTRY_SCHEMA_DRAFT_V0.1.md` — option C recorded; optional work grouping; removed duplicate subsection heading.
+- `docs/editorial-research/HLA_SOURCE_RECORD_JSON_SCHEMA_V0.1.json` — `work_id` optional and omitted from standalone-source example.
+- `docs/editorial-research/CLAIM_CARD_PILOT_1_1_1_2_V0.1.md` — expanded with P12-U03 (linguistic influence / active debate) and P12-U04 (strong linguistic determinism / position of a smaller part of specialists).
+- `docs/editorial-research/ARTICLE_CONTENT_STANDARD_DRAFT_V0.1.md` — updated to reflect the approved glossary, source-registry option C and expanded pilot.
+
+### Pilot interpretation and limits
+- P12-U03 tests "Активная дискуссия" for the broader question of how language influences cognition; the card uses "Частично" for independent confirmation pending deeper tracing of independent samples, methods and teams.
+- P12-U04 isolates the strong deterministic claim. Its preliminary assessment uses "Позиция меньшей части специалистов"; the reviewed sources indicate that strong determinism is substantially less supported than moderate linguistic-relativity hypotheses. This is a bounded qualitative assessment, not a quantitative census of researchers.
+- P12-U04's degree-of-justification and independent-confirmation assessments remain preliminary; "Не обнаружено" means no supporting independent line was found in the bounded search, not that the claim is conclusively disproved.
+- Primary-source passage checks, full-text checks and a broader contemporary literature review remain open. The pilot does not modify article 1.1 or published article 1.2 v0.5.0.
+
+### Commits
+- Glossary approval: `79b19023fd964815ae40e9fc2ecb87487bec45eb`.
+- Source-registry option C: `bee3f4ad90fdfb57eb5ecef080289b97f56d8808`.
+- Source JSON Schema: `e98725fdd529958a6030543c1be6bc689e6f808d`.
+- Expanded pilot: `a75b4d7ab31fc8a65d387b3973cf30e5aa6d0683`.
+- Content-standard update: `942771006a80ae891b439ec929805dc5405951b0`.
+
+### Checks and boundaries
+- All changed HLA documents were read back after edits. Both JSON Schemas parse as JSON and declare Draft 2020-12; the source-record schema does not require `work_id`, and the property is optional when present. Pilot read-back confirms all four claim IDs (P11-C01, P12-U02, P12-U03, P12-U04) and source IDs PILOT-SRC-10 through PILOT-SRC-12 are present. The glossary uses the approved reader-facing label and no longer contains the former term.
+- No HLA PR was opened for the content-standard branch. HLA PR #88 and PCS PR #9 remain Draft/Open/Unmerged; no merge was performed or authorized.
+- Documentation-only. No article text, production bibliography, author registry, database schema/DDL, application code or deployment was changed.
+
+### Next step
+- Continue the bounded primary-source and exact-locator audit for the pilot, especially the new linguistic-relativity cards; do not promote preliminary assessments to final without that verification.
+- After the source audit, review whether the content-standard draft is ready for a dedicated HLA Draft PR. Do not merge without separate explicit authorization.
+
+
+## HLA checkpoint — first language-and-thought source audit (2026-12-22)
+
+### Work completed
+- Began the practical validation of the accepted three-level model: article text → claim card → linked research base.
+- Added `docs/editorial-research/LANGUAGE_THOUGHT_RESEARCH_BASE_P12_U03_U04_V0.1.md` on HLA branch `editorial/article-content-standard-draft-v0.1`.
+- Updated `docs/editorial-research/CLAIM_CARD_PILOT_1_1_1_2_V0.1.md` with a link to the research base and the first source-audit findings.
+- Read back both HLA files after the changes.
+
+### First source-audit findings
+- Checked the full text and exact locators for Boroditsky (2001), January & Kako (2007), Li et al. (2011), and Winawer et al. (2007).
+- Added contemporary synthesis sources: Wolff & Holmes (2011), Bohnemeyer (2020), Imai et al. (2020), Gleitman & Papafragou (2020), Lupyan et al. (2020), Fedorenko et al. (2024), Kapelle & Flecken (2025), and the Stanford Encyclopedia of Philosophy entry “Whorfianism”.
+- Boroditsky (2001) supports a bounded effect in a temporal-priming task; January & Kako (2007) report six unsuccessful attempts to reproduce that specific effect. These six samples were tested by one team and only in the English-speaking population; they are not six independent research groups.
+- Li et al. (2011) provide a separate spatial-cognition line showing flexible reasoning by Tseltal speakers in tasks requiring a frame of reference not aligned with habitual linguistic encoding.
+- Winawer et al. (2007) support a bounded language-related effect in color categorization; the author team partially overlaps with Boroditsky’s research line.
+- Kapelle & Flecken (2025) map 72 experimental color-perception papers and report substantial variation in task design and conditions, limiting definitive conclusions and meta-analysis.
+
+### Pilot assessment update
+- P12-U03 retains the preliminary values: “Обосновано с ограничениями”, “Активная дискуссия”, and “Частично”. The source base now supports limited, domain-specific effects, not a global claim about all thought.
+- P12-U04 retains “Имеющиеся основания противоречат утверждению” and “Не обнаружено” for independent confirmation within the bounded search.
+- P12-U04’s consensus value was changed from “Позиция меньшей части специалистов” to “Состояние согласия не установлено”. The reviewed sources characterize strong determinism as implausible or poorly supported, but do not provide a sufficiently reliable distribution of positions across the relevant research community. This avoids presenting an unmeasured prevalence claim as established.
+- The controlled glossary itself was not changed.
+
+### HLA commits
+- Research base: `c59bbd967eb62f8a261b3540d3500458a5ae2a9d`.
+- Pilot update: `6e0029237fdd080ea49a63a42c67f435ccf94f70`.
+- HLA content-standard branch head after this iteration: `6e0029237fdd080ea49a63a42c67f435ccf94f70`.
+
+### Checks and boundaries
+- Both updated HLA files were fetched again from the feature branch. The research base contains the four primary-study audits, methodology/sample details, exact page locators, limitations, independence analysis and preliminary assessment table.
+- The pilot links to the research base and now uses “Состояние согласия не установлено” for P12-U04; the old minority-position assessment is no longer present in that card.
+- No article text, published edition, bibliography, author registry, production source registry records, source-registry schema, application code or deployment was changed.
+- HLA PR #87 and #88 remain Draft/Open/Unmerged. PCS PR #9 remains Draft/Open/Unmerged. No PR was merged and no new PR was opened.
+
+### Remaining work
+- Broaden the primary-source and literature review for P12-U03/P12-U04, including additional domains and replication/critical studies.
+- Determine whether reliable sources support a prevalence label for the strong deterministic position; otherwise retain “Состояние согласия не установлено”.
+- Continue the reader-usability check on all four pilot cards: P11-C01, P12-U02, P12-U03 and P12-U04.
+- Complete the source audits for P11-C01 and P12-U02, including exact passage/edition locators.
+- Continue to hold any article, bibliography, author-registry and production source-registry changes pending separate approval.
+
+
+## HLA checkpoint — four-card source audit and reader walkthrough (2026-12-22)
+
+### Work completed
+- Added a second linked research base on HLA branch `editorial/article-content-standard-draft-v0.1`:
+  - `docs/editorial-research/HUMAN_NATURE_RESEARCH_BASE_P11_C01_P12_U02_V0.1.md`.
+- Expanded `docs/editorial-research/CLAIM_CARD_PILOT_1_1_1_2_V0.1.md` with verified source details, links to both research bases and an editorial reader walkthrough for all four pilot claims.
+- Read back the two research bases and the updated pilot from the HLA feature branch.
+
+### Source audit — P11-C01
+- Verified Kant's *Groundwork* locators Ak 4:429 and 4:434–435: humanity as an end and never merely as a means; distinction between price and dignity.
+- Identified the Cambridge 2011 German-English edition metadata: Mary Gregor translation revised by Jens Timmermann. The Stanford-hosted PDF used for reading lacks its title page, so its exact identity with that edition is not asserted; the Cambridge edition and Akademie locators are used for citation.
+- Checked the Spring 2025 Stanford Encyclopedia of Philosophy archive entry “Kant’s Moral Philosophy”, §§ 6 and 11. Section 11 surfaces the philosophical problem of grounding universal dignity for people with severe cognitive disabilities.
+- Checked the UN Universal Declaration of Human Rights preamble and Articles 1–2.
+- P11-C01 retains: “Обосновано с ограничениями”; “Неприменимо” for research consensus; “Неприменимо” for independent empirical confirmation. The normative, philosophical and legal roles are kept distinct.
+
+### Source audit — P12-U02
+- Read the full Hublin et al. (2017) Jebel Irhoud article and online Methods. The layer contains remains of at least five individuals and is dated to 315 ± 34 kyr; the paper describes a mosaic of early *Homo sapiens* traits and a pan-African evolutionary process.
+- Checked the 2018 Author Correction, *Nature* 558, E6, DOI 10.1038/s41586-018-0166-3. It corrects PCA-axis labels, Qafzeh numbering and related sample values; the authors state that the inferences are unchanged.
+- Read the full Green et al. (2010) Neandertal-genome paper. It screened 21 bones, selected three bones from three individuals, sequenced more than 4 billion nucleotides, and compared the data with five present-day human genomes. The paper reports evidence of Neandertal gene flow into ancestors of non-African populations and discusses alternative models and limitations.
+- Confirmed NCBI Taxonomy ID 9606 and Smithsonian Human Origins synthesis pages. NCBI is treated as taxonomic reference; Smithsonian as secondary synthesis, not as additional primary data.
+- P12-U02 retains: “Хорошо обосновано”; “Устойчивый консенсус” for the narrow core of taxonomy and evolutionary history; “Есть” for independent confirmation from distinct paleontological and genomic lines. Open details about exact ancestry, dates, geography and population structure remain outside that consensus label.
+
+### Reader walkthrough — all four pilot claims
+- Completed an editorial desk review of P11-C01, P12-U02, P12-U03 and P12-U04. This is not a user study and does not test an implemented interface.
+- P11-C01: readers need a brief explanation why consensus and independent confirmation are “Неприменимо” for a normative claim.
+- P12-U02: explicitly name the consensus domain (human taxonomy and evolutionary biology) and distinguish the settled evolutionary core from open phylogenetic details.
+- P12-U03: explain that “Активная дискуссия” describes the broader language-cognition field while “Частично” describes independent confirmation of selected effects.
+- P12-U04: explain why strong determinism may be judged poorly supported while the distribution of specialist positions remains unestablished; “Не обнаружено” is limited to the bounded independent-confirmation search.
+- The proposed concise card display is three rows (parameter → value → one-sentence claim-specific rationale), glossary-based tooltips for parameter and value on hover/focus/touch, and a separate “Открыть исследовательскую базу” link.
+- Actual hover/focus/touch behavior remains untested because no card UI has been implemented.
+
+### HLA commits
+- Language/thought research base: `c59bbd967eb62f8a261b3540d3500458a5ae2a9d`.
+- First language/thought pilot update: `6e0029237fdd080ea49a63a42c67f435ccf94f70`.
+- Human dignity/evolution research base: `3bc9bd324a1dc501eb05a574e82864acfbda16fa`.
+- Pilot source-detail update: `9536f646fbe8cc4e58872cc3711e9cc47e4e4977`.
+- Four-card reader walkthrough: `f4fbd9ff7d07f2babc904a8b206b7312464adfa1`.
+- HLA content-standard branch head after this iteration: `f4fbd9ff7d07f2babc904a8b206b7312464adfa1`.
+
+### Checks and boundaries
+- Read-back confirms all four claim IDs, both linked research bases, the corrected P12-U04 value “Состояние согласия не установлено”, verified Kant/Cambridge metadata, the Hublin correction and full-text status for Green et al.
+- The reader walkthrough is explicitly marked as editorial desk review; actual UI interaction remains untested.
+- No published article text, production bibliography, author registry, real source-registry records, source-registry schema, application code or deployment was changed.
+- HLA PR #87 and #88 remain Draft/Open/Unmerged. PCS PR #9 remains Draft/Open/Unmerged. No merge was performed and no new PR was opened.
+
+### Remaining work
+- Broaden the literature review for P12-U03/P12-U04, especially additional domains, critical studies and replications; do not assign a prevalence label to the strong deterministic position without suitable evidence.
+- Complete any remaining exact source locators and additional normative arguments for P11-C01.
+- Expand P12-U02 only if the claim is broadened to particular ancestry, migration or population-structure models.
+- Run a real interface usability test for hover, keyboard focus and touch once the claim-card UI exists.
+- Only after the pilot is sufficiently complete, consider whether the content-standard draft is ready for a dedicated HLA Draft PR. Do not merge without separate explicit authorization.
