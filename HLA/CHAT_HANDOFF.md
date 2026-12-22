@@ -2804,7 +2804,7 @@ Treat PR #92 as owner-reviewed for static implementation scope only. Keep HLA PR
 - Branch: `docs/p07-rt07-nonbuild-preflight-admission-review-2026-12-22`.
 - Exact HLA HEAD: `50c4ddb90568eb2357fde0683b5ed100396d6209`.
 - Admission review file blob: `fb779b2dabd80443e163afcff54356a68d98bef3`.
-- Static P-07 workflow path filter includes the new admission review document. No exact-head workflow run was returned for this commit at the time of this read; no manual dispatch was attempted. The admission document was read back from the exact HLA HEAD.
+- Static P-07 workflow path filter includes the new admission review document. Exact-head static CI [run #50958966365](https://github.com/shubinlabs/human-life-architecture/actions/runs/50958966365) completed SUCCESS on `50c4ddb90568eb2357fde0683b5ed100396d6209`; all steps passed, including the 56-test unit suite, AST boundary, schema, static Dockerfile/context, RT-07 register and B-05 manifest checks. This is repository-side static CI only; it checked out source and uploaded the metadata manifest, and is not the non-build secret preflight. No manual dispatch was attempted. The admission document was read back from the exact HLA HEAD.
 
 ### Findings / decisions still required
 1. **Environment consumer conflict:** PR #91 says the dedicated non-build preflight job references the protected Environment; PR #90 says only the future build job may reference it. Recommended owner decision: one protected Environment as source of truth, with exactly two allowed consumers (dedicated preflight job and future separately authorized build job), plus a static workflow allowlist guard.
