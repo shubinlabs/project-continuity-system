@@ -2657,7 +2657,7 @@ Review HLA PR #91. Only after a separate explicit authorization may Environment 
 - Implemented a Python Standard Library-only verifier for the two RT-07 Base64 transport inputs.
 - Verification is in-memory: strict/canonical Base64, exact decoded byte length, SHA-256, ASCII-armored OpenPGP parsing, CRC-24 validation when present, packet-boundary checks, exactly one v4 primary public-key packet, and the pinned primary fingerprint.
 - Parser is intentionally narrow and fail-closed: unsupported/partial/indeterminate packet encodings, unknown packet tags, malformed MPI material, truncated packets and multiple primary keys are rejected.
-- Added synthetic positive/negative tests. Fixtures generate disposable synthetic RSA v4 key packets; no real Debian key bytes or GitHub Environment secrets are read or embedded.
+- Added 20 synthetic positive/negative unit-test cases. Fixtures generate disposable synthetic RSA v4 key packets; no real Debian key bytes or GitHub Environment secrets are read or embedded.
 - Extended the existing P-07 static-contract workflow path filters, added the synthetic test file to unittest discovery, and added an AST-based standard-library/no-I/O boundary guard for the verifier.
 
 ### Files
@@ -2669,15 +2669,15 @@ Review HLA PR #91. Only after a separate explicit authorization may Environment 
 - Branch: `fix/p07-rt07-secret-preflight-verifier-2026-12-22`.
 - HLA PR #92: https://github.com/shubinlabs/human-life-architecture/pull/92.
 - PR #92 is Draft/Open/Unmerged, stacked on HLA PR #91 branch `docs/p07-rt07-nonbuild-secret-preflight-2026-12-22`.
-- Exact HLA HEAD: `f581f4f57a58d3901ac39a97a1ce1a1320ba87c4`.
-- Compare against PR #91 base: 7 commits ahead / 0 behind; 3 changed files (2 added, 1 modified).
+- Exact HLA HEAD: `fcb43f4fdb040c1a4659a31e08ecc9b1721e995e`.
+- Compare against PR #91 base: 11 commits ahead / 0 behind; 3 changed files (2 added, 1 modified).
 - PR #91, #90, #89 and #86 remain Draft/Open/Unmerged; no merge and no `main` change.
 - Revision-007 remains FROZEN / UNCHANGED.
 
 ### Checks
-- HLA source and test files read back from the exact feature branch.
+- HLA source and test files read back from the exact feature branch. Final verifier blob SHA: `f3960c1bdd621948ccb240e2f8d3e6adf7ea7e46`; final test blob SHA: `c4aba61043502ee66f36e958f0ce8c6990c588fa`.
 - Static-contract workflow was extended to run all `tests/p07/test_*.py` tests and enforce the verifier's import/no-I/O boundary.
-- Exact-head GitHub Actions run has not yet been observed; no CI success is claimed at this checkpoint.
+- Exact-head GitHub Actions run has not yet been observed; workflow-run lookup returned no run and combined commit status returned no status entries. No CI success is claimed at this checkpoint.
 - No workflow was manually dispatched.
 - No GitHub Environment was created or changed. No secrets were provisioned, accessed or exposed. No non-build preflight workflow was created, enabled, dispatched or executed.
 - No real key bytes were used in tests. No secret bytes were written to disk.
