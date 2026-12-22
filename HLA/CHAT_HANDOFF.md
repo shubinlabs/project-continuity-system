@@ -2288,3 +2288,37 @@ All checks are tied to HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f0
 - Package 3 (Pre-Build Readiness Review) must wait until Packages 1 and 2 close.
 - Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED. No frontend pull/parser validation, image/package download, package installation, build, provisioning, container startup, endpoint test, candidate load or benchmark is authorized.
 - HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge or main update authorized.
+
+## HLA WS-C RT-07 — GitHub Actions ARM64 builder identity captured (2026-12-22)
+
+### Done
+- Owner authorized a strictly read-only GitHub Actions runner/builder identity capture.
+- Added .github/workflows/p07-rt07-gha-builder-capture.yml on the existing HLA feature branch. The workflow is push-triggered only for changes to this workflow on that branch, runs on ubuntu-24.04-arm, has no checkout/setup/install actions, and uses one inline Python standard-library capture step.
+- Successful final capture: https://github.com/shubinlabs/human-life-architecture/actions/runs/50938910229
+- Capture commit: dde1bc11bf767da5167f798c206fa80d9585b44b.
+- Redacted capture record SHA-256: c2cbe5c1a8e10e74f76c74e3039aa567c1258c0fe4306b14c4b91c3da339e5a5.
+- Captured at 2026-12-22T00:50:36Z.
+
+### Captured identity
+- Runner: GitHub-hosted ubuntu-24.04-arm, ARM64/aarch64, Ubuntu 24.04.5 LTS, runner image ubuntu24-arm64 version 20261213.212.1.
+- Docker context: default; endpoint transport unix; host/path redacted.
+- Docker CLI: 28.0.4, API 1.48, commit b8034c0.
+- Docker Engine: 28.0.4, API 1.48, commit 6430e49.
+- Buildx: v0.39.1, commit 334b63fe2bb0f0e89a8fd067704a0d113f57ec25.
+- Selected existing builder: default, driver docker, node default, status running at capture.
+- BuildKit: v0.20.2; separate image digest N/A for Docker driver (Engine-integrated BuildKit).
+- Advertised platforms include linux/arm64, satisfying the ARM64 capability check for linux/arm64/v8.
+
+### Checks / limitations
+- Final read-only capture job passed. Two initial attempts failed closed because the parser expected a top-level BuildKit version; parsing was corrected to read node-level output, then the final capture passed. No builder or daemon state was changed.
+- No --bootstrap, builder create/switch/remove, daemon lifecycle operation, image pull, Dockerfile frontend/parser validation, package-index/archive download, package installation, build, provisioning, container launch, endpoint test, candidate load or benchmark was performed.
+- Existing PR static-contract workflow automatically ran on the PR update; it is separate from capture and performs static checks/manifest generation only. The separate Mermaid tool-install caveat remains unresolved and no Mermaid workflow was triggered here.
+- Endpoint host/path and raw Docker context metadata were intentionally not recorded.
+- The evidence identifies one ephemeral runner instance only.
+
+### Decisions / open issues / next step
+- Package 2: CAPTURED — PENDING OWNER ACCEPTANCE. Do not mark CLOSED until the owner reviews and accepts the captured profile.
+- Package 1 remains OPEN pending exact Debian key bytes and independent SHA-256/fingerprint checks.
+- Package 3 Pre-Build Readiness Review remains NOT STARTED until Packages 1 and 2 are formally closed.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED. No build or provisioning permission is implied.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; main unchanged; Revision-007 FROZEN / UNCHANGED.
