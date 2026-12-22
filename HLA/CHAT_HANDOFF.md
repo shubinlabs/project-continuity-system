@@ -2203,3 +2203,37 @@ All three HLA CI runs completed SUCCESS on exact HLA HEAD `09ad8a2e49f03d90d7b50
 - Mermaid validation #50936345578.
 
 The B-04/B-05 run uploaded artifact 17495273327. The generated manifest SHA-256 is `6eb17589a26415c08155b54b80b2f48211a4e4775f31be512de1345b645cffd9`; artifact ZIP SHA-256 is `b5947290766668da343eacf297b8ff1839a09a01773e5ae1e4f7975e80be9bf3`. The earlier in-progress Mermaid status is superseded. These are static checks/artifacts only, not Dockerfile parser validation or build evidence.
+
+
+## HLA WS-C RT-07 packages 1–2 — external inputs and builder identity (2026-12-22)
+
+### Done
+- Rechecked HLA PR #86: Draft / Open / Unmerged; feature branch `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`; latest HLA head `a71af82171ec05fd25e4a819be3ba57d52ee3f01`; base `main` remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- Added HLA register `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md` v1.0.0.
+- Package 1: recorded the two external BuildKit secret IDs/targets, exact SHA-256 pins and primary fingerprints. Identified the official Debian `debian-archive-keyring` 2025.1 Trixie source tree and the Trixie archive/security key source objects as provenance candidates. Exact key bytes have not been supplied or downloaded; independent byte-hash/fingerprint preflight remains pending.
+- Package 2: documented the complete builder identity record and a read-only capture contract. No actual intended builder is connected/identified; no Docker/Buildx/BuildKit command was run, and no builder was bootstrapped.
+- Extended `.github/workflows/p07-b04-b05-static.yml` to include the new register in its PR path filter and add static assertions for the two exact key pins, secret IDs, and no-bootstrap boundary.
+- HLA PR #86 body updated with this checkpoint. PR remains Draft/Open/Unmerged.
+
+### Files / commits
+- HLA register: `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`.
+- HLA workflow: `.github/workflows/p07-b04-b05-static.yml`.
+- HLA feature HEAD: `a71af82171ec05fd25e4a819be3ba57d52ee3f01`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86.
+- HLA main unchanged at `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+
+### Checks
+- Both changed files were fetched back from the feature branch. Register read-back confirmed both hashes, both fingerprints, and explicit NOT PRESENTED / NOT RECORDED states. Workflow read-back confirmed the path filter, new validation step and no-bootstrap invariant.
+- No GitHub Actions run or combined status was yet visible for exact head `a71af82171ec05fd25e4a819be3ba57d52ee3f01` at this read. Do not report CI success until a run completes on that exact head.
+- Static CI, when triggered, validates documentation/source invariants and generates only the existing pre-build manifest artifact; it does not pull or parse the Dockerfile frontend and does not build an image.
+
+### Decisions / boundaries
+- Package 1 remains OPEN until both exact external key files are supplied through an approved secret channel and independently pass SHA-256 and primary-fingerprint checks against the pinned values.
+- Package 2 remains OPEN until the actual intended builder is inspected read-only and its Docker/Buildx/BuildKit identity, driver, node/platform and relevant configuration are recorded.
+- GitHub-hosted static CI runner identity is not a substitute for the actual future build builder.
+- Overall status remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+- No key download, Dockerfile frontend pull/parser validation, image-layer pull, package-index/archive download, uv installer download, APT/uv execution, package installation, builder bootstrap, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark.
+- Revision-007 remains FROZEN / UNCHANGED. HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge or main-branch update authorized.
+
+### Next step
+Obtain the two exact external key files through an approved secret channel and make the actual intended builder available for read-only identity capture. If either is unavailable, retain the corresponding package as OPEN. Only after both packages close, perform the combined Pre-Build Readiness Review (package 3); that review still does not authorize build or provisioning.
