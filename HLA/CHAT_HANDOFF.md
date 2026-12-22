@@ -2393,3 +2393,35 @@ Synchronize the HLA RT-07 external-input/builder register to reflect owner accep
 
 ### Next step
 Resolve the HLA Mermaid workflow's automatic npm-install trigger before synchronizing the canonical HLA register. Then update the register with Package 1 verification and Package 2 owner acceptance, read it back, and run only validations that do not cross the package-download/install boundary. Do not begin Package 3 until the canonical register is synchronized and the owner separately authorizes the next stage.
+
+
+## HLA WS-C RT-07 — Mermaid workflow guard and canonical register sync (2026-12-22)
+
+### Done
+- Owner authorized modification of HLA Mermaid validation workflow in existing feature branch / PR #86; no new branch, main update or merge.
+- Updated `.github/workflows/mermaid-validation.yml` so a standard-library Python detection job compares fenced Mermaid blocks between base/head revisions. Mermaid CLI installation and rendering are in a separate conditional job and run only when the actual fenced Mermaid block contents change.
+- The detector-only job completed successfully on intermediate HLA head `39788dcda875929b11a574da5106908594b9a000`: Mermaid run [#50942241707](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942241707). Its detection job succeeded and the rendering/install job was **SKIPPED**. No Mermaid CLI install step ran in that run.
+- Updated canonical HLA register `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`:
+  - Package 1 CLOSED: both official Debian Trixie key files passed byte-length, SHA-256 and primary fingerprint checks; exact values and verification method are recorded in §2.5.
+  - Package 2 CLOSED — OWNER ACCEPTED: read-only builder capture run #50938910229 and owner acceptance recorded in HLA PR #86.
+  - Package 3 Pre-Build Readiness Review NOT STARTED.
+  - Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+- HLA register read-back verified status line `PACKAGE 1 CLOSED — PACKAGE 2 CLOSED (OWNER ACCEPTED) — PACKAGE 3 NOT STARTED`, both exact fingerprints/hashes and no stale “not presented/not recorded/open” claims.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86.
+
+### Files / commits
+- HLA workflow commit: `39788dcda875929b11a574da5106908594b9a000`; workflow blob SHA after read-back: `bb042abbd381161dc47f4ecad4488dae1f62d5cb`.
+- HLA register commit: `b2dd9c0db05fc9f28014af737bb66b5269f331f0`; register blob SHA after read-back: `1dab3053fb2373f8a328c2016167c8305d05e9d0`.
+- Current HLA PR #86 head at last read: `b2dd9c0db05fc9f28014af737bb66b5269f331f0`; base/main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`; PR remains Open / Draft / Unmerged.
+
+### Checks / pending
+- Static-contract CI on intermediate head `39788dcda875929b11a574da5106908594b9a000`: [#50942241695](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942241695) SUCCESS. It ran synthetic APT tests, schema checks, static Dockerfile/context checks, RT-07 register invariants and metadata-only manifest generation; no Dockerfile parser/build.
+- RT-02 package manifest CI on intermediate head: [#50942241709](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942241709) SUCCESS.
+- On latest register head `b2dd9c0db05fc9f28014af737bb66b5269f331f0`, Mermaid detector, RT-02 and static-contract runs were queued at last status read: Mermaid [#50942311494](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942311494), RT-02 [#50942311492](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942311492), static contracts [#50942311479](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942311479). Their final conclusions must be read before claiming latest-head CI passed.
+- The latest-head Mermaid workflow is designed to run only the no-install detector unless Mermaid fenced blocks changed. Verify its job summary shows render/install job skipped before concluding no install occurred for that head.
+
+### Boundaries / next step
+- No new package installation, image/frontend pull, package archive/index download, Dockerfile parser/frontend validation, image build, provisioning, container startup, endpoint test or benchmark was authorized by this workflow change.
+- The previous Mermaid run #50939014903 did complete its Mermaid CLI install step; the new guard does not retroactively change that historical event.
+- Revision-007 remains FROZEN / UNCHANGED. No PR merged and no main update.
+- Package 3 remains NOT STARTED pending separate explicit owner authorization. Do not treat closure of Packages 1–2 as build authorization.
