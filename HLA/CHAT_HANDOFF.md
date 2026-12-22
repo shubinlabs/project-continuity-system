@@ -2650,3 +2650,50 @@ Obtain owner review of HLA PR #90 and, only after separate explicit authorizatio
 
 ### Next step
 Review HLA PR #91. Only after a separate explicit authorization may Environment creation, secret provisioning or preflight execution be considered. Keep build-related and runtime operations blocked.
+
+## HLA WS-C RT-07 — synthetic-tested non-build secret verifier (2026-12-22)
+
+### Done
+- Implemented a Python Standard Library-only verifier for the two RT-07 Base64 transport inputs.
+- Verification is in-memory: strict/canonical Base64, exact decoded byte length, SHA-256, ASCII-armored OpenPGP parsing, CRC-24 validation when present, packet-boundary checks, exactly one v4 primary public-key packet, and the pinned primary fingerprint.
+- Parser is intentionally narrow and fail-closed: unsupported/partial/indeterminate packet encodings, unknown packet tags, malformed MPI material, truncated packets and multiple primary keys are rejected.
+- Added synthetic positive/negative tests. Fixtures generate disposable synthetic RSA v4 key packets; no real Debian key bytes or GitHub Environment secrets are read or embedded.
+- Extended the existing P-07 static-contract workflow path filters, added the synthetic test file to unittest discovery, and added an AST-based standard-library/no-I/O boundary guard for the verifier.
+
+### Files
+- Added `scripts/p07/verify_rt07_secret_preflight.py`.
+- Added `tests/p07/test_verify_rt07_secret_preflight.py`.
+- Updated `.github/workflows/p07-b04-b05-static.yml`.
+
+### HLA branch / PR / commits
+- Branch: `fix/p07-rt07-secret-preflight-verifier-2026-12-22`.
+- HLA PR #92: https://github.com/shubinlabs/human-life-architecture/pull/92.
+- PR #92 is Draft/Open/Unmerged, stacked on HLA PR #91 branch `docs/p07-rt07-nonbuild-secret-preflight-2026-12-22`.
+- Exact HLA HEAD: `f581f4f57a58d3901ac39a97a1ce1a1320ba87c4`.
+- Compare against PR #91 base: 7 commits ahead / 0 behind; 3 changed files (2 added, 1 modified).
+- PR #91, #90, #89 and #86 remain Draft/Open/Unmerged; no merge and no `main` change.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks
+- HLA source and test files read back from the exact feature branch.
+- Static-contract workflow was extended to run all `tests/p07/test_*.py` tests and enforce the verifier's import/no-I/O boundary.
+- Exact-head GitHub Actions run has not yet been observed; no CI success is claimed at this checkpoint.
+- No workflow was manually dispatched.
+- No GitHub Environment was created or changed. No secrets were provisioned, accessed or exposed. No non-build preflight workflow was created, enabled, dispatched or executed.
+- No real key bytes were used in tests. No secret bytes were written to disk.
+- No image/frontend/package downloads, installations, parser/frontend retrieval, builder bootstrap/configuration inspection, Docker/BuildKit operation, provisioning, build, container startup or runtime test occurred.
+
+### Decisions
+- Synthetic tests and static verifier checks are repository-side evidence only; they do not validate the actual Environment or secret values.
+- The verifier does not grant operational admission, Environment creation, secret provisioning, preflight execution or build authorization.
+- Package 3 remains REVIEW COMPLETE — NOT READY; HLA remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+
+### Open issues
+1. Exact-head static CI must complete successfully before treating the synthetic verifier as statically validated.
+2. The narrow OpenPGP parser has not been tested against the two actual pinned key files; actual-key validation belongs only to a separately authorized non-build preflight.
+3. Environment creation/configuration and secret provisioning remain unperformed and require separate explicit authorization.
+4. Preflight execution requires separate explicit authorization for the exact Environment, repository/ref and workflow.
+5. Same-job builder recapture/configuration/entitlement evidence remains open; frontend/parser validation and runtime launch profile remain open; build receipt remains NOT CREATED.
+
+### Next step
+Observe and verify exact-head static CI, correct any synthetic-test or static-guard failures, then read back the final HLA files and synchronize the verified result. Do not create Environment, access secrets, execute preflight, download/install, provision, build or run containers.
