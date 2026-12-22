@@ -2788,3 +2788,43 @@ Repeat owner review #6452261057 is complete on the final exact HEAD. Keep PR #92
 
 ### Next step
 Treat PR #92 as owner-reviewed for static implementation scope only. Keep HLA PR #92 and PCS PR #10 Draft/Open/Unmerged. Any Environment, secret, preflight or build-related operation requires its own explicit authorization.
+
+
+## HLA PR #93 — RT-07 non-build preflight operational admission review (2026-12-22)
+
+### Done
+- Reviewed live HLA PR #90, #91 and #92, PCS PR #10, the non-build preflight specification, companion BuildKit secret-delivery specification, RT-07 register, Package 3 readiness review, Dockerfile, B-05 manifest generator, RT-02 APT guard, verifier tests and workflow directory at HLA PR #92 HEAD `7397f97995c06d8009798b38e846cb3003975b80`.
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_NONBUILD_PREFLIGHT_ADMISSION_REVIEW_V1.md` as HLA PR #93.
+- Cross-checked the two secret names, byte lengths, SHA-256 values, primary fingerprints, BuildKit IDs and mount targets across the static specifications, manifest generator, APT guard and Dockerfile. This confirms repository-side pin consistency only; it does not establish Environment state or actual secret values.
+- Reviewed all 26 synthetic RT-07 verifier tests. They cover canonical/malformed Base64, lengths, hashes, armor/checksum, primary packet count, unsupported tags/lengths, malformed MPI, fingerprint mismatch and pair-level fail-closed behavior.
+- Confirmed the workflow directory at PR #92 HEAD has no dedicated non-build secret-preflight workflow. The existing P-07 B-04/B-05 static CI is not a substitute; it checks out code and uploads a metadata artifact, contrary to the non-build preflight design's no-checkout/no-artifact boundary.
+
+### HLA branch / PR / commit
+- HLA PR #93: https://github.com/shubinlabs/human-life-architecture/pull/93 — Draft/Open/Unmerged, stacked on PR #92.
+- Branch: `docs/p07-rt07-nonbuild-preflight-admission-review-2026-12-22`.
+- Exact HLA HEAD: `50c4ddb90568eb2357fde0683b5ed100396d6209`.
+- Admission review file blob: `fb779b2dabd80443e163afcff54356a68d98bef3`.
+- Static P-07 workflow path filter includes the new admission review document. No exact-head workflow run was returned for this commit at the time of this read; no manual dispatch was attempted. The admission document was read back from the exact HLA HEAD.
+
+### Findings / decisions still required
+1. **Environment consumer conflict:** PR #91 says the dedicated non-build preflight job references the protected Environment; PR #90 says only the future build job may reference it. Recommended owner decision: one protected Environment as source of truth, with exactly two allowed consumers (dedicated preflight job and future separately authorized build job), plus a static workflow allowlist guard.
+2. **No-checkout source integration:** PR #91 prohibits checkout and third-party actions, while the tested verifier is a repository module. Recommended approach: embed the standard-library verifier in the single secret-consuming workflow step and statically test that embedded source byte-for-byte against the tested module.
+3. **Manual dispatch / default branch:** GitHub requires a `workflow_dispatch` workflow to exist on the repository's default branch. Thus a feature-branch-only workflow cannot be manually dispatched until a separate explicit merge to the default branch. Do not use a feature-branch push trigger that could auto-run and expose Environment values. References: GitHub manual run docs https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow and event docs https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows.
+4. No Environment name/policy has been decided; no Environment was queried or created; no secret inventory/value was accessed or provisioned; no workflow was created or run; no operational authorization exists.
+
+### Gate disposition
+- Design and companion specification: PASS — DOCUMENTARY.
+- Immutable pin consistency: PASS — REPOSITORY CROSS-CHECK.
+- Synthetic parser/fail-closed coverage: PASS — SYNTHETIC ONLY; real pinned key compatibility remains unverified.
+- Dedicated preflight workflow and static workflow review: NOT MET.
+- Tested verifier/no-checkout source synchronization: NOT SPECIFIED.
+- Environment consumer model/name/configuration: NOT DECIDED / NOT VERIFIED.
+- Secret provisioning, exact workflow/ref and exact preflight execution: NOT AUTHORIZED.
+- Build authorization: NOT AUTHORIZED.
+- Final disposition: **DESIGN ACCEPTED; OPERATIONAL ADMISSION NOT READY; EXECUTION NOT AUTHORIZED; BUILD NOT AUTHORIZED.**
+
+### Scope boundaries preserved
+No Environment or secret APIs were queried. No Environment was created/configured. No secret name inventory or secret value was accessed, provisioned, read, transmitted or exposed. No preflight workflow was created, enabled, dispatched or executed. No Docker/Buildx/BuildKit/builder operation, frontend/parser retrieval, download, installation, provisioning, build, container startup or runtime test. No HLA/PCS PR merged; no `main` change; Revision-007 remains FROZEN / UNCHANGED.
+
+### Next step
+Obtain owner decisions on the two design conflicts (Environment consumer model and no-checkout verifier source synchronization). Only then prepare a dedicated static workflow proposal on a feature branch; do not run it. Environment creation, secret provisioning, default-branch merge, one exact preflight execution and any build operation remain separate approvals.
