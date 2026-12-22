@@ -1,6 +1,6 @@
 # HLA — PCS Chat Handoff
 
-**Updated:** 2026-12-19
+**Updated:** 2026-12-22
 **Confidence:** RECONSTRUCTED from current HLA canonical GitHub documents and verified repository metadata.
 **Purpose:** Initial HLA continuity entry in PCS. This is not a substitute for the remaining seven project registers.
 
@@ -1394,3 +1394,61 @@ Review the draft standard and pilot findings; then refine the criteria and run t
 
 ### Next step
 Continue editorially refining the assessment-value glossary and source-registry schema, then run a bounded claim-card pilot on selected claims from articles 1.1 and 1.2 before preparing the content standard for formal approval.
+
+
+## HLA editorial assessment glossary, source registry and claim-card pilot (2026-12-22)
+
+### Done
+- Drafted a central controlled vocabulary for all three claim-assessment parameters, including short tooltip definitions and expanded editorial criteria.
+- Drafted a shared HLA source registry model distinguishing intellectual work (`work_id`) from the exact source manifestation/edition (`source_id`).
+- Defined claim-specific source relationships and roles: substantiation, discourse position, independent confirmation, critique/limitation and context.
+- Added preliminary JSON Schemas for a source record and a claim-source relationship.
+- Ran a bounded claim-card pilot on one normative/legal-philosophical claim from article 1.1 and one biological/empirical claim (U-02) from article 1.2.
+- Added direct source links in the pilot to primary texts, official documents, academic reference pages, PubMed/PMC and institutional synthesis pages.
+
+### Files
+- HLA: `docs/editorial-research/CLAIM_ASSESSMENT_GLOSSARY_DRAFT_V0.1.md`.
+- HLA: `docs/editorial-research/HLA_SOURCE_REGISTRY_SCHEMA_DRAFT_V0.1.md`.
+- HLA: `docs/editorial-research/CLAIM_CARD_PILOT_1_1_1_2_V0.1.md`.
+- HLA: `docs/editorial-research/HLA_SOURCE_RECORD_JSON_SCHEMA_V0.1.json`.
+- HLA: `docs/editorial-research/HLA_CLAIM_SOURCE_LINK_JSON_SCHEMA_V0.1.json`.
+- HLA: `docs/editorial-research/ARTICLE_CONTENT_STANDARD_DRAFT_V0.1.md` now links all companion specifications.
+- PCS: `HLA/CHAT_HANDOFF.md`.
+
+### Commits
+- HLA branch: `editorial/article-content-standard-draft-v0.1`.
+- Glossary: `cadbb3e71da49c3101e966f1fc295fb22418bbc3`.
+- Source registry design: `ae01656fe50cf24e741ebe5aabf860b11b9483a3`.
+- Source-record JSON Schema: `71814a4386f1137930c352f653804f7632addc19`.
+- Claim-source-link JSON Schema: `9b1dad1c1b026526df1ce164c2ac0e1c958ae87f`.
+- Pilot source links: `a414d3769d5dd0c8d51c9b073225a975a77ba778`.
+- Content-standard linked-documents update: `d047743b9f0c1f7f766927c712afb925f2422639`.
+- The HLA branch head after these changes is `d047743b9f0c1f7f766927c712afb925f2422639`.
+
+### Checks
+- All five new artifacts and the updated content-standard draft were read back from the HLA branch.
+- Both JSON Schema files parsed as valid JSON and declare JSON Schema Draft 2020-12.
+- Verified all proposed controlled values are present, including distinctions between insufficient support / conflicting evidence, not found / not checked, and not applicable.
+- Verified source-model distinction between work and exact edition, functional roles on each claim-source link, access/rights separation, verification states and source locators.
+- Pilot source links were added for all nine temporary source records.
+- Pilot explicitly marks full-text limitations: Hublin et al. metadata/abstract checked, full text not checked; Green et al. metadata and available PMC excerpts checked, not an exhaustive full-paper review; the exact Kant translation/edition and licence are not verified.
+- No schema was applied to a production database. No SQL/DDL/migration/physical-model change was made.
+- Article 1.1 and published article 1.2 v0.5.0 were not modified. Author registry, bibliography data, application code and deployment were not changed.
+
+### Decisions / working proposal
+- Degree of justification values: `Хорошо обосновано`, `Обосновано с ограничениями`, `Предварительно обосновано`, `Недостаточно обосновано`, `Имеющиеся основания противоречат утверждению`, `Не оценено`.
+- State of research consensus values: `Устойчивый консенсус`, `Преобладающая позиция`, `Активная дискуссия`, `Миноритарная позиция`, `Состояние согласия не установлено`, `Неприменимо`. A research domain/community must be named; the value is not inferred by counting citations.
+- Independent confirmation values: `Есть`, `Частично`, `Не обнаружено`, `Не проверено`, `Неприменимо`. For key empirical conclusions, the search for independent confirmation is mandatory. Independence must be grounded in the provenance of data, samples, teams, methods or documentary witnesses, not merely a separate citation.
+- Pilot P11-C01 (human dignity): `Обосновано с ограничениями`; consensus `Неприменимо` for a project normative principle without a named philosophical community; independent confirmation `Неприменимо`. Kant and UDHR provide distinct philosophical and legal-normative grounds, not empirical replication.
+- Pilot P12-U02 (human biological status): `Хорошо обосновано`; `Устойчивый консенсус` for the narrow core claim about *Homo sapiens* and evolutionary biology; independent confirmation `Есть`, based on distinct palaeontological and genomic lines. Smithsonian/NHGRI pages are synthesis/context, not separate primary studies; NCBI is taxonomic reference, not evolutionary proof.
+- All glossary, source-registry, schemas and pilot documents remain working drafts pending editorial approval.
+
+### Open issues
+- Owner approval/refinement of all controlled assessment values and tooltip wording.
+- Decide if all fields in the draft registry record are sufficient and whether a separate `work_id` record/schema is required.
+- Complete primary-source locator checks (exact passages/pages); confirm Kant translation and edition; perform full-text verification of primary empirical papers before upgrading source verification states.
+- Expand the pilot if needed to test a claim with an active scientific controversy and a genuinely minority position.
+- HLA PR #88 and PCS PR #9 remain Draft / Open / Unmerged. No merge authorization has been given. No HLA PR has yet been opened for the content-standard branch.
+
+### Next step
+Review the proposed controlled vocabulary and the two pilot cards; then refine the source-registry record fields and, after approval, decide whether to prepare the content-standard change as a dedicated HLA Draft PR.
