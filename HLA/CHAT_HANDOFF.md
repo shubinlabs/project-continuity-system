@@ -2251,3 +2251,9 @@ All checks are tied to HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f0
 - Mermaid validation [#50937299247](https://github.com/shubinlabs/human-life-architecture/actions/runs/50937299247) completed SUCCESS on exact HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f01`.
 - Together with B-04/B-05 static contracts #50937299118 and RT-02 package manifest #50937299405, all three observed HLA CI runs on this exact HEAD are SUCCESS.
 - PCS PR #8 was updated with the RT-07 packages 1–2 checkpoint; it remains Draft/Open/Unmerged.
+
+
+### CI execution-boundary note — Mermaid validation (2026-12-22)
+- The exact-head Mermaid validation run #50937299247 completed SUCCESS, but its job log/step summary shows that the existing workflow executed the step named **Install pinned Mermaid CLI** before rendering diagrams.
+- This is separate from Dockerfile frontend, APT and uv operations; no Dockerfile parser/build was invoked. However, the Mermaid tool-install step may fetch npm package artifacts. The run's step summary does not establish whether all dependencies were already cached, so package-fetch activity cannot be ruled out.
+- Record this as a bounded CI execution-boundary caveat, not as evidence of Dockerfile build or runtime readiness. Do not trigger further package-installing validation workflows until the package-download boundary is explicitly clarified.
