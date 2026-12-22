@@ -2329,3 +2329,8 @@ All checks are tied to HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f0
 - At the last observed step read-back, Checkout had completed, Set up Node.js was in progress, and Install pinned Mermaid CLI was still pending. Therefore no claim is made that the Mermaid CLI or npm packages were downloaded in this run; package-fetch activity remains possible if the workflow continues.
 - The available GitHub connection in this session exposes workflow reads but no workflow-cancel action. No further HLA commits or workflow triggers will be made. If strict prevention of the pending install is required, cancel run #50939014903 in the GitHub Actions UI.
 - The capture workflow itself remains successful and read-only. Static-contract CI #50939014960 and RT-02 package-manifest CI #50939014961 completed SUCCESS on HLA head 838c1436a7cb0d10944e4b879493db52f57edba5.
+
+
+### Mermaid workflow status correction — latest read-back (2026-12-22)
+- Mermaid run #50939014903 advanced beyond setup: Set up Node.js and Set up Python completed; **Install pinned Mermaid CLI is now IN_PROGRESS**. The possibility of npm package downloads is therefore immediate; whether any package bytes have already been fetched is not confirmed from the step summary.
+- This run was automatically triggered by the HLA PR documentation update, not by the read-only capture workflow. The available GitHub connection does not provide a workflow-cancel operation. Owner action is required to cancel run #50939014903 in GitHub Actions if the package-install boundary must be enforced.
