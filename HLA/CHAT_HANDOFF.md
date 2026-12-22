@@ -2549,3 +2549,317 @@ Resolve the static B-05 manifest-instance validation gap without introducing dow
 
 ### Next step
 Address the remaining secret-delivery and builder-evidence design questions using static/read-only work only. Keep frontend retrieval/parser invocation, package/image downloads, installation, build, provisioning, container startup and runtime operations blocked pending separate explicit authorization.
+
+
+## HLA WS-C RT-07 — secret delivery and builder evidence static specifications (2026-12-22)
+
+### Done
+- Owner accepted GitHub Actions Environment secrets as the target static provider for the two verified Debian archive signing-key files.
+- Added a dedicated BuildKit secret-delivery specification: protected Environment scope, separate Base64 transport values, exact byte-length/SHA-256/OpenPGP fingerprint preflight, temporary files outside checkout/context, BuildKit secret-only transfer, redacted evidence and cleanup.
+- Added a builder configuration/entitlements specification: same-job recapture, workflow/runner provenance, Docker client/Engine, Buildx, selected builder/driver/nodes, BuildKit/platforms, safely observable configuration and explicit `NOT_EXPOSED` semantics.
+- Updated the RT-07 register and Package 3 readiness review with the new contracts and current gate dispositions.
+- Read back all four HLA documents from the final feature branch.
+
+### Files
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_BUILDKIT_SECRET_DELIVERY_STATIC_SPEC_V1.md`.
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_BUILDER_CONFIGURATION_AND_ENTITLEMENTS_SPEC_V1.md`.
+- Updated `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md` to v1.1.0.
+- Updated `docs/data-model/p07-workstreams/WS_C_RT07_PACKAGE_3_PRE_BUILD_READINESS_REVIEW_V1.md` to v1.1.0.
+
+### HLA branch / PR / commits
+- Branch: `docs/p07-rt07-secrets-builder-static-spec-2026-12-22`.
+- HLA PR #90: https://github.com/shubinlabs/human-life-architecture/pull/90.
+- PR #90 is Draft/Open/Unmerged, stacked on PR #89 branch `fix/p07-b05-manifest-instance-validator-2026-12-22`.
+- Final HLA HEAD: `f74c0d60053e0cd0844b7803ab88130854332848`.
+- PR #89 and PR #86 remain Draft/Open/Unmerged; no merge and no `main` change.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks
+- Read-back confirmed both new specifications and both updated documents on HLA branch at HEAD `f74c0d60053e0cd0844b7803ab88130854332848`.
+- No workflow was executed for secret preflight or builder recapture. No builder configuration was inspected or changed.
+- No Environment or secret was provisioned; no secret value was accessed or transmitted.
+- No image/frontend/package download, installation, parser invocation, builder bootstrap, build, provisioning, container startup or runtime test was performed.
+- No runtime or package-installing validation is claimed for PR #90.
+
+### Decisions
+- GitHub Actions Environment secrets are the accepted target provider for static design only.
+- The future builder capture must happen in the same job/runner as any separately authorized build and before secret values are exposed.
+- For the Docker driver, unavailable effective BuildKit configuration/entitlement data must be marked `NOT_EXPOSED`, not inferred disabled; required unknowns fail closed.
+- Package 3 remains REVIEW COMPLETE — NOT READY; overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+
+### Open issues
+1. Environment creation and secret provisioning remain unperformed and require separate explicit authorization.
+2. Non-build secret preflight remains unperformed and requires separate explicit authorization.
+3. Same-job builder recapture/configuration/entitlement evidence remains open.
+4. Dockerfile frontend/parser validation remains NOT VERIFIED and requires separate authorization before retrieval/invocation.
+5. Runtime launch profile remains open; build receipt remains NOT CREATED.
+
+### Next step
+Obtain owner review of HLA PR #90 and, only after separate explicit authorization, decide whether to provision the protected Environment and run a non-build secret preflight. Keep all downloads, installations, parser/frontend invocation, builder bootstrap, build, provisioning and runtime operations blocked.
+
+
+### HLA PR #90 exact-head static CI result — 2026-12-22
+- Exact HLA HEAD: `f74c0d60053e0cd0844b7803ab88130854332848`.
+- P-07 B-04/B-05 static contracts run [#50948547630](https://github.com/shubinlabs/human-life-architecture/actions/runs/50948547630): SUCCESS.
+- Job steps all SUCCESS: checkout; synthetic APT solver tests; B-05 schema checks; static Dockerfile/context checks explicitly without parser/build; RT-07 register invariants; exact-commit manifest generation; manifest schema/cross-field validation; artifact upload.
+- No Dockerfile parser/frontend, package installation, image download or build was invoked by this workflow.
+- HLA PR #90 remains Draft/Open/Unmerged, 4 changed files, 269 additions / 3 deletions, stacked on PR #89. No merge or main update.
+- This CI success validates repository-side static contracts only; it does not validate secret provisioning/delivery, in-job builder recapture/configuration, frontend/parser behavior, runtime launch or build readiness.
+- PCS handoff read-back updated after recording this exact-head result.
+
+
+## HLA WS-C RT-07 — non-build secret preflight design (2026-12-22)
+
+### Done
+- Owner approved the architecture for a dedicated non-build secret preflight and its operational admission criteria.
+- Added a static specification for in-memory verification of the two GitHub Actions Environment Base64 values: strict/canonical Base64, exact decoded byte lengths, SHA-256 and OpenPGP v4 primary fingerprints.
+- Defined sanitized PASS / FAIL / NOT VERIFIED outcomes; no secret bytes or Base64 values are written to disk, logged, passed as arguments, uploaded, cached or emitted as artifacts.
+- Separated design approval, Environment authorization, secret provisioning authorization, preflight execution authorization and build authorization.
+- Clarified that this non-build preflight does not replace same-job builder recapture before secrets are exposed in any future separately authorized build job.
+
+### Files
+- Added \`docs/data-model/p07-workstreams/WS_C_RT07_NONBUILD_SECRET_PREFLIGHT_SPEC_V1.md\` v1.0.0.
+
+### HLA branch / PR / commits
+- Branch: \`docs/p07-rt07-nonbuild-secret-preflight-2026-12-22\`.
+- HLA PR #91: https://github.com/shubinlabs/human-life-architecture/pull/91.
+- PR #91 is Draft/Open/Unmerged, stacked on HLA PR #90 branch \`docs/p07-rt07-secrets-builder-static-spec-2026-12-22\`.
+- HLA HEAD: \`9ef5770e511694fcb860babc34f0e745bc38aa70\`.
+- PR #90, #89 and #86 remain Draft/Open/Unmerged; no merge and no \`main\` change.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks
+- New specification read back from HLA branch; exact blob SHA: \`09ef961343d8abf1248e0a9ce25670fbe35186f8\`.
+- PR #91 currently contains one new specification file (137 additions); no CI result is claimed for this head.
+- No GitHub Environment was created or changed. No secrets were provisioned, accessed or exposed. No workflow was enabled, dispatched or run.
+- No secret bytes were written to disk. No builder inspection, parser/frontend retrieval, downloads, installations, Docker/BuildKit operation, provisioning, build, container startup or runtime test occurred.
+
+### Decisions
+- Non-build preflight must be a dedicated workflow/job, separate from a future build workflow.
+- Verification is in-memory only using the runner's already available Python 3 standard library; no third-party actions, checkout, network, external commands or file writes.
+- Only sanitized status lines and run metadata are retained; no artifact or receipt is produced.
+- A PASS applies only to the exact preflight run and does not prove BuildKit delivery, builder identity, Dockerfile validity or build readiness.
+- Design approval is not authorization to create an Environment, provision secrets, run the workflow or build.
+
+### Open issues
+1. Static review and synthetic tests for the eventual verifier/workflow remain to be implemented.
+2. Environment creation/configuration and secret provisioning remain unperformed and require separate explicit authorization.
+3. Preflight execution requires separate explicit authorization for the exact Environment, repository/ref and workflow.
+4. Same-job builder recapture/configuration/entitlement evidence remains open.
+5. Dockerfile frontend/parser validation remains NOT VERIFIED; runtime launch profile remains open; build receipt remains NOT CREATED.
+
+### Next step
+Review HLA PR #91. Only after a separate explicit authorization may Environment creation, secret provisioning or preflight execution be considered. Keep build-related and runtime operations blocked.
+
+## HLA WS-C RT-07 — synthetic-tested non-build secret verifier (2026-12-22)
+
+### Done
+- Implemented a Python Standard Library-only verifier for the two RT-07 Base64 transport inputs.
+- Verification is in-memory: strict/canonical Base64, exact decoded byte length, SHA-256, ASCII-armored OpenPGP parsing, CRC-24 validation when present, packet-boundary checks, exactly one v4 primary public-key packet, and the pinned primary fingerprint.
+- Parser is intentionally narrow and fail-closed: unsupported/partial/indeterminate packet encodings, unknown packet tags, malformed MPI material, truncated packets and multiple primary keys are rejected.
+- Added 20 synthetic positive/negative unit-test cases. Fixtures generate disposable synthetic RSA v4 key packets; no real Debian key bytes or GitHub Environment secrets are read or embedded.
+- Extended the existing P-07 static-contract workflow path filters, added the synthetic test file to unittest discovery, and added an AST-based standard-library/no-I/O boundary guard for the verifier.
+
+### Files
+- Added `scripts/p07/verify_rt07_secret_preflight.py`.
+- Added `tests/p07/test_verify_rt07_secret_preflight.py`.
+- Updated `.github/workflows/p07-b04-b05-static.yml`.
+
+### HLA branch / PR / commits
+- Branch: `fix/p07-rt07-secret-preflight-verifier-2026-12-22`.
+- HLA PR #92: https://github.com/shubinlabs/human-life-architecture/pull/92.
+- PR #92 is Draft/Open/Unmerged, stacked on HLA PR #91 branch `docs/p07-rt07-nonbuild-secret-preflight-2026-12-22`.
+- Exact HLA HEAD: `fcb43f4fdb040c1a4659a31e08ecc9b1721e995e`.
+- Compare against PR #91 base: 11 commits ahead / 0 behind; 3 changed files (2 added, 1 modified).
+- PR #91, #90, #89 and #86 remain Draft/Open/Unmerged; no merge and no `main` change.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks
+- HLA source and test files read back from the exact feature branch. Final verifier blob SHA: `f3960c1bdd621948ccb240e2f8d3e6adf7ea7e46`; final test blob SHA: `c4aba61043502ee66f36e958f0ce8c6990c588fa`.
+- Static-contract workflow was extended to run all `tests/p07/test_*.py` tests and enforce the verifier's import/no-I/O boundary.
+- Exact-head P-07 B-04/B-05 static contracts run [#50952000316](https://github.com/shubinlabs/human-life-architecture/actions/runs/50952000316): SUCCESS on `fcb43f4fdb040c1a4659a31e08ecc9b1721e995e`. All 39 tests passed (6 APT, 13 B-05 manifest, 20 RT-07 verifier); AST import/no-I/O guard, schemas, static Dockerfile/context checks without parser/build, RT-07 invariants, manifest generation/validation and artifact upload passed. All job steps completed successfully.
+- No workflow was manually dispatched.
+- No GitHub Environment was created or changed. No secrets were provisioned, accessed or exposed. No non-build preflight workflow was created, enabled, dispatched or executed.
+- No real key bytes were used in tests. No secret bytes were written to disk.
+- No image/frontend/package downloads, installations, parser/frontend retrieval, builder bootstrap/configuration inspection, Docker/BuildKit operation, provisioning, build, container startup or runtime test occurred.
+
+### Decisions
+- Synthetic tests and static verifier checks are repository-side evidence only; they do not validate the actual Environment or secret values.
+- The verifier does not grant operational admission, Environment creation, secret provisioning, preflight execution or build authorization.
+- Package 3 remains REVIEW COMPLETE — NOT READY; HLA remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+
+### Open issues
+1. The narrow OpenPGP parser has not been tested against the two actual pinned key files; actual-key validation belongs only to a separately authorized non-build preflight.
+2. Environment creation/configuration and secret provisioning remain unperformed and require separate explicit authorization.
+3. Preflight execution requires separate explicit authorization for the exact Environment, repository/ref and workflow.
+4. Same-job builder recapture/configuration/entitlement evidence remains open; frontend/parser validation and runtime launch profile remain open; build receipt remains NOT CREATED.
+
+### Next step
+Review HLA PR #92 as a static implementation package. The synthetic verifier is validated at repository CI scope only; actual-key/Environment preflight remains a separate future operation requiring explicit Environment, provisioning and execution authorizations. Do not create Environment, access secrets, execute preflight, download/install, provision, build or run containers.
+
+## HLA PR #92 — owner review (2026-12-22)
+
+### Review result
+- Reviewed exact HLA HEAD `fcb43f4fdb040c1a4659a31e08ecc9b1721e995e`, comparing verifier, OpenPGP parser, tests and static workflow with the accepted RT-07 non-build preflight specification in PR #91.
+- GitHub owner review submitted as COMMENT (review ID `6451986874`); three inline comments recorded. The connector/GitHub API does not permit REQUEST_CHANGES on the repository owner's own PR, so the review is a COMMENT with an explicit "changes required before acceptance" disposition.
+- Review URL: https://github.com/shubinlabs/human-life-architecture/pull/92#pullrequestreview-6451986874
+- PR #92 remains Draft/Open/Unmerged at the reviewed HEAD. No code changes were made as part of this review.
+
+### Findings
+1. **Blocking fail-closed defect:** `verify_environment(environ, expected_inputs)` accepts caller-defined expected pins and does not enforce the exact two required input names. An empty expected-input mapping returns `passed=True` because `all([])` is true; a one-item mapping can also return PASS. This violates the immutable two-key contract and no-partial-PASS rules in preflight spec §§3, 5.7 and 7. Production verification must be fixed to the two immutable `EXPECTED_INPUTS`; synthetic injection should move to a private test helper; empty/subset pairs must fail closed.
+2. **Missing pair-level negative tests:** the current 20 synthetic cases include a successful pair and individual value failures, but do not test missing either pair member, one pass/one fail, empty expected inputs or a one-item expected set.
+3. **AST no-I/O guard is incomplete:** it allows the `os` module while blacklisting only a small list of calls; e.g. `os.open`, `os.write`, `os.execv`, `os.fork` and `os.spawn*` are not rejected. Restrict permitted `os` usage to `os.environ` or implement a positive AST allowlist; add negative guard fixtures. Remove unused `sys` if not needed.
+
+### Positive observations
+- Strict/canonical Base64, exact byte length, SHA-256, optional CRC-24, v4 fingerprint framing and definite packet length bounds are implemented correctly on static inspection.
+- The parser requires one primary v4 key packet first, checks primary/subkey public-key packet structure for supported algorithms, and rejects unsupported tags/algorithms and partial/indeterminate lengths.
+- Diagnostics currently use fixed labels/categories and do not print supplied values.
+- Exact-head static CI #50952000316 passed 39 tests, including 20 synthetic verifier tests. This remains repository-side synthetic evidence only.
+
+### Parser and scope limitations
+- Synthetic fixtures exercise generated RSA v4 packet shapes, not the two real pinned Debian public-key files. Parser compatibility with those exact bytes remains unproven until a separately authorized non-build preflight.
+- Signature, user-ID, trust and user-attribute packet bodies receive only shallow non-empty checks. This is a narrow fingerprint extractor, not a complete OpenPGP certificate validator; keep that limitation explicit.
+- No Environment creation/configuration, secret provisioning/access, preflight workflow creation/dispatch/execution, downloads, installations, provisioning, Docker/BuildKit operation, build, container startup or runtime tests occurred. No merge or `main` change. Revision-007 remains FROZEN / UNCHANGED.
+
+### Next step
+Address findings 1–3 on the existing HLA feature branch, add pair-level and AST-guard negative tests, rerun exact-head static CI, read back the final files, and request a fresh owner review. Do not perform operational preflight or any build-related action.
+
+
+## HLA PR #92 — correction follow-up and exact-head validation (2026-12-22)
+
+### Done
+- Corrected the verifier API: public `verify_environment(environ=None)` no longer accepts caller-defined expected pins; production verification uses the immutable `EXPECTED_INPUTS` mapping.
+- Moved synthetic pin injection to private `_verify_environment_with_expected_inputs`; it requires the exact two mandatory input names and returns both statuses as `NOT VERIFIED` with overall FAIL for empty or partial expected-input mappings.
+- Added pair-level negative cases: missing archive value, missing security value, one valid plus one invalid, empty expected mapping, one-entry expected mapping, and public API signature protection.
+- Replaced the blacklist AST check with a positive import/symbol allowlist. The verifier may reference `os.environ` only; filesystem/process attributes, aliases, dynamic lookup/introspection, wildcard imports and unlisted imported symbols are rejected.
+- Added AST guard fixtures for the permitted environment access and prohibited filesystem/process/network/dynamic-import patterns.
+
+### Files
+- Updated `scripts/p07/verify_rt07_secret_preflight.py`.
+- Updated `tests/p07/test_verify_rt07_secret_preflight.py`.
+- Added `scripts/p07/check_rt07_verifier_boundary.py`.
+- Added `tests/p07/test_rt07_verifier_boundary.py`.
+- Updated `.github/workflows/p07-b04-b05-static.yml` to run the boundary checker and include both test files in the static-contract workflow path filter.
+
+### HLA branch / PR / commits
+- Existing feature branch retained: `fix/p07-rt07-secret-preflight-verifier-2026-12-22`.
+- HLA PR #92: https://github.com/shubinlabs/human-life-architecture/pull/92 — Draft/Open/Unmerged.
+- Final HLA HEAD: `7397f97995c06d8009798b38e846cb3003975b80`.
+- Correction commits: `6712b988a3f44af88b8be6191bb7fbb4a6b7949c`, `c03710f9326856b29f18c29b63b1810e4d2335c9`, `6ccc81f1fe801ca90a467d5219c293a1f7caa9f4`, `7397f97995c06d8009798b38e846cb3003975b80`.
+- Compare against PR #91 base: 15 commits ahead / 0 behind; 5 changed files.
+
+### Checks
+- Final exact-head P-07 B-04/B-05 static contracts run [#50958065287](https://github.com/shubinlabs/human-life-architecture/actions/runs/50958065287): SUCCESS on `7397f97995c06d8009798b38e846cb3003975b80`.
+- All 56 discovered tests passed: 6 APT solver-guard, 13 B-05 manifest-validator, 26 RT-07 verifier and 11 AST boundary tests.
+- AST positive-allowlist guard, B-05 schema checks, static Dockerfile/context checks (without parser/build), RT-07 register invariants, exact-commit manifest generation/validation and metadata artifact upload all passed.
+- All workflow steps completed successfully. This is repository-side static/synthetic evidence only; it does not validate the actual pinned Debian key files, GitHub Environment, secret values or operational preflight.
+
+### Decisions
+- Findings 1–3 from owner review #6451986874 are addressed in code and covered by the final exact-head CI.
+- The OpenPGP implementation remains a narrow fingerprint extractor, not a complete OpenPGP certificate validator. Actual pinned-key compatibility remains unproven until a separately authorized non-build preflight.
+- No Environment creation/configuration, secret provisioning/access, preflight workflow creation/dispatch/execution, downloads, installations, provisioning, Docker/BuildKit operation, image build, container startup or runtime test occurred.
+- No merge or `main` change. Revision-007 remains FROZEN / UNCHANGED. Package 3 remains REVIEW COMPLETE — NOT READY; HLA remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+
+### Open issues
+1. Actual pinned Debian key parser compatibility remains unverified until separately authorized non-build preflight.
+3. Environment creation/configuration, secret provisioning and preflight execution remain separate actions requiring explicit authorization.
+4. Same-job builder recapture/configuration/entitlement evidence, Dockerfile frontend/parser validation, runtime launch profile and build receipt remain open.
+
+### Next step
+Repeat owner review #6452261057 is complete on the final exact HEAD. Keep PR #92 Draft/Open/Unmerged; any Environment, secret, preflight or build-related operation requires separate explicit authorization.
+
+
+## HLA PR #92 — repeat owner review completed (2026-12-22)
+
+### Review result
+- Repeat owner review submitted as COMMENT, review ID `6452261057`, bound to exact HLA HEAD `7397f97995c06d8009798b38e846cb3003975b80`.
+- Review disposition: all three findings from initial owner review #6451986874 are resolved for the static implementation scope.
+- Review URL: https://github.com/shubinlabs/human-life-architecture/pull/92#pullrequestreview-6452261057.
+- Finding 1 resolved: immutable `EXPECTED_INPUTS`, public production verifier accepts no caller pins, private synthetic seam enforces exact required pair and fails closed on empty/subset mappings.
+- Finding 2 resolved: pair-level negative tests cover missing archive, missing security, one valid/one invalid, empty expected set, one-entry expected set and public API signature.
+- Finding 3 resolved: positive import/symbol AST allowlist, only `os.environ`, no aliases or dynamic access/introspection, and negative AST fixtures.
+- Exact-head CI run #50958065287 SUCCESS; 56 tests passed at the reviewed HEAD.
+- PR #92 remains Draft/Open/Unmerged. No merge or `main` change.
+
+### Remaining limitations
+- Parser remains a narrow OpenPGP fingerprint extractor, not a complete certificate validator. Compatibility with the actual pinned Debian key files remains unproven pending a separately authorized non-build preflight.
+- Static owner-review acceptance does not authorize Environment creation/configuration, secret provisioning/access, preflight workflow creation/dispatch/execution, downloads/installations, provisioning, Docker/BuildKit operations, image build, container startup or runtime tests.
+- Revision-007 remains FROZEN / UNCHANGED. Package 3 remains REVIEW COMPLETE — NOT READY; HLA remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+
+### Next step
+Treat PR #92 as owner-reviewed for static implementation scope only. Keep HLA PR #92 and PCS PR #10 Draft/Open/Unmerged. Any Environment, secret, preflight or build-related operation requires its own explicit authorization.
+
+
+## HLA PR #93 — RT-07 non-build preflight operational admission review (2026-12-22)
+
+### Done
+- Reviewed live HLA PR #90, #91 and #92, PCS PR #10, the non-build preflight specification, companion BuildKit secret-delivery specification, RT-07 register, Package 3 readiness review, Dockerfile, B-05 manifest generator, RT-02 APT guard, verifier tests and workflow directory at HLA PR #92 HEAD `7397f97995c06d8009798b38e846cb3003975b80`.
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_NONBUILD_PREFLIGHT_ADMISSION_REVIEW_V1.md` as HLA PR #93.
+- Cross-checked the two secret names, byte lengths, SHA-256 values, primary fingerprints, BuildKit IDs and mount targets across the static specifications, manifest generator, APT guard and Dockerfile. This confirms repository-side pin consistency only; it does not establish Environment state or actual secret values.
+- Reviewed all 26 synthetic RT-07 verifier tests. They cover canonical/malformed Base64, lengths, hashes, armor/checksum, primary packet count, unsupported tags/lengths, malformed MPI, fingerprint mismatch and pair-level fail-closed behavior.
+- Confirmed the workflow directory at PR #92 HEAD has no dedicated non-build secret-preflight workflow. The existing P-07 B-04/B-05 static CI is not a substitute; it checks out code and uploads a metadata artifact, contrary to the non-build preflight design's no-checkout/no-artifact boundary.
+
+### HLA branch / PR / commit
+- HLA PR #93: https://github.com/shubinlabs/human-life-architecture/pull/93 — Draft/Open/Unmerged, stacked on PR #92.
+- Branch: `docs/p07-rt07-nonbuild-preflight-admission-review-2026-12-22`.
+- Exact HLA HEAD: `50c4ddb90568eb2357fde0683b5ed100396d6209`.
+- Admission review file blob: `fb779b2dabd80443e163afcff54356a68d98bef3`.
+- Static P-07 workflow path filter includes the new admission review document. Exact-head static CI [run #50958966365](https://github.com/shubinlabs/human-life-architecture/actions/runs/50958966365) completed SUCCESS on `50c4ddb90568eb2357fde0683b5ed100396d6209`; all steps passed, including the 56-test unit suite, AST boundary, schema, static Dockerfile/context, RT-07 register and B-05 manifest checks. This is repository-side static CI only; it checked out source and uploaded the metadata manifest, and is not the non-build secret preflight. No manual dispatch was attempted. The admission document was read back from the exact HLA HEAD.
+
+### Findings / decisions still required
+1. **Environment consumer conflict:** PR #91 says the dedicated non-build preflight job references the protected Environment; PR #90 says only the future build job may reference it. Recommended owner decision: one protected Environment as source of truth, with exactly two allowed consumers (dedicated preflight job and future separately authorized build job), plus a static workflow allowlist guard.
+2. **No-checkout source integration:** PR #91 prohibits checkout and third-party actions, while the tested verifier is a repository module. Recommended approach: embed the standard-library verifier in the single secret-consuming workflow step and statically test that embedded source byte-for-byte against the tested module.
+3. **Manual dispatch / default branch:** GitHub requires a `workflow_dispatch` workflow to exist on the repository's default branch. Thus a feature-branch-only workflow cannot be manually dispatched until a separate explicit merge to the default branch. Do not use a feature-branch push trigger that could auto-run and expose Environment values. References: GitHub manual run docs https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow and event docs https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows.
+4. No Environment name/policy has been decided; no Environment was queried or created; no secret inventory/value was accessed or provisioned; no workflow was created or run; no operational authorization exists.
+
+### Gate disposition
+- Design and companion specification: PASS — DOCUMENTARY.
+- Immutable pin consistency: PASS — REPOSITORY CROSS-CHECK.
+- Synthetic parser/fail-closed coverage: PASS — SYNTHETIC ONLY; real pinned key compatibility remains unverified.
+- Dedicated preflight workflow and static workflow review: NOT MET.
+- Tested verifier/no-checkout source synchronization: NOT SPECIFIED.
+- Environment consumer model/name/configuration: NOT DECIDED / NOT VERIFIED.
+- Secret provisioning, exact workflow/ref and exact preflight execution: NOT AUTHORIZED.
+- Build authorization: NOT AUTHORIZED.
+- Final disposition: **DESIGN ACCEPTED; OPERATIONAL ADMISSION NOT READY; EXECUTION NOT AUTHORIZED; BUILD NOT AUTHORIZED.**
+
+### Scope boundaries preserved
+No Environment or secret APIs were queried. No Environment was created/configured. No secret name inventory or secret value was accessed, provisioned, read, transmitted or exposed. No preflight workflow was created, enabled, dispatched or executed. No Docker/Buildx/BuildKit/builder operation, frontend/parser retrieval, download, installation, provisioning, build, container startup or runtime test. No HLA/PCS PR merged; no `main` change; Revision-007 remains FROZEN / UNCHANGED.
+
+### Next step
+Obtain owner decisions on the two design conflicts (Environment consumer model and no-checkout verifier source synchronization). Only then prepare a dedicated static workflow proposal on a feature branch; do not run it. Environment creation, secret provisioning, default-branch merge, one exact preflight execution and any build operation remain separate approvals.
+
+
+## HLA RT-07 — owner-approved Environment policy and non-build workflow proposal (2026-12-22)
+
+### Done
+- Owner approved the single-Environment model with exactly two permitted consumers; `rt07-build-secrets` is the proposed canonical name only and has not been separately confirmed (the dedicated non-build preflight job and the separately authorized future build job); and embedding the complete tested verifier in the single secret-consuming Python heredoc with byte-for-byte static synchronization to `scripts/p07/verify_rt07_secret_preflight.py`.
+- Amended HLA PR #90 secret-delivery specification to replace the former build-job-only consumer rule with the exact two-consumer allowlist. It also states that the future build job must complete same-job read-only builder identity/configuration capture before exposing secrets.
+- Amended HLA PR #91 non-build preflight specification to match the same Environment name/consumer policy, require `workflow_dispatch` only, default-false `owner_approved` input and default-branch ref gate, embed the exact verifier source and require a byte-for-byte source sync guard.
+- Updated HLA PR #92 branch ancestry to include the amended PR #90/#91 specifications; updated PR #93 admission review to record the owner's accepted design decisions and remaining independent operational gates.
+- Created dedicated workflow proposal `.github/workflows/p07-rt07-secret-preflight.yml` in HLA PR #96. It is feature-branch only, manual-dispatch-only, has a default-false owner approval input and default-branch gate, no checkout or third-party actions, empty token permissions, one job/one step, job-level protected Environment reference and secret values mapped only into that one verification step. The tested verifier source is embedded verbatim.
+- Added `scripts/p07/check_rt07_preflight_workflow.py` and `tests/p07/test_rt07_preflight_workflow.py`. Guard/tests verify embedded verifier byte identity, workflow_dispatch-only trigger, default-false input, main-ref condition, one secret-consuming step, no third-party actions/checkout/artifact/cache/output/build/network/package operations, and that only the preflight workflow plus future build workflow path may reference `rt07-build-secrets`. Unrelated GitHub Pages Environment `github-pages` is not treated as an RT-07 secret consumer.
+- Extended `.github/workflows/p07-b04-b05-static.yml` path filters and static checks to include the new workflow guard and tests.
+
+### HLA branches / PRs / commits
+- HLA PR #90: Draft/Open/Unmerged; head `3ab118b5f70e6efa5aa511bdf203551389722991`.
+- HLA PR #91: Draft/Open/Unmerged; head `2bfcee5d8d78aec80b71cbdd9b6888a06f15b2ba`.
+- HLA PR #92: Draft/Open/Unmerged; head `92917c0a626bed4ea1a2c67cad2b9fe07f71e55a`.
+- HLA PR #93: Draft/Open/Unmerged; head `89b444ced0e465da09d9277d5ef8df4127b33264`.
+- HLA PR #96: https://github.com/shubinlabs/human-life-architecture/pull/96 — Draft/Open/Unmerged; branch `feat/p07-rt07-preflight-workflow-guard-final-2026-12-22`; exact HEAD `1156cb0cc5d4a7b57e2e9f0ef21cc0e0a6ae4b0e`; based on PR #93 branch. Compare: 6 commits ahead / 0 behind, four changed files.
+- Superseded validation PRs #94 and #95 were closed; PR #96 is the current workflow proposal/validation PR.
+- PR #96 exact-head static CI [run #50960508283](https://github.com/shubinlabs/human-life-architecture/actions/runs/50960508283): SUCCESS on exact HEAD `1156cb0cc5d4a7b57e2e9f0ef21cc0e0a6ae4b0e`. All 13 workflow steps completed successfully. 66 unit tests passed, including the new workflow/source-sync/Environment allowlist tests; AST guard, workflow guard, schema checks, static Dockerfile/context checks, RT-07 register checks and B-05 manifest generation/validation passed.
+- Earlier PR #94/#95 validation attempts exposed (1) one extra heredoc separator newline in the extractor and (2) an overly broad Environment scanner that treated GitHub Pages as a secret consumer. Both were corrected; final PR #96 exact-head CI is green.
+
+### Current gate status
+- Owner design decisions A (two-consumer Environment model) and B (embedded verifier + byte-for-byte static guard) are APPROVED.
+- Repository-side workflow proposal and static checks: PASS at exact-head CI level.
+- Workflow is still feature-branch-only. It is not on the default branch and has not been dispatched/executed.
+- Proposed Environment name is `rt07-build-secrets`; Environment has not been queried, created or configured. Exact allowed refs/protection/reviewer settings remain to be specified before creation.
+- No secret inventory or secret values accessed/provisioned/read/transmitted/exposed.
+- No preflight workflow dispatch/run; no Docker/Buildx/BuildKit/builder operation, frontend/parser retrieval, downloads/installations, provisioning, image build, container startup or runtime tests.
+- No HLA/PCS PR merged; no `main` change; Revision-007 remains FROZEN / UNCHANGED.
+- **Disposition: DESIGN DECISIONS APPROVED; WORKFLOW PROPOSAL STATIC CI PASS; OPERATIONAL ADMISSION NOT READY; ENVIRONMENT/SECRET PROVISIONING NOT AUTHORIZED; PREFLIGHT EXECUTION NOT AUTHORIZED; BUILD NOT AUTHORIZED.**
+
+### Next step
+Conduct owner review of HLA PR #96's exact workflow commit and static security boundary. After that, prepare the exact Environment allowed-ref/protection configuration as a separate review artifact. Environment creation, secret provisioning, default-branch merge, one exact preflight execution and every build-related operation require separate explicit authorizations.
