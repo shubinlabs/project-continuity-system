@@ -2147,3 +2147,50 @@ Recheck exact-head CI #50933370092 and #50933370125. Continue B-04 only in stati
 - B-04/B-05 static-contract workflow #50933370092 completed SUCCESS on the same exact HEAD.
 - Package-manifest workflow #50933370064 also completed SUCCESS on that exact HEAD.
 - PCS handoff read-back below supersedes the earlier in-progress Mermaid status.
+
+
+## HLA WS-C RT-07 — B-04 static implementation completion (2026-12-22)
+
+### Done
+- Revalidated HLA PR #86: Draft / Open / Unmerged; HLA main remains unchanged.
+- B-04 is now CLOSED at static implementation level. Added:
+  - `Dockerfile`: two-stage ARM64 Python dependency runtime; pinned base child digest; immutable Dockerfile frontend index digest `sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e`; pinned uv 0.10.0 archive/sidecar; locked wheel-only environment sync; one final-stage signed-snapshot APT transaction with same-layer cleanup.
+  - `Dockerfile.dockerignore`: default-deny allow-list.
+  - `scripts/p07/assert_rt02_apt_plan.py`: standard-library guard for exact source/manifest/key hashes and the exact ten-package APT simulation result.
+  - `tests/p07/test_assert_rt02_apt_plan.py`: six synthetic simulation tests.
+  - `scripts/p07/generate_wsc_build_context_manifest.py`: deterministic exact-commit B-05 context manifest generator.
+- Candidate-command blocker resolved by defining this as a shared dependency runtime, not a service image: Python interpreter ENTRYPOINT, no baked CMD; candidate-specific module args remain in the candidate launch profile.
+- Secret custody contract defined: external source files only, never committed or copied; ephemeral read-only BuildKit mounts with SHA-256 preflight.
+- B-05 schema extended to bind manifest producer identity and the exact immutable frontend digest.
+- Canonical runtime recipe updated to v0.1.7; B-03 source-implementation cross-reference v1.0.1; RT-07 evidence updated to v0.2.6.
+
+### Files / commit
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Draft / Open / Unmerged.
+- Exact HLA HEAD: `09ad8a2e49f03d90d7b50ac5d6663123bcf64c38`.
+- Base main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- B-04 spec v0.2.0; B-05 contract v1.0.1; canonical recipe v0.1.7; RT-07 evidence v0.2.6.
+
+### Checks / generated pre-build artifact
+- B-04/B-05 static-contract CI [#50936345596](https://github.com/shubinlabs/human-life-architecture/actions/runs/50936345596): SUCCESS on exact HEAD `09ad8a2e49f03d90d7b50ac5d6663123bcf64c38`.
+  - Six synthetic APT plan unit tests: PASS.
+  - B-05 schema JSON parse/invariant checks: PASS.
+  - Dockerfile/context static invariant checks: PASS (no Dockerfile parser or frontend invoked).
+  - Exact-commit B-05 manifest generated and uploaded.
+- B-05 manifest artifact [17495273327](https://github.com/shubinlabs/human-life-architecture/actions/runs/50936345596/artifacts/17495273327), artifact SHA-256 `b5947290766668da343eacf297b8ff1839a09a01773e5ae1e4f7975e80be9bf3`.
+- Manifest exact-byte SHA-256: `6eb17589a26415c08155b54b80b2f48211a4e4775f31be512de1345b645cffd9`; bound source commit `09ad8a2e49f03d90d7b50ac5d6663123bcf64c38`; eight allow-listed file records.
+- Package-manifest CI [#50936345563](https://github.com/shubinlabs/human-life-architecture/actions/runs/50936345563): SUCCESS on exact HEAD.
+- Mermaid validation [#50936345578](https://github.com/shubinlabs/human-life-architecture/actions/runs/50936345578): IN_PROGRESS at this checkpoint; update after final completion.
+- Static workflow creates only a JSON manifest/checksum artifact; it does not build or download any image/package/frontend.
+
+### Decisions / boundaries
+- B-01/B-02/B-03: CLOSED at static specification level.
+- B-04: CLOSED at static implementation level only.
+- B-05: CLOSED at schema/policy level; exact-commit manifest artifact generated. No build receipt exists.
+- Overall build readiness remains NOT BUILD-READY / BUILD NOT AUTHORIZED: external Debian key files are not presented; builder/BuildKit/Buildx identity is not recorded; Dockerfile parser/frontend validation is not run.
+- No image pull/layer download, Dockerfile frontend pull, package-index/archive download, uv installer download, APT/uv execution, package installation, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark.
+- CI success does not authorize any prohibited operation. Revision-007 remains FROZEN / UNCHANGED.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge authorization given.
+
+### Next step
+Recheck exact-head Mermaid CI. Keep build/provisioning blocked until a separate explicit owner authorization. External key material and builder identity must be established before any future build request.
