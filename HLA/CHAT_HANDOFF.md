@@ -2334,3 +2334,28 @@ All checks are tied to HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f0
 ### Mermaid workflow status correction — latest read-back (2026-12-22)
 - Mermaid run #50939014903 advanced beyond setup: Set up Node.js and Set up Python completed; **Install pinned Mermaid CLI is now IN_PROGRESS**. The possibility of npm package downloads is therefore immediate; whether any package bytes have already been fetched is not confirmed from the step summary.
 - This run was automatically triggered by the HLA PR documentation update, not by the read-only capture workflow. The available GitHub connection does not provide a workflow-cancel operation. Owner action is required to cancel run #50939014903 in GitHub Actions if the package-install boundary must be enforced.
+
+
+## HLA WS-C RT-07 — Package 2 owner acceptance (2026-12-22)
+
+### Done
+- Owner explicitly accepted Package 2 — the captured GitHub Actions ARM64 runner/builder identity profile.
+- Acceptance evidence: read-only capture run [#50938910229](https://github.com/shubinlabs/human-life-architecture/actions/runs/50938910229), capture commit `dde1bc11bf767da5167f798c206fa80d9585b44b`, redacted record SHA-256 `c2cbe5c1a8e10e74f76c74e3039aa567c1258c0fe4306b14c4b91c3da339e5a5`.
+- Recorded the explicit owner acceptance as a comment on HLA PR #86; no HLA branch commit or workflow trigger was created for this acceptance.
+
+### Decisions / boundaries
+- Package 2: OWNER-ACCEPTED. The accepted evidence is one ephemeral GitHub-hosted `ubuntu-24.04-arm` runner instance with Docker driver and Engine-integrated BuildKit. Any future separately authorized build job must recapture and compare its own in-job builder identity.
+- Package 1 remains OPEN until both exact Debian public key files pass the pinned SHA-256 and primary-fingerprint checks.
+- Package 3 Pre-Build Readiness Review remains NOT STARTED; it must wait for Package 1 closure and formal Package 2 closure in the canonical register.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED. Acceptance does not authorize frontend/image/package downloads, parser validation, installation, image build, provisioning, container startup, endpoint/runtime tests, candidate load or benchmarks.
+- Revision-007 remains FROZEN / UNCHANGED.
+- HLA PR #86 remains Draft/Open/Unmerged; no merge or main update authorized.
+
+### Files / commits / checks
+- HLA PR #86 acceptance comment posted; PR branch and HEAD were not changed by this action.
+- PCS branch: `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`.
+- PCS handoff updated and read-back verification required.
+- No CI run was triggered by the acceptance comment or PCS handoff update.
+
+### Next step
+Synchronize the HLA RT-07 external-input/builder register to reflect owner acceptance without triggering the Mermaid npm-install workflow; keep Package 1 and all build/runtime operations blocked.
