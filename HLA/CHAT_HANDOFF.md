@@ -1531,3 +1531,56 @@ Review the proposed controlled vocabulary and the two pilot cards; then refine t
 - Continue the reader-usability check on all four pilot cards: P11-C01, P12-U02, P12-U03 and P12-U04.
 - Complete the source audits for P11-C01 and P12-U02, including exact passage/edition locators.
 - Continue to hold any article, bibliography, author-registry and production source-registry changes pending separate approval.
+
+
+## HLA checkpoint — four-card source audit and reader walkthrough (2026-12-22)
+
+### Work completed
+- Added a second linked research base on HLA branch `editorial/article-content-standard-draft-v0.1`:
+  - `docs/editorial-research/HUMAN_NATURE_RESEARCH_BASE_P11_C01_P12_U02_V0.1.md`.
+- Expanded `docs/editorial-research/CLAIM_CARD_PILOT_1_1_1_2_V0.1.md` with verified source details, links to both research bases and an editorial reader walkthrough for all four pilot claims.
+- Read back the two research bases and the updated pilot from the HLA feature branch.
+
+### Source audit — P11-C01
+- Verified Kant's *Groundwork* locators Ak 4:429 and 4:434–435: humanity as an end and never merely as a means; distinction between price and dignity.
+- Identified the Cambridge 2011 German-English edition metadata: Mary Gregor translation revised by Jens Timmermann. The Stanford-hosted PDF used for reading lacks its title page, so its exact identity with that edition is not asserted; the Cambridge edition and Akademie locators are used for citation.
+- Checked the Spring 2025 Stanford Encyclopedia of Philosophy archive entry “Kant’s Moral Philosophy”, §§ 6 and 11. Section 11 surfaces the philosophical problem of grounding universal dignity for people with severe cognitive disabilities.
+- Checked the UN Universal Declaration of Human Rights preamble and Articles 1–2.
+- P11-C01 retains: “Обосновано с ограничениями”; “Неприменимо” for research consensus; “Неприменимо” for independent empirical confirmation. The normative, philosophical and legal roles are kept distinct.
+
+### Source audit — P12-U02
+- Read the full Hublin et al. (2017) Jebel Irhoud article and online Methods. The layer contains remains of at least five individuals and is dated to 315 ± 34 kyr; the paper describes a mosaic of early *Homo sapiens* traits and a pan-African evolutionary process.
+- Checked the 2018 Author Correction, *Nature* 558, E6, DOI 10.1038/s41586-018-0166-3. It corrects PCA-axis labels, Qafzeh numbering and related sample values; the authors state that the inferences are unchanged.
+- Read the full Green et al. (2010) Neandertal-genome paper. It screened 21 bones, selected three bones from three individuals, sequenced more than 4 billion nucleotides, and compared the data with five present-day human genomes. The paper reports evidence of Neandertal gene flow into ancestors of non-African populations and discusses alternative models and limitations.
+- Confirmed NCBI Taxonomy ID 9606 and Smithsonian Human Origins synthesis pages. NCBI is treated as taxonomic reference; Smithsonian as secondary synthesis, not as additional primary data.
+- P12-U02 retains: “Хорошо обосновано”; “Устойчивый консенсус” for the narrow core of taxonomy and evolutionary history; “Есть” for independent confirmation from distinct paleontological and genomic lines. Open details about exact ancestry, dates, geography and population structure remain outside that consensus label.
+
+### Reader walkthrough — all four pilot claims
+- Completed an editorial desk review of P11-C01, P12-U02, P12-U03 and P12-U04. This is not a user study and does not test an implemented interface.
+- P11-C01: readers need a brief explanation why consensus and independent confirmation are “Неприменимо” for a normative claim.
+- P12-U02: explicitly name the consensus domain (human taxonomy and evolutionary biology) and distinguish the settled evolutionary core from open phylogenetic details.
+- P12-U03: explain that “Активная дискуссия” describes the broader language-cognition field while “Частично” describes independent confirmation of selected effects.
+- P12-U04: explain why strong determinism may be judged poorly supported while the distribution of specialist positions remains unestablished; “Не обнаружено” is limited to the bounded independent-confirmation search.
+- The proposed concise card display is three rows (parameter → value → one-sentence claim-specific rationale), glossary-based tooltips for parameter and value on hover/focus/touch, and a separate “Открыть исследовательскую базу” link.
+- Actual hover/focus/touch behavior remains untested because no card UI has been implemented.
+
+### HLA commits
+- Language/thought research base: `c59bbd967eb62f8a261b3540d3500458a5ae2a9d`.
+- First language/thought pilot update: `6e0029237fdd080ea49a63a42c67f435ccf94f70`.
+- Human dignity/evolution research base: `3bc9bd324a1dc501eb05a574e82864acfbda16fa`.
+- Pilot source-detail update: `9536f646fbe8cc4e58872cc3711e9cc47e4e4977`.
+- Four-card reader walkthrough: `f4fbd9ff7d07f2babc904a8b206b7312464adfa1`.
+- HLA content-standard branch head after this iteration: `f4fbd9ff7d07f2babc904a8b206b7312464adfa1`.
+
+### Checks and boundaries
+- Read-back confirms all four claim IDs, both linked research bases, the corrected P12-U04 value “Состояние согласия не установлено”, verified Kant/Cambridge metadata, the Hublin correction and full-text status for Green et al.
+- The reader walkthrough is explicitly marked as editorial desk review; actual UI interaction remains untested.
+- No published article text, production bibliography, author registry, real source-registry records, source-registry schema, application code or deployment was changed.
+- HLA PR #87 and #88 remain Draft/Open/Unmerged. PCS PR #9 remains Draft/Open/Unmerged. No merge was performed and no new PR was opened.
+
+### Remaining work
+- Broaden the literature review for P12-U03/P12-U04, especially additional domains, critical studies and replications; do not assign a prevalence label to the strong deterministic position without suitable evidence.
+- Complete any remaining exact source locators and additional normative arguments for P11-C01.
+- Expand P12-U02 only if the claim is broadened to particular ancestry, migration or population-structure models.
+- Run a real interface usability test for hover, keyboard focus and touch once the claim-card UI exists.
+- Only after the pilot is sufficiently complete, consider whether the content-standard draft is ready for a dedicated HLA Draft PR. Do not merge without separate explicit authorization.
