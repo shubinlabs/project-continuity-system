@@ -2193,7 +2193,7 @@ Recheck exact-head CI #50933370092 and #50933370125. Continue B-04 only in stati
 - HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge authorization given.
 
 ### Next step
-Recheck exact-head Mermaid CI. Keep build/provisioning blocked until a separate explicit owner authorization. External key material and builder identity must be established before any future build request.
+No additional static B-04 blocker remains. Keep build/provisioning blocked until a separate explicit owner authorization. External key material and builder identity must be established before any future build request.
 
 
 ### Exact-head CI final correction — 2026-12-22
