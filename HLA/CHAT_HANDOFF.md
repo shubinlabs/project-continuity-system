@@ -2194,3 +2194,12 @@ Recheck exact-head CI #50933370092 and #50933370125. Continue B-04 only in stati
 
 ### Next step
 Recheck exact-head Mermaid CI. Keep build/provisioning blocked until a separate explicit owner authorization. External key material and builder identity must be established before any future build request.
+
+
+### Exact-head CI final correction — 2026-12-22
+All three HLA CI runs completed SUCCESS on exact HLA HEAD `09ad8a2e49f03d90d7b50ac5d6663123bcf64c38`:
+- package manifest #50936345563;
+- B-04/B-05 static contracts #50936345596;
+- Mermaid validation #50936345578.
+
+The B-04/B-05 run uploaded artifact 17495273327. The generated manifest SHA-256 is `6eb17589a26415c08155b54b80b2f48211a4e4775f31be512de1345b645cffd9`; artifact ZIP SHA-256 is `b5947290766668da343eacf297b8ff1839a09a01773e5ae1e4f7975e80be9bf3`. The earlier in-progress Mermaid status is superseded. These are static checks/artifacts only, not Dockerfile parser validation or build evidence.
