@@ -1308,3 +1308,43 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 
 ### Next step
 Develop the content standard for HLA research articles, covering research question and scope, section architecture, claims and argumentation, evidence and source quality, uncertainty and limitations, interdisciplinary integration, and editorial quality control. Keep it concise and compatible with the approved presentation standard.
+
+
+## HLA editorial work — content standard draft and pilot (2026-12-22)
+
+### Done
+- Reviewed the current article 1.1 editorial draft v0.3 and published article 1.2 v0.5.0 on HLA main, plus the preliminary research dossiers and inter-article matrix on their research branch.
+- Created a working draft of the universal HLA article content/research-quality standard, preserving flexible composition rather than prescribing a fixed outline.
+- Covered the seven agreed requirements: research problem/question/scope; section logic and composition; claims and argumentation; sources and bibliography; evidence and claim traceability; interdisciplinary work/alternatives/limitations; publication-readiness criteria.
+- Added a pilot review of articles 1.1 and 1.2 against the draft standard. The pilot is preliminary and does not constitute a full source audit.
+
+### Files
+- HLA: `docs/editorial-research/ARTICLE_CONTENT_STANDARD_DRAFT_V0.1.md` — draft v0.1.0, not approved.
+- HLA: `docs/editorial-research/ARTICLE_CONTENT_STANDARD_PILOT_REVIEW_1_1_1_2_V0.1.md` — preliminary pilot assessment.
+- HLA branch: `editorial/article-content-standard-draft-v0.1`.
+- HLA standard commit: `8e384e06c388be7c7b2c8f0b94c3379f24d4f13e`.
+- HLA pilot commit: `01c00ae17f72023844b3863704703512c3e89121`.
+
+### Checks
+- Both documents were read back from the feature branch after creation.
+- Verified all seven requirements are present, the no-fixed-outline rule is explicit, and the claim-check schema includes type, basis, status and limitation.
+- Pilot confirms different article forms can satisfy common quality requirements without identical section structures.
+- Documentation-only. Article texts, published v0.5.0, author registry, bibliography, source code and deployment were not changed.
+- No HLA PR has been opened for this draft yet; it is being held for editorial review before PR creation.
+
+### Decisions / current position
+- The seven-part content-standard framework is the agreed development basis.
+- The content standard remains a working draft, not an approved normative standard.
+- Material claims should have a clear research status and suitable support; an explicit claim register is used when scale/complexity warrants it, not mandated for every article.
+- Evidence criteria must fit the research type: empirical, theoretical, historical, interpretive, philosophical or normative.
+- Article 1.1: conceptually oriented, with further work needed on synthesis and traceability of key claims.
+- Article 1.2: has explicit claim blocks (type/status/basis/limitation); future review should deepen method comparison and integration, without changing published status.
+- The pilot did not verify every source/page and does not authorize editing either article.
+
+### Open issues
+- Editorial review and refinement of content standard v0.1.0.
+- Select a bounded set of key claims from each article and perform a deeper traceability test: claim → type → source/basis → status → limitation.
+- Only after review/owner acceptance, prepare a dedicated HLA PR for the content standard.
+
+### Next step
+Review the draft standard and pilot findings; then refine the criteria and run the bounded claim-traceability test before proposing v1.0.0 for approval.
