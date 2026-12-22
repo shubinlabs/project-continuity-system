@@ -2237,3 +2237,11 @@ The B-04/B-05 run uploaded artifact 17495273327. The generated manifest SHA-256 
 
 ### Next step
 Obtain the two exact external key files through an approved secret channel and make the actual intended builder available for read-only identity capture. If either is unavailable, retain the corresponding package as OPEN. Only after both packages close, perform the combined Pre-Build Readiness Review (package 3); that review still does not authorize build or provisioning.
+
+
+### Exact-head CI update — RT-07 packages 1–2 (2026-12-22)
+All checks are tied to HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f01`:
+- B-04/B-05 static contracts [#50937299118](https://github.com/shubinlabs/human-life-architecture/actions/runs/50937299118): SUCCESS. New external-input/builder-register invariants passed; synthetic APT tests, B-05 schema invariants, static Dockerfile/context checks, exact-commit manifest generation and upload all passed.
+- RT-02 package manifest [#50937299405](https://github.com/shubinlabs/human-life-architecture/actions/runs/50937299405): SUCCESS.
+- Mermaid validation [#50937299247](https://github.com/shubinlabs/human-life-architecture/actions/runs/50937299247): IN_PROGRESS at this read; final conclusion must be added after completion.
+- These checks do not pull or parse the Dockerfile frontend and do not build an image. Package 1 and package 2 remain OPEN because the exact external key bytes and actual intended builder identity are still missing.
