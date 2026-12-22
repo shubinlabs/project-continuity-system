@@ -2723,3 +2723,48 @@ Review HLA PR #92 as a static implementation package. The synthetic verifier is 
 
 ### Next step
 Address findings 1–3 on the existing HLA feature branch, add pair-level and AST-guard negative tests, rerun exact-head static CI, read back the final files, and request a fresh owner review. Do not perform operational preflight or any build-related action.
+
+
+## HLA PR #92 — correction follow-up and exact-head validation (2026-12-22)
+
+### Done
+- Corrected the verifier API: public `verify_environment(environ=None)` no longer accepts caller-defined expected pins; production verification uses the immutable `EXPECTED_INPUTS` mapping.
+- Moved synthetic pin injection to private `_verify_environment_with_expected_inputs`; it requires the exact two mandatory input names and returns both statuses as `NOT VERIFIED` with overall FAIL for empty or partial expected-input mappings.
+- Added pair-level negative cases: missing archive value, missing security value, one valid plus one invalid, empty expected mapping, one-entry expected mapping, and public API signature protection.
+- Replaced the blacklist AST check with a positive import/symbol allowlist. The verifier may reference `os.environ` only; filesystem/process attributes, aliases, dynamic lookup/introspection, wildcard imports and unlisted imported symbols are rejected.
+- Added AST guard fixtures for the permitted environment access and prohibited filesystem/process/network/dynamic-import patterns.
+
+### Files
+- Updated `scripts/p07/verify_rt07_secret_preflight.py`.
+- Updated `tests/p07/test_verify_rt07_secret_preflight.py`.
+- Added `scripts/p07/check_rt07_verifier_boundary.py`.
+- Added `tests/p07/test_rt07_verifier_boundary.py`.
+- Updated `.github/workflows/p07-b04-b05-static.yml` to run the boundary checker and include both test files in the static-contract workflow path filter.
+
+### HLA branch / PR / commits
+- Existing feature branch retained: `fix/p07-rt07-secret-preflight-verifier-2026-12-22`.
+- HLA PR #92: https://github.com/shubinlabs/human-life-architecture/pull/92 — Draft/Open/Unmerged.
+- Final HLA HEAD: `7397f97995c06d8009798b38e846cb3003975b80`.
+- Correction commits: `6712b988a3f44af88b8be6191bb7fbb4a6b7949c`, `c03710f9326856b29f18c29b63b1810e4d2335c9`, `6ccc81f1fe801ca90a467d5219c293a1f7caa9f4`, `7397f97995c06d8009798b38e846cb3003975b80`.
+- Compare against PR #91 base: 14 commits ahead / 0 behind; 5 changed files.
+
+### Checks
+- Final exact-head P-07 B-04/B-05 static contracts run [#50958065287](https://github.com/shubinlabs/human-life-architecture/actions/runs/50958065287): SUCCESS on `7397f97995c06d8009798b38e846cb3003975b80`.
+- All 56 discovered tests passed: 6 APT solver-guard, 13 B-05 manifest-validator, 26 RT-07 verifier and 11 AST boundary tests.
+- AST positive-allowlist guard, B-05 schema checks, static Dockerfile/context checks (without parser/build), RT-07 register invariants, exact-commit manifest generation/validation and metadata artifact upload all passed.
+- All workflow steps completed successfully. This is repository-side static/synthetic evidence only; it does not validate the actual pinned Debian key files, GitHub Environment, secret values or operational preflight.
+
+### Decisions
+- Findings 1–3 from owner review #6451986874 are addressed in code and covered by the final exact-head CI.
+- The OpenPGP implementation remains a narrow fingerprint extractor, not a complete OpenPGP certificate validator. Actual pinned-key compatibility remains unproven until a separately authorized non-build preflight.
+- No Environment creation/configuration, secret provisioning/access, preflight workflow creation/dispatch/execution, downloads, installations, provisioning, Docker/BuildKit operation, image build, container startup or runtime test occurred.
+- No merge or `main` change. Revision-007 remains FROZEN / UNCHANGED. Package 3 remains REVIEW COMPLETE — NOT READY; HLA remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+
+### Open issues
+1. Repeat owner review of PR #92 at final HEAD `7397f97995c06d8009798b38e846cb3003975b80`; record its disposition.
+2. Actual pinned Debian key parser compatibility remains unverified until separately authorized non-build preflight.
+3. Environment creation/configuration, secret provisioning and preflight execution remain separate actions requiring explicit authorization.
+4. Same-job builder recapture/configuration/entitlement evidence, Dockerfile frontend/parser validation, runtime launch profile and build receipt remain open.
+
+### Next step
+Complete the repeat owner review on the final exact HEAD and read back the HLA/PCS evidence. Keep PR #92 Draft/Open/Unmerged and do not perform operational preflight or build-related actions.
