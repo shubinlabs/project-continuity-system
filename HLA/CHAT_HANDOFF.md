@@ -2495,3 +2495,57 @@ Resolve the HLA Mermaid workflow's automatic npm-install trigger before synchron
 
 ### Next step
 Resolve the static B-05 manifest-instance validation gap without introducing downloads or installations; keep secret delivery, parser/frontend validation, build, provisioning and runtime actions blocked pending separate explicit authorization.
+
+
+## HLA WS-C RT-07 — B-05 manifest validator remediation (2026-12-22)
+
+### Done
+- Implemented a fail-closed B-05 build-context manifest validator using Python Standard Library only.
+- Validator applies every keyword used by the committed manifest schema and rejects unsupported schema keywords/formats rather than silently ignoring them.
+- Added cross-field constraints for canonical repository, ARM64 platform, approved base image/index/child digest, Dockerfile/frontend pins, exact sorted context allow-list, Dockerfile/ignore hash bindings, external artifact pins, Debian secret IDs/mounts/hashes/fingerprints, context policy and producer identity.
+- Added optional strict checkout verification: exact manifest commit == HEAD, clean worktree, generator digest, input file byte sizes/SHA-256 and Git blob SHA values.
+- Added 13 synthetic positive/negative validator tests; they run with the existing APT tests in the standard unittest discovery.
+- Integrated validator in P-07 B-04/B-05 static CI after manifest generation and before artifact upload.
+- Updated B-05 spec, B-04 static review, Package 3 readiness report, canonical runtime recipe and RT-07 register. Updated HLA PR #89 description.
+
+### Files
+- Added `scripts/p07/validate_wsc_build_context_manifest.py`.
+- Added `tests/p07/test_validate_wsc_build_context_manifest.py`.
+- Updated `.github/workflows/p07-b04-b05-static.yml`.
+- Updated:
+  - `docs/data-model/p07-workstreams/WS_C_B05_BUILD_CONTEXT_AND_RECEIPT_SCHEMA_V1.md`
+  - `docs/data-model/p07-workstreams/WS_C_B04_EXECUTABLE_RECIPE_STATIC_SPEC_V1.md`
+  - `docs/data-model/p07-workstreams/WS_C_RT07_PACKAGE_3_PRE_BUILD_READINESS_REVIEW_V1.md`
+  - `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`
+  - `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+
+### HLA branch / PR / commits
+- Branch: `fix/p07-b05-manifest-instance-validator-2026-12-22`.
+- HLA PR #89: https://github.com/shubinlabs/human-life-architecture/pull/89.
+- PR #89 is Draft/Open/Unmerged and intentionally stacked on PR #86's feature branch `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`, so its diff is limited to the B-05 remediation.
+- Final HLA HEAD: `9234186df2a150ccc9502ee83f14bd0627d2a14a`.
+- PR #86 remains Draft/Open/Unmerged against main at base `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- No merge; no change to main. Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks
+- Final exact-head static contracts [run #50944567907](https://github.com/shubinlabs/human-life-architecture/actions/runs/50944567907): SUCCESS. All 19 tests passed; schema checks, static Dockerfile/context checks, RT-07 register invariants, exact-commit manifest generation, schema-instance validation, cross-field semantics, clean-checkout/HEAD/generator/input-byte/Git-blob binding and artifact upload passed.
+- Final exact-head RT-02 package manifest [run #50944567895](https://github.com/shubinlabs/human-life-architecture/actions/runs/50944567895): SUCCESS.
+- Manifest artifact ID `17498994608`; artifact ZIP digest `sha256:6fd7c358626ccf57accea7a744fcaca666dddc2f86379afb4319c54a4880c03f`. Artifact not downloaded or inspected.
+- Validator, tests, workflow, RT-07 register, B-04/B-05 docs, review report and canonical recipe read back from final HLA HEAD.
+
+### Decisions
+- B-05 manifest-instance validation gap: CLOSED at static metadata/schema level.
+- B-05: PASS — STATIC MANIFEST VALIDATION. Build receipt remains uncreated.
+- Package 3 overall remains REVIEW COMPLETE — NOT READY.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+- No downloads, package installations, Dockerfile parser/frontend invocation, image build, provisioning, container startup or runtime tests occurred.
+- No PR merges; no main changes; Revision-007 FROZEN / UNCHANGED.
+
+### Open issues
+1. Secure ephemeral BuildKit secret delivery for both verified Debian keys is not provisioned/demonstrated.
+2. Actual future build job must recapture/compare builder identity and record relevant BuildKit configuration/entitlements.
+3. Dockerfile frontend/parser validation remains NOT VERIFIED and requires separate explicit authorization before frontend retrieval/invocation.
+4. Runtime hardening controls and candidate-specific command/module arguments require a separate launch profile and runtime verification.
+
+### Next step
+Address the remaining secret-delivery and builder-evidence design questions using static/read-only work only. Keep frontend retrieval/parser invocation, package/image downloads, installation, build, provisioning, container startup and runtime operations blocked pending separate explicit authorization.
