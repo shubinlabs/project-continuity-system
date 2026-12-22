@@ -1275,3 +1275,52 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 - R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 - Physical topology and numeric CPU/memory/storage/network/time/spend ceilings remain unresolved.
 - Next: define the remaining candidate environment envelope (runner/container topology, system-library parity, numeric resource/time/spend ceilings) as explicit owner-decision items. Do not pull images, provision, start engines, load candidate data or launch a benchmark without separate owner approval.
+
+
+## 2026-12-22 — RT-07 PR #89 merged into canonical HLA main
+
+### Done
+- PR #89, `fix(p07): validate B-05 manifest instances fail-closed`, was changed from Draft to Ready for review after explicit owner authorization.
+- Rechecked the PR immediately before merge: Open, Ready for review, base `main` at `c64768d2790eb02ba5a2a6acd20e23c1f35f1fab`, head `9234186df2a150ccc9502ee83f14bd0627d2a14a`, mergeable=true.
+- Rechecked both exact-head GitHub Actions runs; both were terminal SUCCESS.
+- Merged PR #89 using a merge commit. GitHub returned `merged=true`; post-merge read-back confirmed PR Closed/Merged and canonical HLA `main` points to the same merge commit.
+- Verified merge ancestry: first parent is the prior main commit; second parent is the exact PR #89 head.
+
+### Files
+PR #89 integrated 8 files:
+- `.github/workflows/p07-b04-b05-static.yml`
+- `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- `docs/data-model/p07-workstreams/WS_C_B04_EXECUTABLE_RECIPE_STATIC_SPEC_V1.md`
+- `docs/data-model/p07-workstreams/WS_C_B05_BUILD_CONTEXT_AND_RECEIPT_SCHEMA_V1.md`
+- `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`
+- `docs/data-model/p07-workstreams/WS_C_RT07_PACKAGE_3_PRE_BUILD_READINESS_REVIEW_V1.md`
+- `scripts/p07/validate_wsc_build_context_manifest.py`
+- `tests/p07/test_validate_wsc_build_context_manifest.py`
+
+### Commits
+- Prior HLA main / first parent: `c64768d2790eb02ba5a2a6acd20e23c1f35f1fab`.
+- PR #89 head / second parent: `9234186df2a150ccc9502ee83f14bd0627d2a14a`.
+- Merge commit and verified HLA main HEAD: `818bf943581aa9e1ab782e10762a4b7010c53436`.
+- PR: https://github.com/shubinlabs/human-life-architecture/pull/89
+- Merge commit: https://github.com/shubinlabs/human-life-architecture/commit/818bf943581aa9e1ab782e10762a4b7010c53436
+
+### Checks
+- P-07 RT-02 package manifest, run [50944567895](https://github.com/shubinlabs/human-life-architecture/actions/runs/50944567895): completed SUCCESS on exact PR head `9234186df2a150ccc9502ee83f14bd0627d2a14a`.
+- P-07 B-04/B-05 static contracts, run [50944567907](https://github.com/shubinlabs/human-life-architecture/actions/runs/50944567907): completed SUCCESS on the same exact PR head; 19 unit tests and static schema/cross-field/clean-checkout validations passed.
+- Post-merge GitHub read-back: PR #89 Closed/Merged; merge SHA equals canonical `main` HEAD; merge commit has the expected two parents and verified signature.
+- No new workflow was dispatched as part of the merge or PCS update.
+
+### Decisions and boundaries
+- Owner explicitly authorized merge commit for PR #89; merge was executed with expected-head guard set to `9234186df2a150ccc9502ee83f14bd0627d2a14a`.
+- PR #90 and all other HLA PRs were not modified. No automatic continuation to PR #90.
+- This merge closes the B-05 manifest-instance validation gap at the static metadata level only. Package 3 remains REVIEW COMPLETE — NOT READY; HLA RT-07 remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+- Revision-007 remains FROZEN / UNCHANGED.
+- No image/frontend/package downloads, installations, image builds, provisioning, container startup, runtime tests or benchmarks were performed or authorized.
+
+### Open issues
+- Package 3 remains NOT READY; remaining RT-07 prerequisites and separate authorizations remain outstanding.
+- No claim is made that build/runtime readiness or campaign readiness has been achieved.
+- PR #90 remains outside this completed action and its state was not changed or advanced.
+
+### Next step
+- Separately inspect and reconcile PR #90 against the new canonical `main` only when the owner authorizes that next stage. Preserve the no-build/no-runtime boundary and require its own exact-head checks and explicit merge authorization.
