@@ -2879,15 +2879,22 @@ Conduct owner review of HLA PR #96's exact workflow commit and static security b
 ### Static validation integration
 - Added `tests/p07/test_rt07_environment_protection_spec.py` to assert name status, exactly-two-consumer intent, main-only selected-branch policy, single-owner reviewer boundary and safe activation ordering.
 - Extended `.github/workflows/p07-b04-b05-static.yml` path filters so the document and test trigger existing P-07 static CI.
-- HLA PR #97 current exact head `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`; prior static CI run #50961229011 on the preceding head failed in one over-specific test assertion. The assertion was corrected and read back; current-head CI is not verified, so no pass is claimed.
+- HLA PR #97 current exact head `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`; exact-head static CI run #50961329285 completed SUCCESS. All 13 displayed job steps succeeded, including the new Environment protection boundary check.
 - No Environment was queried, created or configured; no secret inventory/value was accessed or provisioned; no workflow/preflight was dispatched or executed; no build-related operation, merge or `main` change occurred. Revision-007 remains FROZEN / UNCHANGED.
 
 ### Next step
-The current PR #97 head has not received a verified CI result. Keep PR #97 Draft/Open/Unmerged; do not claim CI PASS. A separate owner decision is needed to confirm the literal Environment name and accept the static policy document. Environment creation/configuration, secret provisioning, merge, preflight execution and build operations remain separately unauthorized.
+PR #97 exact-head static CI #50961329285 completed SUCCESS. Keep PR #97 Draft/Open/Unmerged until a separate owner merge decision. A separate owner decision is needed to confirm the literal Environment name and accept the static policy document. Environment creation/configuration, secret provisioning, merge, preflight execution and build operations remain separately unauthorized.
 
 ### Verification correction — HLA PR #97 (2026-12-22)
 - HLA PR #97 was updated after the first static CI run. Current branch HEAD: `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`; compare against PR #96 base remains 4 commits ahead / 0 behind, with the same three changed files.
 - First exact-head CI run #50961229011 ran on prior head `1376dafa1ad2a48915727a67786d96879e55134e` and failed only in the new document assertion `test_creation_precedes_merge_and_dispatch`. The other 71 tests passed; subsequent workflow steps were skipped due to fail-fast sequencing.
-- Corrected the assertion text to match the actual document wording and read back the corrected test file. The current exact head has not yet received a new CI result; do not mark CI PASS. The policy document and test were read back from the current feature branch.
+- Corrected the assertion text to match the actual document wording and read back the corrected test file. A new exact-head static CI run #50961329285 then completed SUCCESS. All 13 displayed job steps passed. The policy document and test were read back from the current feature branch.
 - No additional workflow/preflight was dispatched. No Environment or secret operation, merge, `main` change or build-related operation occurred.
+
+### Owner-authorized exact-head static CI verification (2026-12-22)
+- Owner explicitly authorized a repeat of static CI only for HLA PR #97 HEAD `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`, prohibiting preflight, Environment/secret access, merge, `main` changes and build-related operations.
+- GitHub reported workflow run [#50961329285](https://github.com/shubinlabs/human-life-architecture/actions/runs/50961329285), workflow `P-07 B-04/B-05 static contracts`, event `pull_request`, exact head as requested, status `completed`, conclusion `success`.
+- Job `static-contracts` completed successfully. All 13 displayed steps succeeded, including synthetic P-07 verifier tests, RT-07 no-checkout preflight workflow and Environment boundary checks, B-05 schema checks, static Dockerfile/context-policy checks (no parser/build), register/manifest validation and metadata-only manifest artifact upload. This is static CI only; no RT-07 preflight workflow was dispatched or executed.
+- PCS `HLA/CHAT_HANDOFF.md` updated with the exact run and authorization boundary; final read-back required.
+- No Environment was queried, created or configured. No secret inventory or values were accessed, provisioned, read, transmitted or exposed. No Docker/Buildx/BuildKit/builder operation, download, installation, provisioning, image build, container startup or runtime test occurred. No merge or `main` change occurred. Revision-007 remains FROZEN / UNCHANGED.
 
