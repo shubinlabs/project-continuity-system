@@ -2018,6 +2018,6 @@ Present the verified PR review to the owner. Any merge must be separately author
 ### Decisions / open issues / next step
 - B-01 static specification is complete; Dockerfile implementation and runtime verification remain deferred.
 - B-02, B-03, B-04 and B-05 remain OPEN; runtime recipe remains NOT BUILD-READY.
-- The next permitted task is a separate B-01 completeness review; only after that review is accepted may B-02 static specification begin.
+- Separate B-01 completeness review completed after the HLA document read-back: PASS. All required paths, same-digest transfer semantics, runtime environment, interpreter entrypoint and ownership boundaries are present and consistent; no unresolved B-01 specification gap was found. B-02 static specification may now begin as the next work item, without implementing or executing installation.
 - No image layers, package archives, package installation, image build, provisioning or runtime action is authorized. Each such action requires separate explicit owner authorization. CI success and B-01 closure do not grant it.
 - HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
