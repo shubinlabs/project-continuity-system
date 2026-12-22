@@ -1483,10 +1483,10 @@ Review the proposed controlled vocabulary and the two pilot cards; then refine t
 - Content-standard update: `942771006a80ae891b439ec929805dc5405951b0`.
 
 ### Checks and boundaries
-- All changed HLA documents were read back after edits; JSON syntax and schema consistency must be confirmed in the final verification pass.
+- All changed HLA documents were read back after edits. Both JSON Schemas parse as JSON and declare Draft 2020-12; the source-record schema does not require `work_id`, and the property is optional when present. Pilot read-back confirms all four claim IDs (P11-C01, P12-U02, P12-U03, P12-U04) and source IDs PILOT-SRC-10 through PILOT-SRC-12 are present. The glossary uses the approved reader-facing label and no longer contains the former term.
 - No HLA PR was opened for the content-standard branch. HLA PR #88 and PCS PR #9 remain Draft/Open/Unmerged; no merge was performed or authorized.
 - Documentation-only. No article text, production bibliography, author registry, database schema/DDL, application code or deployment was changed.
 
 ### Next step
-- Finish read-back and machine validation of the optional `work_id` schema and pilot source references.
-- Then decide whether the content-standard draft is ready for a dedicated HLA Draft PR. Do not merge without separate explicit authorization.
+- Continue the bounded primary-source and exact-locator audit for the pilot, especially the new linguistic-relativity cards; do not promote preliminary assessments to final without that verification.
+- After the source audit, review whether the content-standard draft is ready for a dedicated HLA Draft PR. Do not merge without separate explicit authorization.
