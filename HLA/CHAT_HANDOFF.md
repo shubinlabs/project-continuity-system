@@ -2021,3 +2021,48 @@ Present the verified PR review to the owner. Any merge must be separately author
 - Separate B-01 completeness review completed after the HLA document read-back: PASS. All required paths, same-digest transfer semantics, runtime environment, interpreter entrypoint and ownership boundaries are present and consistent; no unresolved B-01 specification gap was found. B-02 static specification may now begin as the next work item, without implementing or executing installation.
 - No image layers, package archives, package installation, image build, provisioning or runtime action is authorized. Each such action requires separate explicit owner authorization. CI success and B-01 closure do not grant it.
 - HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
+
+
+## HLA RT-07 B-02 locked wheel-only installation specification — 2026-12-22
+
+### Done
+- B-02 was specified and closed at the static-specification level only.
+- New authoritative specification: `docs/data-model/p07-workstreams/WS_C_B02_LOCKED_WHEEL_INSTALL_STATIC_SPEC_V1.md`, v1.0.0.
+- Canonical runtime recipe updated to v0.1.4; RT-07 evidence package updated to v0.2.3.
+- Exact intended builder-stage command (NOT executed):
+  ```sh
+  UV_PROJECT_ENVIRONMENT=/opt/venv \
+  uv sync \
+    --locked \
+    --no-install-project \
+    --no-build \
+    --no-cache \
+    --python /usr/local/bin/python3.13
+  ```
+- The command pins environment and interpreter to B-01; `--locked` prevents lock refresh; `--no-install-project` excludes the virtual root project; `--no-build` enforces wheel-only behavior; `--no-cache` prevents persistent cache reuse.
+- Static inspection of `uv.lock` at blob `1b63a253ddbbc5ada48d243705252faf46bc22ab`: 16 package records (15 third-party registry dependencies + one virtual root), 67 wheel artifact records, all wheel records have SHA-256, and all 15 third-party packages have at least one Linux ARM64 / CPython 3.13-compatible wheel.
+- Native ARM64 wheels are present for charset-normalizer 3.5.3 (CPython 3.13), grpcio 1.86.1 (CPython 3.13), and protobuf 7.37.1 (CPython 3.10 abi3); the remaining 12 dependencies have compatible universal wheels.
+- Prior ARM64 dependency audit used uv 0.10.0 / Python 3.13.18 and successfully executed the core command `uv sync --locked --no-install-project --no-build`. This is command-level evidence only, not validation of the exact final invocation or pinned base.
+
+### Files / commits
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; current head `e4502598445d83fdc5a9e7d1bd88c45127eb2735`; base main `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- New B-02 spec: `WS_C_B02_LOCKED_WHEEL_INSTALL_STATIC_SPEC_V1.md`.
+- Updated canonical recipe: `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` v0.1.4.
+- Updated RT-07 evidence: `WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` v0.2.3.
+- PR #86 description updated; B-01/B-02 are marked closed at static-specification level only.
+
+### Checks / B-02 completeness review
+- Read back the B-02 spec, canonical recipe and RT-07 evidence package from the HLA feature branch.
+- Confirmed exact command, venv/interpreter binding, locked behavior, wheel-only/no-build behavior, no-cache rule, default hash verification and fail-closed cases are documented consistently.
+- Re-inspected all 15 third-party lock records: each has a compatible ARM64/Python 3.13 wheel; all 67 wheel records have SHA-256 values; no package archive was downloaded.
+- Confirmed B-03, B-04 and B-05 remain OPEN; runtime recipe remains NOT BUILD-READY.
+- Package-manifest workflow #50931637015 was queued and Mermaid validation #50931637745 pending on exact HLA head `e4502598445d83fdc5a9e7d1bd88c45127eb2735`; recheck before claiming completion.
+- This task did not download image layers or package archives, install packages, build an image, provision, start containers/engines, run endpoint tests or benchmarks.
+
+### Decisions / open issues / next step
+- B-01 and B-02 are CLOSED at static-specification level only; implementation and runtime verification remain unperformed.
+- B-03, B-04 and B-05 remain OPEN. Build-readiness remains NOT BUILD-READY.
+- Next permitted specification task is B-03 (same-layer APT cleanup and final-stage exclusion contract), followed by B-04 and B-05; no executable Dockerfile/build script is being created in this phase.
+- No image layers, package archives, package installation, image build, provisioning or runtime action is authorized. Each such action requires separate explicit owner authorization. CI success does not grant it.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
