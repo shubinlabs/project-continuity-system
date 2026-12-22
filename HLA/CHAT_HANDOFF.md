@@ -2846,9 +2846,9 @@ Obtain owner decisions on the two design conflicts (Environment consumer model a
 - HLA PR #91: Draft/Open/Unmerged; head `2bfcee5d8d78aec80b71cbdd9b6888a06f15b2ba`.
 - HLA PR #92: Draft/Open/Unmerged; head `92917c0a626bed4ea1a2c67cad2b9fe07f71e55a`.
 - HLA PR #93: Draft/Open/Unmerged; head `89b444ced0e465da09d9277d5ef8df4127b33264`.
-- HLA PR #96: https://github.com/shubinlabs/human-life-architecture/pull/96 — Draft/Open/Unmerged; branch `feat/p07-rt07-preflight-workflow-guard-final-2026-12-22`; exact HEAD `0755378d23d70c3b663cfb62ef6e6638a299ef20`; based on PR #93 branch. Compare: 5 commits ahead / 0 behind, five changed files.
+- HLA PR #96: https://github.com/shubinlabs/human-life-architecture/pull/96 — Draft/Open/Unmerged; branch `feat/p07-rt07-preflight-workflow-guard-final-2026-12-22`; exact HEAD `1156cb0cc5d4a7b57e2e9f0ef21cc0e0a6ae4b0e`; based on PR #93 branch. Compare: 5 commits ahead / 0 behind, five changed files.
 - Superseded validation PRs #94 and #95 were closed; PR #96 is the current workflow proposal/validation PR.
-- PR #96 exact-head static CI [run #50960084370](https://github.com/shubinlabs/human-life-architecture/actions/runs/50960084370): SUCCESS on exact HEAD `0755378d23d70c3b663cfb62ef6e6638a299ef20`. All 13 workflow steps completed successfully. 66 unit tests passed, including the new workflow/source-sync/Environment allowlist tests; AST guard, workflow guard, schema checks, static Dockerfile/context checks, RT-07 register checks and B-05 manifest generation/validation passed.
+- PR #96 exact-head static CI [run #50960508283](https://github.com/shubinlabs/human-life-architecture/actions/runs/50960508283): SUCCESS on exact HEAD `1156cb0cc5d4a7b57e2e9f0ef21cc0e0a6ae4b0e`. All 13 workflow steps completed successfully. 66 unit tests passed, including the new workflow/source-sync/Environment allowlist tests; AST guard, workflow guard, schema checks, static Dockerfile/context checks, RT-07 register checks and B-05 manifest generation/validation passed.
 - Earlier PR #94/#95 validation attempts exposed (1) one extra heredoc separator newline in the extractor and (2) an overly broad Environment scanner that treated GitHub Pages as a secret consumer. Both were corrected; final PR #96 exact-head CI is green.
 
 ### Current gate status
