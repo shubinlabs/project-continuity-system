@@ -2442,3 +2442,56 @@ Resolve the HLA Mermaid workflow's automatic npm-install trigger before synchron
 - HLA Mermaid validation [#50942416397](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942416397): SUCCESS. Detector job passed; render/install job was SKIPPED. No Mermaid CLI installation occurred on this exact head.
 - Exact-head CI confirms the Mermaid guard, register status synchronization and static contract assertions. It does not authorize image/frontend/package downloads, installation, parser/build, provisioning, container startup, runtime tests or benchmarks.
 - HLA PR #86 remains Open / Draft / Unmerged; HLA main remains unchanged. Package 1 and Package 2 are CLOSED in the canonical register; Package 3 remains NOT STARTED. Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+
+
+## HLA WS-C RT-07 — Package 3 Pre-Build Readiness Review (2026-12-22)
+
+### Done
+- Owner explicitly authorized starting Package 3 — Pre-Build Readiness Review.
+- Completed a static/read-only review of HLA PR #86 at pre-review HEAD `2b56b38dbdbc4b5fa1d380e17ea3a3e12cc2c508`.
+- Review outcome: **PACKAGE 3 REVIEW COMPLETE — NOT READY**. Overall remains **NOT BUILD-READY / BUILD NOT AUTHORIZED**.
+- Reconciled stale Package 2 acceptance wording and Package 3 status in the canonical RT-07 register. The current register has no remaining NOT STARTED / PENDING OWNER ACCEPTANCE wording.
+- Updated the B-04 static review and canonical runtime recipe with the current readiness disposition.
+- Updated the static CI invariant to assert the completed Package 3 review state.
+- Updated HLA PR #86 description with the review outcome and final exact-head validation.
+
+### Files
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_PACKAGE_3_PRE_BUILD_READINESS_REVIEW_V1.md`.
+- Updated `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`.
+- Updated `docs/data-model/p07-workstreams/WS_C_B04_EXECUTABLE_RECIPE_STATIC_SPEC_V1.md`.
+- Updated `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`.
+- Updated `.github/workflows/p07-b04-b05-static.yml` to enforce the current Package 3 disposition.
+
+### HLA branch / PR / commits
+- Branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86.
+- Final HLA HEAD: `baee01a87e2484ca2bf5f97acf48bd9bbfdd1ad6`.
+- HLA base/main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`; no main update.
+- Review-related commits include `0bd805d294f03faf1b557564c16c5d7dbe763550`, `4be9512444cc333e554504c369d40ce48fccbfc9`, `bf8855803ffd535d267c70fe9e850d7983846e9b`, `1c94f05a15e81ba56259775fd474682ecdb66788`, `631501d4579bf2baa369224ce2c1f47b509f7e6e`, and final static workflow commit `baee01a87e2484ca2bf5f97acf48bd9bbfdd1ad6`.
+
+### Checks
+- On final exact HLA HEAD `baee01a87e2484ca2bf5f97acf48bd9bbfdd1ad6`:
+  - RT-02 package manifest run [#50943608974](https://github.com/shubinlabs/human-life-architecture/actions/runs/50943608974): SUCCESS.
+  - B-04/B-05 static contracts [#50943608948](https://github.com/shubinlabs/human-life-architecture/actions/runs/50943608948): SUCCESS. Synthetic APT tests, selected schema checks, static Dockerfile/context checks, Package 3 register invariants, exact-commit manifest generation/upload passed.
+  - Mermaid validation [#50943609010](https://github.com/shubinlabs/human-life-architecture/actions/runs/50943609010): SUCCESS. Detector passed; render/install job SKIPPED. No Mermaid CLI installation on this exact head.
+- Exact-head B-05 manifest artifact ID `17499635471`; artifact ZIP SHA-256 `122748725ef9391e375ec1ec7530f37d8c92a68a3850245eea496d83067dea0b`. Artifact was not downloaded or inspected.
+- HLA docs and workflow were read back from final HEAD. PR #86 remains Draft/Open/Unmerged.
+
+### Decisions
+- Package 1: CLOSED — both Debian key files owner-verified locally by byte length, SHA-256 and primary fingerprint. Key bytes remain outside repository and CI.
+- Package 2: CLOSED — actual ARM64 GitHub-hosted Docker-driver builder identity captured and owner-accepted; future build job must recapture its ephemeral identity in-job.
+- Package 3: REVIEW COMPLETE — NOT READY.
+- B-01 through B-04: PASS at static specification/source level only.
+- B-05: PARTIAL — schemas parse and selected invariants pass; generated manifest instance is not validated against the complete schema.
+- No merge of HLA PR #86, HLA PR #79 or PCS PR #8; no change to HLA main.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Open issues
+1. Secure ephemeral BuildKit secret delivery for both verified Debian keys is not provisioned/demonstrated.
+2. Actual future build job must recapture/compare the builder identity and record relevant BuildKit configuration/entitlements.
+3. Generated B-05 manifest instance needs complete schema and cross-field semantic validation.
+4. Dockerfile frontend/parser validation remains NOT VERIFIED and requires separate explicit authorization before any frontend retrieval/invocation.
+5. Runtime hardening controls and candidate-specific command/module arguments require a separate launch profile and runtime verification.
+
+### Next step
+Resolve the static B-05 manifest-instance validation gap without introducing downloads or installations; keep secret delivery, parser/frontend validation, build, provisioning and runtime actions blocked pending separate explicit authorization.
