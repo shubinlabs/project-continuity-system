@@ -1452,3 +1452,41 @@ Continue editorially refining the assessment-value glossary and source-registry 
 
 ### Next step
 Review the proposed controlled vocabulary and the two pilot cards; then refine the source-registry record fields and, after approval, decide whether to prepare the content-standard change as a dedicated HLA Draft PR.
+
+
+## HLA editorial decisions — assessment glossary and source registry (2026-12-22)
+
+### Decisions confirmed by owner
+- Approved the controlled vocabulary and definitions for all three claim-assessment parameters: degree of justification, state of research consensus, and independent confirmation.
+- Replaced the reader-facing label "Миноритарная позиция" with "Позиция меньшей части специалистов". This describes prevalence, not evidential strength, and may only be assigned when the distribution of positions is supported by suitable sources; it must not be inferred from raw publication/citation counts.
+- Accepted source-registry option C: every concrete publication/edition has its own required `source_id`; `work_id` is optional and is used only to group related editions, translations or versions of one intellectual work.
+- Asked to extend the article 1.2 pilot with a claim that tests both an active research debate and a less-supported position.
+
+### Files updated on HLA branch `editorial/article-content-standard-draft-v0.1`
+- `docs/editorial-research/CLAIM_ASSESSMENT_GLOSSARY_DRAFT_V0.1.md` — owner-approved vocabulary; reader-facing wording clarified.
+- `docs/editorial-research/HLA_SOURCE_REGISTRY_SCHEMA_DRAFT_V0.1.md` — option C recorded; optional work grouping; removed duplicate subsection heading.
+- `docs/editorial-research/HLA_SOURCE_RECORD_JSON_SCHEMA_V0.1.json` — `work_id` optional and omitted from standalone-source example.
+- `docs/editorial-research/CLAIM_CARD_PILOT_1_1_1_2_V0.1.md` — expanded with P12-U03 (linguistic influence / active debate) and P12-U04 (strong linguistic determinism / position of a smaller part of specialists).
+- `docs/editorial-research/ARTICLE_CONTENT_STANDARD_DRAFT_V0.1.md` — updated to reflect the approved glossary, source-registry option C and expanded pilot.
+
+### Pilot interpretation and limits
+- P12-U03 tests "Активная дискуссия" for the broader question of how language influences cognition; the card uses "Частично" for independent confirmation pending deeper tracing of independent samples, methods and teams.
+- P12-U04 isolates the strong deterministic claim. Its preliminary assessment uses "Позиция меньшей части специалистов"; the reviewed sources indicate that strong determinism is substantially less supported than moderate linguistic-relativity hypotheses. This is a bounded qualitative assessment, not a quantitative census of researchers.
+- P12-U04's degree-of-justification and independent-confirmation assessments remain preliminary; "Не обнаружено" means no supporting independent line was found in the bounded search, not that the claim is conclusively disproved.
+- Primary-source passage checks, full-text checks and a broader contemporary literature review remain open. The pilot does not modify article 1.1 or published article 1.2 v0.5.0.
+
+### Commits
+- Glossary approval: `79b19023fd964815ae40e9fc2ecb87487bec45eb`.
+- Source-registry option C: `bee3f4ad90fdfb57eb5ecef080289b97f56d8808`.
+- Source JSON Schema: `e98725fdd529958a6030543c1be6bc689e6f808d`.
+- Expanded pilot: `a75b4d7ab31fc8a65d387b3973cf30e5aa6d0683`.
+- Content-standard update: `942771006a80ae891b439ec929805dc5405951b0`.
+
+### Checks and boundaries
+- All changed HLA documents were read back after edits; JSON syntax and schema consistency must be confirmed in the final verification pass.
+- No HLA PR was opened for the content-standard branch. HLA PR #88 and PCS PR #9 remain Draft/Open/Unmerged; no merge was performed or authorized.
+- Documentation-only. No article text, production bibliography, author registry, database schema/DDL, application code or deployment was changed.
+
+### Next step
+- Finish read-back and machine validation of the optional `work_id` schema and pilot source references.
+- Then decide whether the content-standard draft is ready for a dedicated HLA Draft PR. Do not merge without separate explicit authorization.
