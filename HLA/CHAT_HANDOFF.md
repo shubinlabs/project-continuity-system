@@ -2102,3 +2102,41 @@ Present the verified PR review to the owner. Any merge must be separately author
 - Next permitted work: B-04 static Dockerfile/build-script design and review only after B-05 context/receipt requirements are sufficiently specified, or sequence per owner direction; no executable Dockerfile/build script is being implemented or run in this B-03 task.
 - No image-layer/package download, installation, image build, provisioning or runtime action is authorized. Each requires separate explicit owner authorization. CI success does not grant it.
 - HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
+
+
+## HLA WS-C RT-07 — B-04/B-05 static contract checkpoint (2026-12-22)
+
+### Done
+- Rechecked HLA PR #86: Draft / Open / Unmerged; HLA main unchanged.
+- B-03 exact-head CI: package-manifest #50932393842 SUCCESS; Mermaid #50932393914 SUCCESS on 725555a3268867ed3e612fe05404c5a8e72a3e80.
+- Added B-04 static implementation dossier WS_C_B04_EXECUTABLE_RECIPE_STATIC_SPEC_V1.md v0.1.0. It binds the future recipe to B-01/B-02/B-03, pinned uv archive/sidecar hashes, Debian key fingerprints/hashes, signed snapshot, ten-package RT-02 manifest and same-RUN cleanup.
+- B-04 remains PARTIAL. No executable Dockerfile is accepted. Remaining gates: immutable BuildKit frontend digest, solver-plan drift assertion, final allow-listed context, candidate-specific exec-form application arguments and build-secret source custody.
+- Added B-05 contract WS_C_B05_BUILD_CONTEXT_AND_RECEIPT_SCHEMA_V1.md v1.0.0 and two Draft 2020-12 schemas: schemas/p07-wsc-build-context-manifest.schema.json and schemas/p07-wsc-build-receipt.schema.json.
+- Added .github/workflows/p07-b04-b05-static.yml for JSON parsing and core contract sanity checks.
+- Updated canonical runtime recipe to v0.1.6 and RT-07 evidence to v0.2.5.
+
+### Files / commits
+- HLA branch: docs/p07-rt07-a-b-inputs-procedure-2026-12-22.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Draft / Open / Unmerged; latest source commit 93d66949a8a88395f9dd48c96e65142b5fbdc8ee; base main 6c25a0bff2ecfbc62ed0dacaa25403614931fb29.
+- B-04 spec, B-05 spec, two schemas, and static CI workflow are committed to the HLA branch.
+
+### Checks
+- Exact B-03-head run #50932393842: SUCCESS.
+- Exact B-03-head Mermaid run #50932393914: SUCCESS.
+- Exact current B-04/B-05 head 93d66949a8a88395f9dd48c96e65142b5fbdc8ee:
+  - package-manifest workflow #50933370064: SUCCESS;
+  - B-04/B-05 static-contract workflow #50933370092: IN_PROGRESS at this read;
+  - Mermaid validation #50933370125: IN_PROGRESS at this read.
+- Static workflow checks JSON parsing and selected contract invariants only. It is not full JSON Schema meta-schema validation and does not validate an actual future manifest/receipt instance.
+
+### Decisions / boundaries
+- B-01, B-02 and B-03 remain CLOSED at static-specification level only.
+- B-04 remains PARTIAL; no executable Dockerfile accepted.
+- B-05 is CLOSED at schema/policy level only; no manifest instance or build receipt exists.
+- Runtime recipe remains NOT BUILD-READY; RT-07 remains UNKNOWN.
+- No image pull/layer download, repository-index/package-archive download, package installation, Dockerfile frontend pull, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark was performed or authorized.
+- CI success does not authorize any prohibited operation. Revision-007 remains FROZEN / UNCHANGED.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge authorization was given.
+
+### Next step
+Recheck exact-head CI #50933370092 and #50933370125. Continue B-04 only in static mode: resolve the frontend digest and specify solver-plan assertion/context allow-list. No build, pull, download, installation, provisioning or runtime action without separate explicit authorization.
