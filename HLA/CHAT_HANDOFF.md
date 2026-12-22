@@ -2606,3 +2606,47 @@ Obtain owner review of HLA PR #90 and, only after separate explicit authorizatio
 - HLA PR #90 remains Draft/Open/Unmerged, 4 changed files, 269 additions / 3 deletions, stacked on PR #89. No merge or main update.
 - This CI success validates repository-side static contracts only; it does not validate secret provisioning/delivery, in-job builder recapture/configuration, frontend/parser behavior, runtime launch or build readiness.
 - PCS handoff read-back updated after recording this exact-head result.
+
+
+## HLA WS-C RT-07 — non-build secret preflight design (2026-12-22)
+
+### Done
+- Owner approved the architecture for a dedicated non-build secret preflight and its operational admission criteria.
+- Added a static specification for in-memory verification of the two GitHub Actions Environment Base64 values: strict/canonical Base64, exact decoded byte lengths, SHA-256 and OpenPGP v4 primary fingerprints.
+- Defined sanitized PASS / FAIL / NOT VERIFIED outcomes; no secret bytes or Base64 values are written to disk, logged, passed as arguments, uploaded, cached or emitted as artifacts.
+- Separated design approval, Environment authorization, secret provisioning authorization, preflight execution authorization and build authorization.
+- Clarified that this non-build preflight does not replace same-job builder recapture before secrets are exposed in any future separately authorized build job.
+
+### Files
+- Added \`docs/data-model/p07-workstreams/WS_C_RT07_NONBUILD_SECRET_PREFLIGHT_SPEC_V1.md\` v1.0.0.
+
+### HLA branch / PR / commits
+- Branch: \`docs/p07-rt07-nonbuild-secret-preflight-2026-12-22\`.
+- HLA PR #91: https://github.com/shubinlabs/human-life-architecture/pull/91.
+- PR #91 is Draft/Open/Unmerged, stacked on HLA PR #90 branch \`docs/p07-rt07-secrets-builder-static-spec-2026-12-22\`.
+- HLA HEAD: \`9ef5770e511694fcb860babc34f0e745bc38aa70\`.
+- PR #90, #89 and #86 remain Draft/Open/Unmerged; no merge and no \`main\` change.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks
+- New specification read back from HLA branch; exact blob SHA: \`09ef961343d8abf1248e0a9ce25670fbe35186f8\`.
+- PR #91 currently contains one new specification file (137 additions); no CI result is claimed for this head.
+- No GitHub Environment was created or changed. No secrets were provisioned, accessed or exposed. No workflow was enabled, dispatched or run.
+- No secret bytes were written to disk. No builder inspection, parser/frontend retrieval, downloads, installations, Docker/BuildKit operation, provisioning, build, container startup or runtime test occurred.
+
+### Decisions
+- Non-build preflight must be a dedicated workflow/job, separate from a future build workflow.
+- Verification is in-memory only using the runner's already available Python 3 standard library; no third-party actions, checkout, network, external commands or file writes.
+- Only sanitized status lines and run metadata are retained; no artifact or receipt is produced.
+- A PASS applies only to the exact preflight run and does not prove BuildKit delivery, builder identity, Dockerfile validity or build readiness.
+- Design approval is not authorization to create an Environment, provision secrets, run the workflow or build.
+
+### Open issues
+1. Static review and synthetic tests for the eventual verifier/workflow remain to be implemented.
+2. Environment creation/configuration and secret provisioning remain unperformed and require separate explicit authorization.
+3. Preflight execution requires separate explicit authorization for the exact Environment, repository/ref and workflow.
+4. Same-job builder recapture/configuration/entitlement evidence remains open.
+5. Dockerfile frontend/parser validation remains NOT VERIFIED; runtime launch profile remains open; build receipt remains NOT CREATED.
+
+### Next step
+Review HLA PR #91. Only after a separate explicit authorization may Environment creation, secret provisioning or preflight execution be considered. Keep build-related and runtime operations blocked.
