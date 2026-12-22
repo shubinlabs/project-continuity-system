@@ -2322,3 +2322,10 @@ All checks are tied to HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f0
 - Package 3 Pre-Build Readiness Review remains NOT STARTED until Packages 1 and 2 are formally closed.
 - Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED. No build or provisioning permission is implied.
 - HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; main unchanged; Revision-007 FROZEN / UNCHANGED.
+
+
+### Automatic Mermaid workflow caveat — follow-up on PR documentation update (2026-12-22)
+- Updating the HLA RT-07 documents on the PR branch automatically triggered the repository's existing Mermaid validation workflow [#50939014903](https://github.com/shubinlabs/human-life-architecture/actions/runs/50939014903). This was not part of the owner-authorized read-only builder capture.
+- At the last observed step read-back, Checkout had completed, Set up Node.js was in progress, and Install pinned Mermaid CLI was still pending. Therefore no claim is made that the Mermaid CLI or npm packages were downloaded in this run; package-fetch activity remains possible if the workflow continues.
+- The available GitHub connection in this session exposes workflow reads but no workflow-cancel action. No further HLA commits or workflow triggers will be made. If strict prevention of the pending install is required, cancel run #50939014903 in the GitHub Actions UI.
+- The capture workflow itself remains successful and read-only. Static-contract CI #50939014960 and RT-02 package-manifest CI #50939014961 completed SUCCESS on HLA head 838c1436a7cb0d10944e4b879493db52f57edba5.
