@@ -2425,3 +2425,12 @@ Resolve the HLA Mermaid workflow's automatic npm-install trigger before synchron
 - The previous Mermaid run #50939014903 did complete its Mermaid CLI install step; the new guard does not retroactively change that historical event.
 - Revision-007 remains FROZEN / UNCHANGED. No PR merged and no main update.
 - Package 3 remains NOT STARTED pending separate explicit owner authorization. Do not treat closure of Packages 1–2 as build authorization.
+
+
+### RT-07 closure invariant correction — latest HLA head (2026-12-22)
+- The first static-contract run on HLA head `b2dd9c0db05fc9f28014af737bb66b5269f331f0`, run [#50942311479](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942311479), failed only at the RT-07 register invariant step because the test still required the obsolete phrases `NOT PRESENTED` and `NOT RECORDED`.
+- Updated `.github/workflows/p07-b04-b05-static.yml` to assert the new formal status line and closure evidence: Package 1 CLOSED, Package 2 CLOSED (OWNER ACCEPTED), Package 3 NOT STARTED, plus explicit package-closure statements and the unchanged NOT BUILD-READY boundary.
+- Static workflow commit: `2b56b38dbdbc4b5fa1d380e17ea3a3e12cc2c508`; workflow blob SHA read-back: `d446cc57cdc176c504597c9cadc3faf62959dbac`.
+- At last status check, no workflow run had yet appeared for commit `2b56b38dbdbc4b5fa1d380e17ea3a3e12cc2c508`. The revised static-contract CI must be observed on this exact head before declaring the invariant check passed.
+- Mermaid detector on previous register head `b2dd9c0db05fc9f28014af737bb66b5269f331f0` completed SUCCESS; its render/install job was SKIPPED. RT-02 CI on that head completed SUCCESS.
+- No new package installation, image/frontend pull, package archive/index download, parser/build, provisioning or runtime operation was authorized. No PR merge or main update. Package 3 remains NOT STARTED.
