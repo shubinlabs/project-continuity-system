@@ -1,6 +1,6 @@
 # HLA — PCS Chat Handoff
 
-**Updated:** 2026-12-19
+**Updated:** 2026-12-22
 **Confidence:** RECONSTRUCTED from current HLA canonical GitHub documents and verified repository metadata.
 **Purpose:** Initial HLA continuity entry in PCS. This is not a substitute for the remaining seven project registers.
 
@@ -1275,3 +1275,1277 @@ Run a bounded Python module-initialization check for psycopg/libpq, psycopg_pool
 - R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
 - Physical topology and numeric CPU/memory/storage/network/time/spend ceilings remain unresolved.
 - Next: define the remaining candidate environment envelope (runner/container topology, system-library parity, numeric resource/time/spend ceilings) as explicit owner-decision items. Do not pull images, provision, start engines, load candidate data or launch a benchmark without separate owner approval.
+
+
+## 2026-12-21 — WS-C runtime recipe status synchronization
+
+### Done
+- Updated the current-state sections of `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` to reflect the owner-approved CA Variant B, UID/GID `10001:10001`, and the approved common container hardening controls.
+- Reclassified RT-05 and RT-06 as APPROVED while preserving the historical owner-decision records in §§15–17.
+- Kept RT-01 UNKNOWN, RT-02 OPEN, RT-04 OPEN and RT-07 UNKNOWN. The runtime recipe remains NOT BUILD-READY.
+- Preserved the distinction between the empty-status CA package closure and the still-unknown incremental delta against the pinned Python base.
+- Created HLA Draft PR #69, stacked on `stage-03/p07-wsc-wse-contracts-v1`: https://github.com/shubinlabs/human-life-architecture/pull/69
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits
+- HLA feature commit: `5acdea3cd908744f9552902ec4e02a3e282fd905`.
+- HLA PR #69: Draft / Open / Unmerged; one file changed.
+- PCS update is on branch `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; not merged.
+
+### Checks
+- Read-back from HLA feature branch confirmed all requested owner approvals, RT-05/RT-06 status updates, RT-01/RT-02/RT-04/RT-07 unresolved states, retained §§15–17 history, and the NOT BUILD-READY boundary.
+- PR #69 changed-file check: exactly one file, the runtime recipe.
+- No GitHub Actions runs were present for the HLA feature commit at the time checked; no CI success is claimed.
+- Local WS-C checkout: Python 3.13.18 / macOS arm64; `uv sync --locked --no-install-project --no-build` and `uv tree --locked` succeeded. `opensearchpy` import succeeded. `psycopg` import is blocked because macOS `libpq` is unavailable; no additional packages or system libraries were installed.
+- No image pull/build, package download beyond the already completed local uv sync, provisioning, container/engine startup, candidate loading, endpoint tests or benchmark were performed. No Revision-007 changes.
+
+### Decisions
+- CA Variant B is owner-approved: `ca-certificates=20250419+deb13u1`, snapshot `20261219T084158Z`.
+- Runtime identity UID/GID `10001:10001` is owner-approved.
+- Read-only root filesystem, drop all Linux capabilities, `no-new-privileges`, read-only secret mounts, private candidate network/no public DB or search ports, and no general internet egress during measurement windows are owner-approved.
+- These approvals do not authorize implementation/provisioning or image/container execution.
+
+### Open issues
+- RT-01: actual package inventory of the pinned Python base — UNKNOWN.
+- RT-02: base-aware exact incremental APT plan — OPEN.
+- RT-04: Python installer/export artifact and hashes derived from `uv.lock` — OPEN.
+- RT-07: final derived image digest/SBOM/build receipt — UNKNOWN.
+- Global P-07.5 statuses unchanged: R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Continue documentary closure of runtime metadata gaps, beginning with evidence needed for RT-01 and RT-04; do not pull/build images, install packages, provision or start containers/engines without separate explicit authorization.
+
+
+## 2026-12-21 — HLA PR #69 merge verification
+
+### Done
+- Removed Draft from HLA PR #69 after explicit owner approval.
+- Rechecked mergeability immediately before merge: PR open, non-draft, `mergeable=true`; head unchanged; target branch was not ahead of the feature branch; feature branch was one commit ahead and zero behind.
+- Successfully merged PR #69 into `stage-03/p07-wsc-wse-contracts-v1`.
+- Post-merge read-back confirmed the runtime recipe is present on the target branch with the approved owner-decision status and CA Variant B / hardening updates.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits
+- HLA feature commit: `5acdea3cd908744f9552902ec4e02a3e282fd905`.
+- HLA merge commit: `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- HLA PR #69: CLOSED / MERGED; target branch `stage-03/p07-wsc-wse-contracts-v1`.
+- PCS update is on branch `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; not merged.
+
+### Checks
+- Immediately pre-merge: `mergeable=true`, `draft=false`, `state=open`; base SHA `5d558686098ef6e4b8949cb85c946eccb58fad25`; head SHA `5acdea3cd908744f9552902ec4e02a3e282fd905`.
+- GitHub merge API returned `merged=true` and merge commit `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- Post-merge PR read-back: `state=closed`, `merged=true`, `draft=false`; target-branch file SHA `132c98b6e2e2f39a950e81b9f74749f9fb8c21de`.
+- No workflow runs, commit status checks, reviews, review threads or issue comments were present for PR #69. CI success is NOT claimed.
+- No image pull/build, package install, provisioning, container/engine startup, candidate loading, endpoint testing or benchmark was performed. Revision-007 remains FROZEN / UNCHANGED.
+
+### Open issues / next step
+- Runtime recipe remains NOT BUILD-READY: RT-01 UNKNOWN; RT-02 OPEN; RT-04 OPEN; RT-07 UNKNOWN. RT-05 and RT-06 are approved, with implementation verification and base-aware incremental package delta still pending as documented.
+- Global P-07.5 statuses unchanged: R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- Next: continue documentary closure of RT-01 and RT-04 evidence requirements. Do not pull/build images, install packages, provision or start containers/engines without separate explicit authorization.
+
+
+## 2026-12-21 — HLA WS-C RT-04 installer/export evidence record
+
+### Done
+- Reviewed the merged HLA target branch after PR #69 and inspected the existing WS-C ARM64 dependency workflow, dependency audit, runtime parity audit, `pyproject.toml` and `uv.lock`.
+- Created a documentary RT-04 evidence record using repository contents and published artifact metadata only.
+- Captured published SHA-256 metadata for the uv 0.10.0 ARM64 PyPI wheel and the official ARM64 Linux GNU release archive.
+- Explicitly kept uncomputed/nonexistent artifacts marked as gaps rather than inventing hashes.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_RT04_INSTALLER_EXPORT_EVIDENCE_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits / PRs
+- HLA source commit: `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- HLA evidence commit: `145b84bc6c08d52aa05e43309443e45f5b2f02ae`.
+- HLA PR #70: Draft / Open / Unmerged; one new evidence file: https://github.com/shubinlabs/human-life-architecture/pull/70
+- PCS update remains on branch `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; existing PCS PR #7 remains Draft / Open / Unmerged. No duplicate PCS PR was created.
+
+### Evidence and checks
+- Lockfile identity: Git blob SHA-1 `1b63a253ddbbc5ada48d243705252faf46bc22ab`; this is explicitly distinguished from a SHA-256 file checksum. Exact lockfile SHA-256 remains NOT COMPUTED.
+- PyPI uv 0.10.0 ARM64 wheel published SHA-256: `d4b621bcc5d0139502789dc299bae8bf55356d07b95cb4e57e50e2afcc5f43e1`.
+- Official GitHub uv 0.10.0 ARM64 Linux GNU archive asset digest: `c300afd5f2d31df039fe6a26a2d68a76b62832098c272a43e1e74ab9efd4fbd7`.
+- Current CI uses `python -m pip install ... uv==0.10.0` without pinning pip or requiring a wheel hash; installer integrity is therefore not enforced by the current workflow.
+- Export artifact was NOT GENERATED; no export SHA-256 exists. Proposed exact uv 0.10.0 `uv export --locked` step and validation requirements are recorded in the HLA evidence file.
+- HLA evidence read-back: 8/8 targeted checks passed (RT-04 OPEN, export not generated, no fabricated lock SHA-256, both installer metadata hashes present, no prohibited package/image actions, RT-01/RT-02/RT-07 unchanged, Revision-007 frozen).
+- PR #70 compare: one commit ahead, zero behind; exactly one added file, 128 lines. No CI success is claimed.
+
+### Decisions / boundaries
+- RT-04 remains OPEN; this record is partial metadata evidence only.
+- RT-01 remains UNKNOWN pending separately authorized image-layer inspection.
+- RT-02 remains OPEN pending base-aware package inventory and APT simulation.
+- RT-07 remains UNKNOWN pending separately authorized image build and immutable build receipt.
+- Runtime recipe remains NOT BUILD-READY.
+- No package, wheel, installer binary or source archive was downloaded or installed; no image pull/build, provisioning, container/engine startup, candidate load, endpoint test or benchmark was performed or authorized.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Next step
+Complete a separately controlled metadata-only ARM64 export using the exact uv 0.10.0 artifact after its digest-verification path is selected; compute SHA-256 for the exact `uv.lock` bytes and generated export, then validate export-to-lock equivalence. Keep RT-01, RT-02 and RT-07 at their current statuses until their separate evidence prerequisites are met.
+
+
+## 2026-12-21 — HLA WS-C RT-04 ARM64 export executed and verified
+
+### Done
+- Recovered the local HLA Git history without changing the user's checkout: the two local trigger commits `c0a1f3f` and `858dce5` were on the stale target-branch history; the runtime recipe had no net diff against remote `d8fcad1`. No push, reset, rebase, cherry-pick or merge was performed on the user's local branch.
+- Created isolated HLA validation branch `verify/p07-rt04-uv010-arm64-corrected` from remote target commit `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- Corrected the workflow's regular expressions, shell escaping, requirements continuation-line parsing, and deterministic repeat-export comparison (both runs use the same output path).
+- Added CI verification of each exported package/version and each exported SHA-256 against the matching `uv.lock` package record.
+- Executed successful metadata-only ARM64 run #10. Downloaded the resulting artifact ZIP, verified its digest independently, inspected its contents, and re-computed the exact lock/export SHA-256 values.
+- Updated the HLA RT-04 evidence record to v0.2.0 with the completed export evidence and retained RT-04 OPEN pending owner disposition.
+
+### Files
+- HLA workflow: `.github/workflows/p07-rt04-metadata-only-arm64-export.yml`
+- HLA evidence: `docs/data-model/p07-workstreams/WS_C_RT04_INSTALLER_EXPORT_EVIDENCE_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits / PRs
+- HLA validation branch: `verify/p07-rt04-uv010-arm64-corrected`; latest workflow commit: `fa7fec2dfd536ef2258c1ffbf823beac5dec7397`.
+- HLA workflow PR #71: Draft / Open / Unmerged; https://github.com/shubinlabs/human-life-architecture/pull/71
+- HLA evidence PR #70: Draft / Open / Unmerged; https://github.com/shubinlabs/human-life-architecture/pull/70
+- HLA evidence branch latest commit: `f41b3c15b123e0074197c8830c4c967d0b827c65`.
+- PCS update remains on `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; existing PCS PR #7 remains Draft / Open / Unmerged. No merge was performed.
+
+### Checks / exact evidence
+- GitHub Actions run #10: SUCCESS; run ID `50893781397`; https://github.com/shubinlabs/human-life-architecture/actions/runs/50893781397
+- Runner: `ubuntu-24.04-arm`, `aarch64`; Python `3.13.18`; uv `0.10.0`.
+- uv official ARM64 release archive SHA-256 was verified against `c300afd5f2d31df039fe6a26a2d68a76b62832098c272a43e1e74ab9efd4fbd7`; sidecar SHA-256 verified against `e3aa959ca48bcc3da3ee44646f73dc10cb30558d266e55e302f88f742ac43072`; the sidecar's archive checksum matched the downloaded archive.
+- Exact `uv.lock`: 28,241 bytes; SHA-256 `78d6aba1753e0c98ed73c2b697579ae85571776adbb9ffdc5763f13951e713e4`.
+- Export `wsc-runtime-requirements.txt`: 7,796 bytes; SHA-256 `d7ae962551c4391e2627c8bda7c2e4e4900d3ac7104cf15bdbf6e00743c62078`.
+- Reproducibility: two exports byte-identical.
+- Lock membership: 15/15 exported package/version pairs present.
+- Hash references: 80/80 exported SHA-256 hashes present in the matching lock package/version entries.
+- Direct dependencies: all 3 exact pins present.
+- Independent artifact read-back: 15 exported package names exactly match the 15-package lock dependency-graph closure rooted at the three direct dependencies (marker expressions not evaluated).
+- Artifact ID `17478411164`; ZIP size 13,021 bytes; GitHub artifact digest and independent ZIP SHA-256 `e151bd5c5656758666de7944c0ac0988b21908360499296c378994b3b581103b`. Artifact contents and manifest were read back successfully.
+
+### Decisions / boundaries
+- RT-04 remains OPEN pending owner acceptance of the metadata-only evidence and a decision on whether the existing dependency-install CI must replace or further harden its pip-based uv installer path. The successful workflow verifies the standalone uv tool used for export; it does not install project dependencies.
+- RT-01 remains UNKNOWN; RT-02 remains OPEN; RT-07 remains UNKNOWN.
+- Global P-07.5 remains unchanged: R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No project dependency packages were downloaded/installed. No image pull/build, provisioning, container/engine startup, candidate loading, endpoint tests or benchmark were performed. Only the standalone uv tool archive was downloaded to the ephemeral metadata-only ARM64 runner.
+- The local user checkout remains on `stage-03/p07-wsc-wse-contracts-v1` at `858dce5`, ahead 2 / behind 2 relative to origin. It was not mutated by these GitHub-side branch/PR operations.
+
+### Next step
+Owner reviews the updated RT-04 evidence and decides whether to accept metadata-only closure or require a separately specified and approved final build-time installer invocation. Do not merge PR #70 or #71, change the local checkout, or alter Revision-007 without explicit authorization. Continue other documentary evidence only within existing safety boundaries.
+
+
+## 2026-12-21 — Owner accepted WS-C RT-04 metadata-only evidence; RT-04 CLOSED
+
+### Done
+- Owner explicitly accepted the metadata-only ARM64 installer/export evidence as sufficient for RT-04 closure.
+- Updated the HLA RT-04 evidence record to v0.3.0: owner disposition recorded; RT-04 CLOSED.
+- Prepared a separate HLA runtime-recipe status update marking RT-04 CLOSED and linking the successful evidence. Kept the caveat explicit: the existing pip-based project dependency-install path was not exercised or hardened by this metadata-only run.
+- No merges performed.
+
+### Files / commits
+- HLA evidence record: `docs/data-model/p07-workstreams/WS_C_RT04_INSTALLER_EXPORT_EVIDENCE_V1.md`; branch `docs/p07-wsc-rt04-installer-export-evidence`; commit `8d09e9665ac83067291bbbc3fbb1c4521b242b5e`.
+- HLA runtime recipe: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`; branch `docs/p07-rt04-owner-accepted-status`; commit `f5f967dd5bb90e97867923bada04386ccb511fdb`.
+- HLA PR #70 remains Draft/Open/Unmerged; PR #71 remains Draft/Open/Unmerged. A separate status PR is being opened for the runtime-recipe row.
+- PCS update: `HLA/CHAT_HANDOFF.md` on `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; this commit.
+
+### Read-back / checks
+- Owner disposition and RT-04 CLOSED are reflected in the evidence record.
+- Runtime recipe row is changed to RT-04 CLOSED — OWNER ACCEPTED METADATA-ONLY EVIDENCE.
+- Exact evidence remains: run #10 SUCCESS (`50893781397`); `uv.lock` SHA-256 `78d6aba1753e0c98ed73c2b697579ae85571776adbb9ffdc5763f13951e713e4`; export SHA-256 `d7ae962551c4391e2627c8bda7c2e4e4900d3ac7104cf15bdbf6e00743c62078`; 15/15 package/version pairs; 80/80 hash references; two byte-identical exports.
+- RT-01 UNKNOWN; RT-02 OPEN; RT-07 UNKNOWN unchanged.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED unchanged.
+- Revision-007 remains FROZEN / UNCHANGED.
+- No project dependency installation, image pull/build, provisioning, container/engine startup, candidate loading, endpoint testing or benchmark. No merge or local checkout mutation.
+
+### Next step
+- Review the separate HLA status PR for the RT-04 CLOSED row. Merge PR #70 / #71 / status PR only with explicit owner authorization. Continue P-07.5 work on remaining evidence gaps without changing Revision-007.
+
+
+## 2026-12-21 — HLA WS-C RT-01 base-image inventory evidence requirements
+
+### Done
+- Inspected the owner-pinned Python ARM64 child image evidence already available in HLA: OCI index/child manifest/config metadata, Docker Hub layer-history page for the exact child digest, and the upstream Docker Official Image Dockerfile at immutable source commit `152874b138f0b1c4699fbdcb52b174608cfbfff5`.
+- Established the RT-01 evidence threshold. A metadata-only closure requires a complete producer-published or trusted-scanner SBOM/package manifest explicitly bound to child digest `sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72` and `linux/arm64/v8`, with Debian package names, full versions, architectures, provenance/tool/time and verifiable artifact hash.
+- Recorded why manifest/config metadata, layer command history, upstream Dockerfile, Python lockfile and empty-status Debian dependency closures are insufficient to prove the final installed OS package inventory.
+- Defined a no-pull decision path: search for an existing digest-bound SBOM/attestation; if none qualifies, RT-01 remains OPEN. A read-only extraction of `dpkg-query` / dpkg status from the exact image is a fallback only after separate owner authorization.
+
+### Files
+- HLA: `docs/data-model/p07-workstreams/WS_C_RT01_BASE_IMAGE_PACKAGE_INVENTORY_EVIDENCE_V1.md`
+- HLA: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+- PCS: `HLA/CHAT_HANDOFF.md` (this update)
+
+### Commits / PRs
+- HLA branch: `docs/p07-rt01-base-package-inventory-evidence`.
+- HLA latest commit: `ff2548b61b01b19917ce38cb1ff1d3c524e85569`.
+- New evidence file blob SHA: `5a0d19e8494c0f344795171b8f5c879aa72bcf1a`.
+- Updated runtime recipe blob SHA: `40854085fede872c06e2e0afeb6ace2ffe1d2b59`.
+- HLA PR #73: Draft / Open / Unmerged; https://github.com/shubinlabs/human-life-architecture/pull/73. It is intentionally stacked on owner-status branch `docs/p07-rt04-owner-accepted-status` / PR #72.
+- HLA PR #70 (RT-04 evidence), #71 (metadata-only ARM64 workflow), #72 (RT-04 runtime status) remain Draft / Open / Unmerged. No merge was performed.
+- PCS update remains on `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; PCS PR #7 remains Draft / Open / Unmerged.
+
+### Checks / disposition
+- HLA branch read-back confirmed the RT-01 evidence record and runtime-recipe status note.
+- Compare against PR #73 base: exactly two commits ahead, zero behind; exactly two files changed (one added evidence document, one runtime-recipe status update).
+- RT-01 remains OPEN: no qualifying complete digest-bound SBOM/package inventory has yet been verified.
+- RT-02 remains OPEN and depends on RT-01 plus package-manager state needed for a base-aware APT simulation.
+- RT-04 remains CLOSED by explicit owner acceptance of metadata-only evidence.
+- Runtime recipe remains NOT BUILD-READY.
+- Global P-07.5 statuses unchanged: R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No image pull/build, image-layer download/extraction, package archive download/install, provisioning, container/engine startup, PostgreSQL/OpenSearch startup, endpoint test, candidate load or benchmark. No local checkout mutation.
+
+### Next step
+Search for an existing SBOM/package manifest/attestation bound to the exact ARM64 child digest using metadata/attestation endpoints only. If no qualifying artifact exists, record the negative result and keep RT-01 OPEN; do not perform image-layer inspection without separate explicit authorization. Then proceed to RT-02 only when the actual package inventory and required package-manager state are available.
+
+
+## 2026-12-21 — HLA RT-01 registry SBOM/provenance discovered and assessed
+
+### Done
+- Retrieved the exact pinned Docker Official Image OCI index by digest and confirmed the `linux/arm64/v8` child manifest digest remains `sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72`.
+- Found the matching index attestation descriptor (`vnd.docker.reference.type=attestation-manifest`, `vnd.docker.reference.digest` equal to the pinned child) and retrieved its attestation manifest by digest.
+- Retrieved only the two referenced `application/vnd.in-toto+json` blobs: SPDX 2.3 SBOM and SLSA v0.2 provenance. Verified registry response digest, local SHA-256, descriptor size, and both in-toto subject digests against the pinned ARM64 child.
+- Read back the GitHub Actions evidence artifact ZIP and independently verified its SHA-256.
+
+### Exact evidence
+- OCI index: `sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534`.
+- ARM64 child: `sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72`.
+- Attestation manifest: `sha256:17b9711d097eae6e1c428e319ae2461e695bbe2e67e708675f9ebabef06345a9`.
+- SPDX 2.3 SBOM blob: `sha256:a2c7cfa7d9c4df5c8c16723199ed4c12a63b4d6455870c28b4a9557ae89d64e9`, 2,179,103 bytes. Created 2026-12-19T03:15:23Z; creators Docker, Inc, docker-scout-1.30.0 and buildkit-0.16.0-tianon.
+- SLSA v0.2 provenance blob: `sha256:a40f565335962907fe193e31984d0022f6808944203dbc62f8d69a904cbe785f`, 25,196 bytes. Builder `https://github.com/docker-library`; BuildKit build type; source commit `152874b138f0b1c4699fbdcb52b174608cfbfff5`; five materials; provenance metadata marks parameters, environment and materials complete; reproducible=false.
+- SBOM: 169 total SPDX package records; 148 Debian PURL records; 122 unique Debian package/version PURLs; all Debian records have package name/version; 74 unique PURLs explicitly say arm64, 13 say all, and 35 omit architecture. 26 PURL records are duplicate entries.
+- Actions run #50896678619: SUCCESS; https://github.com/shubinlabs/human-life-architecture/actions/runs/50896678619
+- Artifact ID `17479192017`; ZIP SHA-256 `d15c46f4e3e47326ee28af9f2aa5726484adb9d1530cc4e566757b08673fb1af`.
+
+### Completeness / trust disposition
+- The SBOM and provenance are genuinely digest-bound to the pinned child; this is not merely Dockerfile/layer-history inference.
+- RT-01 nevertheless remains OPEN. Architecture is absent from 35 unique Debian PURLs, and the SBOM does not expose the installed dpkg status database, package-manager installed state, manual/automatic marks or held state. No architecture is inferred for those 35 records.
+- The in-toto statements are not separately verified DSSE/cosign signatures. Digest integrity and subject binding were verified; no independent publisher-signature/transparency-log verification is claimed.
+- This is accepted as strong partial evidence, not a complete installed package inventory.
+
+### Files / commits / PR
+- HLA evidence: `docs/data-model/p07-workstreams/WS_C_RT01_BASE_IMAGE_PACKAGE_INVENTORY_EVIDENCE_V1.md`, version 1.1.0; blob SHA `7736b32c27919b24a10bf4c115bee0258c12098b`.
+- HLA runtime recipe: `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`; blob SHA `45f2fffa8b05e49be56ed064ca8d6622c3d47f91`.
+- HLA metadata-only workflow: `.github/workflows/p07-rt01-arm64-attestation-audit.yml`; blob SHA `8fb65fcbe0de3a783f4667d493c4738594ebc60e`.
+- HLA branch `docs/p07-rt01-base-package-inventory-evidence`; latest commit `7ef3c13e18294df3978bb0fb4a365bf73692f482`.
+- PR #73: Draft / Open / Unmerged; https://github.com/shubinlabs/human-life-architecture/pull/73. It is stacked on PR #72 / `docs/p07-rt04-owner-accepted-status`; compare reports 7 commits ahead, 0 behind, exactly 3 files changed. No merge.
+- PCS branch `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`; PCS PR #7 remains Draft / Open / Unmerged.
+
+### Checks / safety
+- HLA evidence and runtime-recipe files were fetched back from the branch; compare/read-back confirms exactly three files changed.
+- RT-01 OPEN; RT-02 OPEN; RT-04 CLOSED by explicit owner acceptance.
+- Runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No runnable image layers pulled/downloaded, no package archives downloaded/installed, no build, provisioning, container/engine startup, PostgreSQL/OpenSearch startup, endpoint test, candidate load or benchmark. Only OCI index/manifest metadata and the two in-toto attestation blobs were retrieved. No local checkout mutation.
+
+### Next step
+Resolve the 35 missing architecture qualifiers against authoritative Debian Snapshot binary-package metadata where possible, using metadata endpoints only and downloading no .deb files. This may enrich the SBOM but must not be treated as proof of installed dpkg status. If RT-01 still cannot be closed from metadata, retain OPEN and seek separate owner authorization for a read-only package-database inspection. Do not proceed to RT-02 until a sufficiently complete inventory and required package-manager state are available.
+
+
+## 2026-12-21 — HLA P-07.5 RT-01 Debian Snapshot crosswalk completed
+
+### Done
+- Completed the metadata-only source-to-binary crosswalk for all 35 Debian package/version PURLs in the digest-bound ARM64 SBOM that lacked an architecture qualifier.
+- Debian Snapshot `/mr/package/{name}/{version}/binpackages`: 35/35 HTTP 200; 1,149 binary candidate records.
+- `/mr/binary/{name}/`: HTTP 200 for 13 names and 404 for 22; 11 exact binary-version matches.
+- 11 names have a same-name binary package and exact version match. Their published architecture sets are multi-valued (8–20 architectures, including arm64), so the installed architecture cannot be uniquely inferred.
+- The remaining 24 source package names map to differently named binary packages; this does not establish which binaries are installed in the pinned image.
+- Conclusion: metadata enrichment does not establish the actual installed binary package set, per-package architecture, dpkg status, manual/automatic marks or held state. RT-01 remains OPEN; RT-02 remains OPEN and is not started.
+
+### Exact evidence
+- HLA workflow [#50898966959](https://github.com/shubinlabs/human-life-architecture/actions/runs/50898966959), SUCCESS; workflow commit `056779223121c63349490638de907c01f1df60c3`.
+- Artifact #17479563145; ZIP SHA-256 `4e699a9dbb059754295d5ef928d3ebb1700b61c2c87b1ad2bf7ab56dfe35b437`.
+- Normalized `architecture-resolution.json` SHA-256 `d8395d877a6b87bf24708a7321ad8f6bb6bf9488119e7d9427f2159612879d6d`.
+- Raw API evidence: 70 JSON response files; no `.deb` download.
+- HLA evidence doc updated: `docs/data-model/p07-workstreams/WS_C_RT01_BASE_IMAGE_PACKAGE_INVENTORY_EVIDENCE_V1.md`, new §2.6; runtime recipe RT-01 row updated.
+- HLA PR #74: Draft / Open / Unmerged; head branch `audit/p07-rt01-debian-snapshot-architecture`; latest head commit `cb60969ecd540b6075f4f78aafbfa9eff2ed754b`; three files changed. PR body records crosswalk and safety boundary.
+- No PR merged; `main` unchanged.
+
+### Checks / safety
+- HLA evidence, runtime recipe and workflow were fetched back from the branch after updates; content hashes and commit IDs recorded in the PR.
+- RT-04 CLOSED by explicit owner acceptance; RT-01 OPEN; RT-02 OPEN.
+- Runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No runnable image layers or `.deb` archives downloaded; no packages installed; no build, provisioning, container/engine startup, PostgreSQL/OpenSearch startup, endpoint test, candidate load or benchmark. No local checkout mutation.
+
+### Decision required / next step
+Metadata-only enrichment is exhausted for the missing architecture qualifiers. Request separate owner authorization for a narrowly scoped, read-only inspection of the package database belonging to exact child digest `sha256:fef1bf0551bb3484ded65b80d46c43ac63aad610c92c162baccf0350554ece72`. This would require accessing the image filesystem / necessary OCI layers and reading only dpkg status and package-manager mark state; no package mutation, installation, build, provisioning or container startup. No such access has been performed or is authorized yet. Do not proceed to RT-02 until the installed inventory and required package-manager state are established.
+
+
+## 2026-12-22 — HLA P-07.5 RT-01/RT-02 closure and PR-chain reconciliation
+
+### Done
+- Re-read current GitHub state for HLA PRs #72–#76 and PCS PR #8. All remain Draft / Open / Unmerged; no merge was performed and no main branch was changed.
+- Confirmed the actual HLA stack: #72 (RT-04 owner status) → #73 (RT-01 metadata evidence) → #74 (Debian Snapshot crosswalk) → #75 (read-only dpkg inventory) → #76 (base-aware APT simulation). Each child PR targets the preceding feature branch, not main.
+- Confirmed RT-01 and RT-02 closure evidence in HLA PRs #75 and #76. RT-04 remains closed by owner acceptance. Runtime recipe remains NOT BUILD-READY.
+- Corrected the stale RT-01 metadata-only assessment in the current HLA evidence branch: §6 is explicitly historical and superseded by §2.7, which records the owner-authorized read-only inspection and complete inventory reconciliation.
+- Corrected the stale RT-01/RT-02 statements in the current HLA runtime recipe: §2 now distinguishes the 18-package empty-status reference closure from the verified 10-package base-aware delta; §8 records the actual RT-01 and RT-02 evidence and preserves RT-03/RT-07 as unresolved.
+- Added a pull_request trigger to the RT-01 read-only inspection workflow on PR #75, in addition to its existing push trigger.
+- Kept the PR bodies' original historical scope intact and added explicit downstream/current disposition notes to prevent earlier OPEN/UNKNOWN states being mistaken for the latest state.
+
+### Files / commits
+- HLA PR #75 branch audit/p07-rt01-readonly-dpkg-inspection: .github/workflows/p07-rt01-readonly-dpkg-inspection.yml; commit 60fd1bcaa796def95af26bdcd0d1b577bf0e35cd; blob ad34cc6da0e487d0bfbdd0f7a00b3f13d2cc7a46.
+- HLA PR #76 branch audit/p07-rt02-base-aware-apt-simulation: WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md; commit b9f51dc5eb331f85e33e370558daf19b48c2ba57; blob 1c05db806523fd61ffa7e91a882f185229319207.
+- HLA PR #76 branch: WS_C_RT01_BASE_IMAGE_PACKAGE_INVENTORY_EVIDENCE_V1.md; commit c184e7071f3139f7f1c357846b15ecccc502e700; blob f7ab091b3a5b7a49b7eee0e9a107bbbadf652269.
+- PCS PR #8: this handoff append plus checkpoint addenda.
+
+### Checks / disposition
+- RT-01: CLOSED — INSTALLED INVENTORY VERIFIED; 87 installed records (74 arm64, 13 all), all 87 qualified binary PURLs reconcile exactly; the 35 unqualified PURLs are source-package references.
+- RT-02: CLOSED — BASE-AWARE APT SIMULATION VERIFIED; 10 incremental ARM64 packages, 1,070,980 bytes, zero upgrades/removals/not-upgraded.
+- RT-04: CLOSED — OWNER ACCEPTED METADATA-ONLY EVIDENCE.
+- RT-03 base-aware CA package delta remains UNKNOWN; RT-07 final derived image digest/build receipt remains UNKNOWN.
+- Runtime recipe remains NOT BUILD-READY. R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED. Revision-007 FROZEN / UNCHANGED.
+- The new PR-triggered RT-01 workflow has not yet been observed running on the updated head; exact-head PR CI must be checked after the branch update propagates. Existing push-run success is not substituted for PR validation.
+- All PRs remain Draft / Open / Unmerged. No merge, build, provisioning, package installation, container/engine startup, database startup, endpoint test, candidate load or benchmark was performed.
+
+### Next step
+- Re-read the updated HLA/PCS files and PR metadata; verify exact-head PR checks for #75 and #76, and check the full stacked diff against the correct integration base.
+- Resolve whether the full HLA chain can safely be integrated without bringing unrelated/diverged history into main; do not retarget or merge automatically.
+- Present the final review and request separate explicit owner approval before any merge.
+
+
+## 2026-12-22 — HLA/PCS read-back and final PR review checkpoint
+
+### Exact branch heads
+- HLA #72 head `f5f967dd5bb90e97867923bada04386ccb511fdb`; base `stage-03/p07-wsc-wse-contracts-v1` at `d8fcad19fb5af72c9601fba409dd540e214663c5`.
+- HLA #73 head `7ef3c13e18294df3978bb0fb4a365bf73692f482`; base #72 branch.
+- HLA #74 head `0aea3aabfd228da40c8632db9fd6a6f3a5da0f2a`; base #73 branch. Exact-head PR run #50904492983 SUCCESS.
+- HLA #75 head `c77374774accc00aae30ef10589fa638cc2d8958`; base #74 branch. Exact-head PR run #50904501058 SUCCESS; workflow is present on both #74 base and #75 head with matching blob SHA `53f859ea1a63b97f144efc780096ce80c7ffc41c`.
+- HLA #76 head `c184e7071f3139f7f1c357846b15ecccc502e700`; base #75 branch. Exact-head PR run #50904250282 SUCCESS.
+- PCS #8 head `4ce3997b44c436c50f5171eeef13ad5813386403`; base `main` at `2f541d1379dd5f17a735a72dd9a1ffdbb9f845fd`. Compare: 13 commits ahead, 0 behind; mergeable=true.
+
+### PR-chain comparison
+- #74 relative to #73: 11 commits ahead, 0 behind; GitHub reports mergeable=true.
+- #75 relative to current #74: 6 commits ahead, 2 behind; GitHub reports mergeable=true. The two behind commits are the later workflow-enablement updates on #74; the workflow file has identical blob SHA on base and head.
+- #76 relative to current #75: 15 commits ahead, 2 behind; GitHub reports mergeable=true. The two behind commits are the later #75 workflow-enablement updates. The compare status is `diverged`, but GitHub's PR metadata currently reports no merge conflict (`mergeable=true`). Recheck after each parent PR integration; do not infer merge readiness solely from this flag.
+- Root HLA base branch `stage-03/p07-wsc-wse-contracts-v1` versus HLA `main`: 282 commits ahead / 82 behind, status `diverged`. The stacked P-07.5 chain targets this stage branch, not `main`; a separate integration/reconciliation decision is required before bringing that stage branch into `main`.
+
+### Final review disposition
+- HLA #72–#76 and PCS #8 remain Draft / Open / Unmerged. No PR merge or main-branch change occurred.
+- Exact-head PR CI: #74 SUCCESS, #75 SUCCESS, #76 SUCCESS. #72 and #73 have no workflow runs associated with their exact heads; do not report CI green for those two PRs.
+- HLA runtime recipe and RT-01 evidence were read back after correction. PCS handoff, RT-01 checkpoint addendum and RT-02 checkpoint were read back. Historical OPEN statements are explicitly superseded by later checkpoint evidence.
+- RT-01 CLOSED; RT-02 CLOSED; RT-04 CLOSED. RT-03 base-aware CA package delta remains UNKNOWN; RT-07 derived-image digest/build receipt remains UNKNOWN. Runtime recipe NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED. Revision-007 FROZEN / UNCHANGED.
+
+### Next step
+Present the verified PR review to the owner. Any merge must be separately authorized and performed in dependency order. Before merging the root HLA chain into `main`, reconcile the 282-ahead / 82-behind stage branch history; do not fast-forward or merge that branch into `main` without a dedicated diff and history review. Continue remaining WS-C gates only within the existing authorization boundary; no runtime image build or provisioning.
+
+
+## 2026-12-22 — HLA Stage 03 integration and PR #78 checkpoint
+
+### Done
+- Resolved the HLA Stage 03 integration conflict on temporary branch `integration/stage-03-p07-wsc-into-main-2026-12-22` using a two-parent merge commit. Main parent: `242ef0756a98a40def74f7c59810860a4cbbb618`; Stage 03 parent: `d8fcad19fb5af72c9601fba409dd540e214663c5`; integration commit: `0a7ff8bba99aa2c4eb19fd1f08882862fe49caed`.
+- Reconciled `PROJECT_STATE.md` and `HANDOFF.md`: retained current main prototype/editorial history, appended Stage 03 Package 2/5/6 checkpoint records, and preserved the newer main handoff rather than replacing it with the older Stage 03 copy.
+- Opened HLA PR #78 from the temporary integration branch to `main`: Draft/Open/Unmerged. Latest head `a2ac65e3576fa03ba24cef98c2654a2f5e159740`; base `main` remains `242ef0756a98a40def74f7c59810860a4cbbb618`.
+- PR #77 is closed/merged into the temporary integration branch only; this does not mean a merge to `main`.
+- HLA project docs read back: `PROJECT_STATE.md` 1.1.88; `HANDOFF.md` 1.3.68. Prototype renderer, CSS, index, author-image manifest, editorial standard, WORK_LOG and CHAT_LOG blob SHAs match `main` exactly.
+
+### Files / commits
+- HLA integration merge: `0a7ff8bba99aa2c4eb19fd1f08882862fe49caed` (59 Stage 03 source paths plus reconciled handoff).
+- HLA documentation follow-up: `1cbb98c42ee66ad4a55a550164cfffe0818abe4d`.
+- HLA CI safeguard and current docs: `a2ac65e3576fa03ba24cef98c2654a2f5e159740`; made `.github/workflows/p07-wsc-arm64-runtime-manifest-audit.yml` manual-dispatch only to prevent automatic package-payload downloads.
+- HLA PR #78: https://github.com/shubinlabs/human-life-architecture/pull/78.
+
+### Checks / disposition
+- Compare `main...integration`: 285 commits ahead, 0 behind; 60 changed paths. Compare Stage 03...integration: 83 commits ahead, 0 behind; 32 main-only paths (including prototype/editorial work) are preserved.
+- Latest PR #78 head exact-head workflows SUCCESS: Mermaid #50907552516; P07-E readiness #50907552537; Debian CA metadata closure #50907552521; Debian snapshot closure #50907552536; Package 5 synthetic growth profile #50907552587.
+- Earlier integration-head run #50907101495 and docs-follow-up run #50907365911 both downloaded `libpq5_17.12-0+deb13u1_arm64.deb` to verify SHA-256 and package metadata. Neither installed it. This is a deviation from the earlier “no .deb payload downloaded or installed” record; it is disclosed in HLA PR #78 and HLA project handoff. The automatic trigger has been removed; no manual dispatch was performed. The separate snapshot closure audits used signed metadata and `apt-get -s` with no package payload download or installation.
+- No target-runtime package installation, image build/provisioning, container/engine startup, PostgreSQL/OpenSearch startup, endpoint test, candidate load or benchmark occurred. Mermaid CLI was installed only as an ephemeral CI validation tool.
+- HLA PRs #72–#76 remain Draft/Open/Unmerged; GitHub reports mergeable/clean and each is ahead of its immediate base with 0 behind. Exact-head CI: #74, #75, #76 SUCCESS; #72 and #73 have no exact-head runs. No PR #72–#76 merge was performed.
+- RT-01 CLOSED; RT-02 CLOSED; RT-04 CLOSED. RT-03 base-aware CA incremental delta UNKNOWN; RT-07 derived-image digest/build receipt UNKNOWN. R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED. Runtime recipe remains NOT BUILD-READY.
+- HLA `main` remains unchanged at `242ef0756a98a40def74f7c59810860a4cbbb618`. HLA PR #78 remains Draft/Open/Unmerged and must not be merged without separate explicit owner approval.
+
+### Next step
+- Owner review of HLA PR #78's 60-file diff and the disclosed CI package-payload download deviation. Keep PR #78 Draft and do not merge. After owner disposition, recheck the separate PR #72–#76 chain against the final base before considering sequential merges.
+
+
+
+## 2026-12-22 — P-07.5 PR #79 metadata-only audit closure checkpoint
+
+### Done
+- Added PR-triggered metadata-only workflow to HLA PR #79; commit `7ba08c99ac6b15c21bf3d7a8de30bddf3230609d`; workflow blob `179da73d18cbaf7e980a3a4b6a96f823e1b5ff48`.
+- Exact-head CI: metadata-only audit run #50916662203 SUCCESS; no-deb guard run #50916662143 SUCCESS.
+- Downloaded and inspected artifact #17486484230 (`p07-wsc-pr-metadata-only-closure`): JSON records 18 ARM64 packages, target `libpq5=17.12-0+deb13u1`, signed-metadata SHA-256 `bd9032e803a1513fa85aea93e9b239cf4ecbebf9ec0f87b5ecd70448f9c1c3bb`; flags confirm no package payload download, no package installation, and no container/image creation. ZIP SHA-256 `0bffec69a64aecd592efefac1a570a09c6a31e04f3af6d21663069bc507b5a79`.
+- PR #78 changed workflows reviewed. The old runtime manifest workflow contained the explicit `.deb` download and is corrected in PR #79. Other changed workflows reviewed: metadata-only CA/snapshot audits, synthetic readiness/growth checks, Python dependency install/import smoke, dependency-lock workflow, and manual-only Package 5 engine benchmark workflow. The latter can start PostgreSQL/OpenSearch service containers but was not run; dependency-lock workflow has write permission and branch-push behavior but was not run. No provisioning or benchmark execution was performed.
+- Historical PR #78 runs #50907101495 and #50907365911 downloaded the package payload; neither installed it. This remains a disclosed historical deviation.
+
+### Files / commits
+- HLA `docs/project/PROJECT_STATE.md`: v1.1.89; commit `0f62a2057787a488c7064bf33ea3e7aa5a1fce3d`; blob `6c8957ddade40e24ec9c2ae41e7c44b32847e5d1`.
+- HLA `docs/project/HANDOFF.md`: v1.3.69; commit `5452515bb2d737a9c4d277e0d271aef36386bf20`; blob `828aabbc1cd7318a5fc5f604dee6952552d2d99a`.
+- HLA PR #79 branch: `fix/p07-wsc-metadata-only-no-deb-download-2026-12-22`.
+- PCS `HLA/CHAT_HANDOFF.md`: updated in this commit.
+
+### Checks
+- Both HLA docs read back after write; version headers, new checkpoint entries and exact evidence identifiers verified.
+- Artifact ZIP opened; JSON parsed; target identity, 18-package count, published digest and all three false flags verified.
+- PR #79 exact-head workflow runs both SUCCESS. PR #78 historic applicable CI runs remain SUCCESS as listed in HLA state; no new unsafe workflow was dispatched.
+- HLA PR #78 and #79 remain Draft/Open/Unmerged. HLA `main` unchanged at `242ef0756a98a40def74f7c59810860a4cbbb618`. PCS PR #8 remains Draft/Open/Unmerged.
+- No merge, provisioning, package installation, image build, container/engine/database startup, endpoint test, candidate load or benchmark. Revision-007 FROZEN / UNCHANGED.
+
+### Decisions
+- Treat Debian's signed-metadata SHA-256 as publisher-declared evidence only, not a byte-level independent verification of a downloaded archive.
+- Preserve the prior package-payload download as a historical deviation; the corrective run does not erase it.
+- Keep PR #78 and #79 unmerged pending separate explicit owner authorization. Do not invoke the manual Package 5 benchmark or write-capable dependency-lock workflow within this scope.
+
+### Open issues
+- RT-03 base-aware CA incremental delta UNKNOWN; RT-07 derived-image digest/build receipt UNKNOWN.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED. Runtime recipe NOT BUILD-READY.
+- Historical `.deb` download deviation remains part of the record; no package was installed in those runs.
+
+### Next step
+- Re-review PR #78's full diff and the corrected CI evidence, then present a final disposition. Any merge requires a separate explicit owner approval. Keep main, provisioning and Revision-007 untouched.
+
+
+## 2026-12-22 — HLA PR #78 final integration-head CI and review checkpoint
+
+### Done
+- Ported the metadata-only WS-C safeguard from PR #79 into HLA PR #78 integration branch as commit `4affe8bc9d70ab6afdd8e2ed9b923eac50e83277`; this was a narrow workflow transplant, not a merge of PR #79.
+- Updated HLA project records on the PR #78 integration branch in commit `2bc66df65a50b05132870afc7348711d744a4c01`: PROJECT_STATE v1.1.89, HANDOFF v1.3.69, WORK_LOG and CHAT_LOG. Read-back confirmed exact blob SHAs: PROJECT_STATE `0eb67adb763da5961f9c2f8edb0749dd7c4d9894`; HANDOFF `ba4c4e7dcd3c4a5bec250579b410640d10713b79`; WORK_LOG `577af75f83692883b73a34c5255bb9641ad13715`; CHAT_LOG `823f15e2ecc80a565a1491c5b715e0f412903808`.
+- Latest HLA PR #78 head is `2bc66df65a50b05132870afc7348711d744a4c01`. All six exact-head checks completed SUCCESS: Mermaid #50917892970; P07-E readiness #50917892907; no-deb payload guard #50917892973; Package 5 synthetic growth #50917892892; Debian CA metadata closure #50917892895; Debian libpq5 signed snapshot closure #50917892897. Mermaid completed ER-view coverage, every fenced Mermaid render and SVG artifact upload.
+- Guard confirms runtime-manifest workflow is metadata-only and manual-dispatch only. Debian snapshot/CA closure audits use signed metadata and simulation; no package payload downloaded by these checks.
+
+### Files / commits
+- HLA integration branch: `integration/stage-03-p07-wsc-into-main-2026-12-22`; latest head `2bc66df65a50b05132870afc7348711d744a4c01`.
+- HLA documentation commit: `2bc66df65a50b05132870afc7348711d744a4c01` (four project docs updated in one commit).
+- This PCS handoff update is recorded in a separate commit on the existing PCS PR #8 branch.
+
+### Checks
+- HLA PR #78 remains Draft/Open/Unmerged; GitHub reports mergeable=true. Compare against HLA main: 287 commits ahead / 0 behind, 64 changed files. HLA main remains `242ef0756a98a40def74f7c59810860a4cbbb618`.
+- Final exact-head CI is fully green on `2bc66df`, not merely on the earlier workflow-transplant commit.
+- Historical CI boundary deviation remains disclosed: runs #50907101495 and #50907365911 downloaded the pinned libpq5 .deb payload but did not install it. The corrective safeguard prevents automatic PR/push execution; it does not erase the historical event.
+- Final diff review: 64 files, comprising the original Stage 03 evidence/integration set plus the three safeguard workflows and four documentation updates. Risk-bearing workflow controls were inspected: dependency-lock workflow has `contents: write` and branch push behavior but was not run; Package 5 benchmark can start PostgreSQL 17 and OpenSearch 2.19.1 service containers on manual dispatch but was not run. Both remain outside authorization.
+- No provisioning, package installation, image build, container/engine/database startup, endpoint test, candidate load or benchmark occurred. Revision-007 remains FROZEN / UNCHANGED.
+
+### Decisions
+- Treat CI as complete for PR #78 latest head, but keep technical CI readiness distinct from merge authorization.
+- Keep PR #78 Draft/Open/Unmerged; PR #79 and PCS PR #8 remain unmerged. Do not merge without separate explicit owner approval.
+- Do not change HLA main, execute provisioning or modify Revision-007.
+
+### Open issues
+- RT-03 base-aware CA incremental delta UNKNOWN; RT-07 derived-image digest/build receipt UNKNOWN.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED. Runtime recipe NOT BUILD-READY.
+- Historical .deb download deviation remains disclosed. Dependency-lock write-capable workflow and manual benchmark workflow were not executed.
+
+### Next step
+- Owner review / disposition of the completed PR #78 diff and the historical CI boundary deviation. If approved, obtain a separate explicit merge authorization; otherwise keep all PRs open and main unchanged.
+
+
+## 2026-12-22 — HLA PR #78 merged into main
+
+### Done
+- Owner explicitly authorized merge after a final pre-merge check. Immediately before merge, PR #78 was Open / Ready for review / mergeable=true, head remained `2bc66df65a50b05132870afc7348711d744a4c01`, and base/main remained `242ef0756a98a40def74f7c59810860a4cbbb618`.
+- All six check-runs on that exact head were completed SUCCESS: Mermaid validation, no-deb payload guard, CA metadata closure, libpq5 signed snapshot closure, P07-E readiness self-test, and Package 5 synthetic growth profile.
+- PR #78 merged using GitHub merge method `merge` (merge commit), with expected head SHA supplied to the merge operation.
+- Merge commit: `ff846b537aa3fdddb6640606ed4bdd41df39b755`; GitHub confirmed `merged=true`.
+- Post-merge read-back confirmed PR #78 CLOSED/MERGED and HLA `main` now points exactly to `ff846b537aa3fdddb6640606ed4bdd41df39b755`.
+
+### Files / commits
+- HLA PR: https://github.com/shubinlabs/human-life-architecture/pull/78
+- HLA merge commit: `ff846b537aa3fdddb6640606ed4bdd41df39b755`.
+- Merged PR head: `2bc66df65a50b05132870afc7348711d744a4c01`.
+- This PCS handoff update is recorded on the existing PCS PR #8 branch in a separate documentation commit.
+
+### Checks
+- Pre-merge exact-head CI: 6/6 SUCCESS.
+- Post-merge: HLA main ref verified at the merge commit; PR #78 state verified CLOSED/MERGED.
+- PR #79 remains OPEN/DRAFT/UNMERGED.
+- PCS PR #8 remains OPEN/DRAFT/UNMERGED.
+- No provisioning, package installation, image build, container/engine/database startup, endpoint test, candidate load or benchmark occurred.
+- Revision-007 remains FROZEN / UNCHANGED. RT-03 and RT-07 remain UNKNOWN; R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; runtime recipe remains NOT BUILD-READY.
+
+### Decisions
+- PR #78 was merged only after the separate explicit owner confirmation, using a merge commit.
+- PR #79 and PCS PR #8 were expressly excluded and were not merged.
+- HLA main now includes the integrated Stage 03 P-07.5 evidence and the metadata-only WS-C safeguards. This does not authorize provisioning or alter Revision-007.
+
+### Open issues
+- Historical CI boundary deviation remains disclosed: earlier runs #50907101495 and #50907365911 downloaded the libpq5 .deb payload without installing it.
+- Dependency-lock workflow with `contents: write` and manual Package 5 benchmark workflow were not executed; they remain separately controlled.
+- RT-03 / RT-07 and P-07.5 gate statuses remain open as above.
+
+### Next step
+- Continue P-07.5 evidence closure from the merged main baseline. Keep PR #79 and PCS PR #8 separate; do not merge either without separate explicit approval. No provisioning or Revision-007 change without new authorization.
+
+
+## 2026-12-22 — HLA P-07.5 continuation after PR #78 merge
+
+### Done
+- HLA PR #78 merged by merge commit after separate owner approval. Merge commit: `ff846b537aa3fdddb6640606ed4bdd41df39b755`; subsequent HLA main activity advanced main to `6bc29f258bb7a4e0d6d65fb73980bb4eca3e1c87`.
+- Reviewed the stale dependent evidence chain PR #72 → #73 → #74 → #75 → #76. Their branch ancestry is 89 commits behind the then-current main and they are not safe to merge as a chain. Their evidence was selectively consolidated into HLA PR #82; original PRs remain separate and unmerged.
+- PR #82 current head: `85fa122e75fc516681711373101e0bbe7234036f`; base main `6bc29f258bb7a4e0d6d65fb73980bb4eca3e1c87`; compare 1 ahead / 0 behind; GitHub reports mergeable=true; PR remains OPEN/DRAFT/UNMERGED.
+- Exact-head PR #82 CI: 4/4 SUCCESS — Mermaid rendering #50924070587; signed Debian CA empty-status comparison #50924070603; RT-02 base-aware libpq5 simulation #50924070598; RT-03 CA base-aware simulation is job #157199706320 within run #50924070603. All four check-runs completed successfully.
+- RT-01 read-only inventory artifact #17481295994 ZIP SHA-256 verified as `ab75a4a30cf55fa9c3356256fe7c64b1b4b9b022e503d82051d9d7221905c985`: 87 installed records (74 arm64, 13 all), four OCI layers downloaded and digest-verified during the previously owner-authorized read-only inspection; only selected dpkg/APT database paths extracted; image not run.
+- RT-02 base-aware simulation artifact #17491037645 ZIP SHA-256 `cb72bee2c256acc256fd0462dff527b4f82333dc379fd9cbf3792344b99ad60a`: 10 new ARM64 packages, 1,070,980 bytes of signed metadata; zero upgrades/removals; no .deb payload downloaded or installed.
+- RT-03 base-aware CA simulation artifact #17491121346 ZIP SHA-256 `5cc3cb3bf37054953971b4da4dddd138b73c090b936e0c20cfc3604018e9dd17`: approved `ca-certificates=20250419+deb13u1:all` already installed; APT summary `0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded`; no package payload download or installation.
+- RT-04 run #50893781397 and artifact #17478411164 were verified: two byte-identical ARM64 uv exports; 15 package/version pairs, 80 SHA-256 references, 3 direct pins. A missing evidence document is included in PR #82.
+- Temporary PRs #81 and #83 were closed without merge as superseded by consolidated PR #82.
+
+### P-07.5 status
+- RT-01 CLOSED; RT-02 CLOSED; RT-03 CLOSED; RT-04 CLOSED.
+- RT-07 remains UNKNOWN; runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED.
+- Revision-007 remains FROZEN / UNCHANGED.
+- No image build, provisioning, package installation, container/engine/database startup, endpoint test, candidate load or benchmark occurred. RT-01's earlier owner-authorized OCI layer inspection is disclosed separately and was read-only.
+
+### Preserved PR boundaries
+- HLA PR #79 remains OPEN/DRAFT/UNMERGED, head `005691811ac912a7551a7d6bd64dab16c6e72bdb`, base `integration/stage-03-p07-wsc-into-main-2026-12-22`; current compare to HLA main: 8 ahead / 5 behind. Do not merge or retarget without separate owner authorization.
+- PCS PR #8 remains OPEN/DRAFT/UNMERGED, head `eafa074a5f8e6884b5803280f48948d5cd4c1a15`, base main; compare 19 ahead / 0 behind. Do not merge without separate owner authorization.
+
+### Next step
+- Owner review of consolidated HLA PR #82; no merge until separate explicit authorization. Continue RT-07 evidence planning without image build or provisioning. Keep PR #79 and PCS PR #8 separate and unmerged.
+
+
+## 2026-12-22 — HLA PR #82 review completed; merge decision pending
+
+### Review outcome
+- Reviewed consolidated HLA PR #82 (20 changed paths) against current HLA main. Main is `03b61423e38dac59316f390607c081d831d01e8b`; PR #82 final head is `cba9f6e06a12c28b08da218a43da20441a8a17fb`; compare 3 ahead / 0 behind; GitHub reports mergeable=true.
+- Review found two fixable issues, both corrected on the PR branch before final CI: (1) stale RT-03 UNKNOWN text in the CA closure and runtime recipe was reconciled to RT-03 CLOSED / zero incremental CA actions, and both document versions/dates updated; (2) RT-02 simulation code now fails if APT reports any upgrades, removals or not-upgraded packages and verifies that newly-installed count equals parsed `Inst` actions. Machine-readable RT-02 evidence now includes the exact action summary/counts.
+- Final exact-head checks: 4/4 SUCCESS — Mermaid #50925966525; RT-02 simulation #50925966288; CA metadata comparison and RT-03 base-aware simulation #50925966302 (two jobs, both SUCCESS).
+- RT-02 artifact #17491543693, ZIP SHA-256 `8deba96d0f113b0593e44cfec80a476d01206c03e7065366cb50cadcab3536ba`; summary `0 upgraded, 10 newly installed, 0 to remove and 0 not upgraded`; 1,070,980 bytes of signed package metadata; no .deb payload download or installation.
+- RT-03 artifact #17491922425, ZIP SHA-256 `38d9104f40bb874a6145e8a6bcfd5da406da5a8cd5ff024eeaf102c8ffcf5e55`; summary `0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded`; no .deb payload download or installation.
+- Mermaid artifact #17490708064, digest `sha256:b9efe27d196ced114e2f04c34953976586f833a1eca05911e14022dd30ba29c1`.
+- PR #82 remains OPEN / DRAFT / UNMERGED. This review is not a merge authorization. The owner must make a separate merge decision.
+
+### P-07.5 disposition
+- RT-01, RT-02, RT-03, RT-04 CLOSED within their bounded evidence scopes.
+- RT-07 remains UNKNOWN; runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED; Revision-007 FROZEN / UNCHANGED.
+- No image build, provisioning, package installation, container/engine/database startup, endpoint test, candidate load or benchmark occurred.
+
+### Preserved PR boundaries
+- HLA PR #79 remains OPEN / DRAFT / UNMERGED, head `005691811ac912a7551a7d6bd64dab16c6e72bdb`, base `integration/stage-03-p07-wsc-into-main-2026-12-22`; compare to current HLA main 8 ahead / 6 behind. Do not merge or retarget without separate authorization.
+- PCS PR #8 remains OPEN / DRAFT / UNMERGED, head `b1cb2b45154d1d1e7641eb44060d0b99cadafa8e`, compare to PCS main 20 ahead / 0 behind. Do not merge without separate authorization.
+
+### Next action
+- Present the HLA PR #82 review result and wait for the owner's separate merge decision. If merge is authorized later, recheck the exact head and all checks immediately before merge. Only after the separate decision may work continue to RT-07 evidence planning; no image build or provisioning without explicit authorization.
+
+
+
+## 2026-12-22 — HLA PR #82 merged after explicit owner authorization
+
+### Done
+- Owner explicitly authorized merge of HLA PR #82 using a merge commit, with immediate exact-head and CI recheck.
+- Pre-merge PR head remained `cba9f6e06a12c28b08da218a43da20441a8a17fb`; base/main was `03b61423e38dac59316f390607c081d831d01e8b`; compare 3 ahead / 0 behind; GitHub reported mergeable=true.
+- Exact-head CI rechecked immediately before merge: all 4 jobs SUCCESS — Mermaid #50925966525; RT-02 simulation #50925966288; CA closure comparison and RT-03 base-aware simulation #50925966302 (both jobs SUCCESS).
+- PR #82 was changed from Draft to Ready for review as the required GitHub transition for merging; no code/head changes resulted.
+- PR #82 merged with method `merge` (merge commit), passing expected head SHA to GitHub. GitHub returned merged=true.
+- Post-merge read-back confirms PR #82 CLOSED/MERGED; merge commit `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`; HLA `main` points exactly to that SHA. Merge commit has the expected two parents: prior main `03b61423e38dac59316f390607c081d831d01e8b` and PR head `cba9f6e06a12c28b08da218a43da20441a8a17fb`.
+
+### Files / commits
+- HLA PR: https://github.com/shubinlabs/human-life-architecture/pull/82
+- HLA merge commit: `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- Merged PR head: `cba9f6e06a12c28b08da218a43da20441a8a17fb`.
+- PCS handoff update committed separately on the existing PCS PR #8 branch.
+
+### Checks
+- Pre-merge exact-head CI: 4/4 SUCCESS.
+- Post-merge HLA PR metadata and `main` branch ref independently read back; both identify the same merge commit.
+- HLA PR #79 remains OPEN / DRAFT / UNMERGED (head `005691811ac912a7551a7d6bd64dab16c6e72bdb`).
+- PCS PR #8 remains OPEN / DRAFT / UNMERGED. Its branch is updated only with this handoff checkpoint; no merge to PCS main.
+- No provisioning, package installation, image build, container/engine/database startup, endpoint test, candidate load or benchmark occurred. Revision-007 remains FROZEN / UNCHANGED.
+
+### Decisions
+- PR #82 merged only under the separate explicit owner authorization, with merge commit strategy and expected-head protection.
+- PR #79 and PCS PR #8 explicitly excluded; neither was merged.
+- The PR #82 merge does not authorize RT-07 image build or provisioning.
+
+### Open issues / current P-07.5 status
+- RT-01, RT-02, RT-03, RT-04 CLOSED within bounded evidence scopes.
+- RT-07 remains UNKNOWN; runtime recipe remains NOT BUILD-READY.
+- R-10 OPEN; R-16 PARTIAL; R-17 OPEN; P07-G04 OPEN; P07-G10 NOT PASSED.
+- Revision-007 FROZEN / UNCHANGED.
+- Historical CI boundary deviation remains disclosed in the preceding checkpoint.
+
+### Next step
+- Continue RT-07 evidence planning only; do not build an image or provision anything without separate explicit authorization. Keep HLA PR #79 and PCS PR #8 unmerged absent their own separate approvals.
+
+
+## HLA RT-07A / RT-07B preparation — 2026-12-22
+
+### Done
+- Created HLA feature branch `docs/p07-rt07-a-b-inputs-procedure-2026-12-22` from verified HLA main `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` (v0.1.0): RT07-A approved input consolidation; RT07-B deterministic procedure contract; explicit blockers and authorization boundaries.
+- Opened HLA PR #86 as Draft/Open/Unmerged: https://github.com/shubinlabs/human-life-architecture/pull/86.
+
+### Files / commits
+- HLA file: `docs/data-model/p07-workstreams/WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md`.
+- HLA commit / PR head: `1c0331af02d0259e8094ea127ff2ae29d954129e`.
+- PCS handoff updated in this PCS PR branch and read-back verified (blob SHA recorded below).
+
+### Checks / review
+- HLA branch compare: 1 commit ahead / 0 behind main; exactly one new documentation file (212 additions, 0 deletions).
+- File read-back verified; PR patch reviewed. No Actions run was returned for the exact head (push and pull_request event queries both empty at checkpoint); no CI success is claimed.
+- PR #86 currently reports mergeable=true, but remains Draft/Open/Unmerged. No merge authorization was given or attempted.
+
+### Decisions / constraints
+- RT07-A PARTIAL: approved base/snapshot/OS/Python/runtime pins consolidated; exact uv ARM64 asset URL/name/SHA-256 still needs recovery and the RT-02 package list must be bound to a deterministic recipe input manifest.
+- RT07-B is specified at contract level only, not implemented. Environment path/stage transfer, exact install invocation, fail-closed binary-only enforcement and final-stage cleanup remain open.
+- Runtime recipe remains NOT BUILD-READY; RT-07 remains UNKNOWN.
+- No image pull, image-layer download/inspection, package archive download/install, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark was performed in this task.
+- RT07-C (image build receipt) and RT07-D (runtime verification) require separate explicit owner authorization. Revision-007 remains FROZEN / UNCHANGED.
+- HLA PR #79 and PCS PR #8 remain Open / Draft / Unmerged; neither was merged.
+
+### Next step
+- Complete the technical review and close the RT07-A/B documentary blockers on the feature branch. Recheck exact-head CI if a relevant workflow is enabled. Then present a separate readiness decision; do not infer build authorization from readiness.
+
+
+### RT-07A/B PR CI update — 2026-12-22
+- After PR #86 was opened, GitHub started pull_request workflow run #50927178416 on exact head `1c0331af02d0259e8094ea127ff2ae29d954129e` (HLA Mermaid validation).
+- At this checkpoint the run is IN_PROGRESS; setup steps succeeded and Mermaid CLI installation is running. No CI success is claimed until the exact-head run completes.
+- PCS handoff read-back blob SHA after this update: `df46d122385335635b477b43364d1e2c372b0897`.
+
+
+## HLA RT-07A/B technical review and CI update — 2026-12-22
+
+### Done
+- Completed technical review of HLA PR #86 and reconciled the RT-07A/B evidence document against the canonical runtime recipe, RT-01 inventory JSON, RT-02 base-aware APT simulation JSON, RT-03 CA simulation, RT-04 installer/export evidence and the immutable RT-04 workflow source.
+- Recovered the previously omitted uv installer identity from successful RT-04 workflow run #50893781397 and immutable source commit `fa7fec2dfd536ef2258c1ffbf823beac5dec7397`: asset `uv-aarch64-unknown-linux-gnu.tar.gz`, target `aarch64-unknown-linux-gnu`, archive SHA-256 `c300afd5f2d31df039fe6a26a2d68a76b62832098c272a43e1e74ab9efd4fbd7`, sidecar SHA-256 `e3aa959ca48bcc3da3ee44646f73dc10cb30558d266e55e302f88f742ac43072`. A-01 is CLOSED as a documentary provenance gap.
+- Corrected the RT-01 references and reconciled status with the canonical digest-bound inventory JSON: 87 installed package records (74 arm64, 13 all), artifact #17481295994; RT-01 remains CLOSED. RT-02 remains CLOSED; RT-03 and RT-04 remain CLOSED within their bounded evidence scopes.
+- Retained A-02 OPEN: the 10-package RT-02 incremental package delta still needs a deterministic, hashed manifest bound to the final recipe input. B-01 through B-05 remain OPEN because the exact environment path/stage transfer, fail-closed install command, final-stage cleanup, executable Dockerfile and build-context/receipt manifest are not implemented.
+- Conclusion: RT07-A PARTIAL; RT07-B contract-level only / not implemented; runtime recipe NOT BUILD-READY.
+
+### Files / commits
+- HLA: `docs/data-model/p07-workstreams/WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md`.
+- HLA feature branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA latest review commit: `eb6f7c71472c9e5366c1749d704acb66951abae8`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; base main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- HLA main was not changed. PR #79 remains Open / Unmerged. PCS PR #8 remains Open / Draft / Unmerged.
+
+### Checks
+- Initial PR #86 Mermaid validation run #50927178416 completed SUCCESS on exact original head `1c0331af02d0259e8094ea127ff2ae29d954129e`.
+- A subsequent run #50927714771 was created for intermediate head `d49ef39f180ad385608ac1f993e7e8915a9f43ee`; it was pending at last check. The final documentation-reference correction advanced the PR to `eb6f7c71472c9e5366c1749d704acb66951abae8`; no workflow run was yet returned for this final exact head. Do not claim final-head CI success until it is observed.
+- No image pull, layer download, package download/install, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark was performed.
+
+### Decisions / authorization boundaries
+- This readiness conclusion is not authorization for RT07-C image build or RT07-D runtime verification.
+- Any image build, layer pull/download or provisioning requires separate explicit owner authorization.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Next step
+- Verify Mermaid CI on exact final PR #86 head `eb6f7c71472c9e5366c1749d704acb66951abae8`; if no run is triggered, inspect PR check/status records and resolve only the documentation-validation gap. No merge or build authorization is implied.
+
+
+### RT-07A/B final exact-head CI and handoff read-back — 2026-12-22
+- Final HLA PR #86 head: `eb6f7c71472c9e5366c1749d704acb66951abae8`.
+- Mermaid validation run [#50927752585](https://github.com/shubinlabs/human-life-architecture/actions/runs/50927752585) completed `completed / success` on that exact head. The sole job `Render repository Mermaid diagrams` completed SUCCESS; ER-view registry coverage and rendering/upload steps succeeded.
+- HLA PR #86 remains OPEN / DRAFT / UNMERGED; mergeable=true; base/main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`. PR body updated to reflect exact-head CI success.
+- HLA main remains unchanged at `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- PR #79 remains OPEN / DRAFT / UNMERGED; no changes or merge.
+- PCS PR #8 remains OPEN / DRAFT / UNMERGED; this handoff is committed only to its existing feature branch.
+- Readiness disposition: RT07-A PARTIAL (A-01 CLOSED, A-02 OPEN); RT07-B contract-level only / NOT IMPLEMENTED (B-01 through B-05 OPEN); runtime recipe NOT BUILD-READY. RT-01/RT-02/RT-03/RT-04 remain CLOSED within their accepted bounded evidence scopes. RT-07 remains UNKNOWN.
+- No image pull/layer download, package download/install, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark was performed. No build/provisioning authorization is implied.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+
+## HLA P-07 RT-07 A-02 closure and B-01..B-05 re-audit — 2026-12-22
+
+### Done
+- Closed A-02 within RT07-A's bounded scope by deriving a deterministic package manifest from the exact RT-02 machine-readable evidence.
+- Source RT-02 JSON SHA-256: `6eb8be254dd72b1125a80be41769684054f3a5e1dc79323cccac70bc36320132`.
+- Manifest: `HLA/docs/data-model/p07-workstreams/evidence/P07_RT02_BASE_AWARE_PACKAGE_MANIFEST_V1.json`; exact-byte SHA-256: `968bd95d00cde88285f387574d24f83fddf6b9424413160397467e3ca74d1c09`; sidecar: `.json.sha256`.
+- Manifest contents: 10 sorted ARM64 package records, 1,070,980 aggregate archive bytes; package filenames, versions, dependency fields, per-package SHA-256 values and sizes. Generator uses Python standard library only and supports `--check`; no APT, package, image or network operation.
+- Canonical HLA runtime recipe updated to v0.1.2 and now binds the exact manifest path, source digest and manifest digest.
+- RT07 evidence package updated to v0.2.1. A-01 and A-02 CLOSED; RT07-A CLOSED within its bounded input-consolidation scope.
+- Re-audited B-01..B-05 independently after A-02 closure. All five remain OPEN:
+  - B-01 environment path / stage-transfer / runtime PATH and entrypoint undefined.
+  - B-02 exact final fail-closed binary-only invocation and hash enforcement not proven as an integrated final-image path; tested ARM64 candidate `uv sync --locked --no-install-project --no-build` remains command-level evidence only.
+  - B-03 same-layer cleanup and final-stage exclusion not implemented.
+  - B-04 executable Dockerfile/build script absent; canonical recipe remains skeleton.
+  - B-05 full build-context manifest/receipt schema absent; A-02 manifest covers only OS package delta.
+- Conclusion unchanged: RT07-B contract-only / not implemented; runtime recipe NOT BUILD-READY.
+
+### Files / commits
+- HLA feature branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA current head: `d497c22a157086b53b22500154489798b929aee3`.
+- New manifest: `docs/data-model/p07-workstreams/evidence/P07_RT02_BASE_AWARE_PACKAGE_MANIFEST_V1.json`.
+- New checksum sidecar: `docs/data-model/p07-workstreams/evidence/P07_RT02_BASE_AWARE_PACKAGE_MANIFEST_V1.json.sha256`.
+- New deterministic generator: `scripts/p07/generate_rt02_package_manifest.py`.
+- New CI workflow: `.github/workflows/p07-rt02-package-manifest.yml`.
+- Updated runtime recipe: `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` v0.1.2.
+- Updated RT-07 package: `WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` v0.2.1.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; head `d497c22a157086b53b22500154489798b929aee3`; base main `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+
+### Checks
+- Independent byte-level verification: RT-02 source SHA-256 matches the source digest recorded inside the manifest; exact manifest bytes match sidecar digest; 10 records and aggregate size 1,070,980 verified; zero-upgrade/removal/not-upgraded invariants retained.
+- Package-manifest CI run [#50928739255](https://github.com/shubinlabs/human-life-architecture/actions/runs/50928739255) completed SUCCESS on exact HLA head `d497c22a157086b53b22500154489798b929aee3`: committed manifest check, SHA-256 sidecar and deterministic regeneration all passed.
+- Mermaid validation run [#50928739232](https://github.com/shubinlabs/human-life-architecture/actions/runs/50928739232) was still running on exact head at handoff update; do not claim success until checked.
+- Earlier package-manifest CI failure #50928451030 was caused only by checksum verification running from repository root while sidecar contained a same-directory filename. Workflow was corrected to `cd` into evidence directory; final exact-head package-manifest run passed.
+- No image pull/layer download, package archive download/install, build, provisioning, container/engine startup, endpoint test, candidate load or benchmark performed.
+- HLA main unchanged; PR #79 and PCS PR #8 remain Open / Draft / Unmerged.
+
+### Decisions / next step
+- RT07-C image build and RT07-D runtime verification each require separate explicit authorization.
+- Do not infer build/provisioning authorization from A-02 closure or CI success.
+- Revision-007 remains FROZEN / UNCHANGED.
+- Next: finish Mermaid CI check on exact HLA PR #86 head; then preserve final exact-head status in this handoff. Continue B-01..B-05 only as static design/specification work unless a separate implementation scope is approved.
+
+
+### RT-07 A-02 final exact-head CI disposition — 2026-12-22
+- Final HLA PR #86 head is `d497c22a157086b53b22500154489798b929aee3`.
+- Package manifest workflow [#50928739255](https://github.com/shubinlabs/human-life-architecture/actions/runs/50928739255): `completed / success` on exact head. Both committed-manifest/source binding check and deterministic regeneration plus SHA-256 sidecar check passed.
+- Mermaid validation workflow [#50928739232](https://github.com/shubinlabs/human-life-architecture/actions/runs/50928739232): `completed / success` on exact head. ER-view coverage, rendering of every fenced Mermaid block and SVG artifact upload passed.
+- PR #86 body updated with A-02 closure, final B-01..B-05 statuses and exact-head CI evidence. PR remains OPEN / DRAFT / UNMERGED.
+- PCS handoff read-back must retain this checkpoint; PCS PR #8 remains OPEN / DRAFT / UNMERGED. No merge performed.
+
+
+## HLA RT-07 B-01 static Python environment specification — 2026-12-22
+
+### Done
+- B-01 was specified and closed at the static-specification level only.
+- New authoritative specification: `docs/data-model/p07-workstreams/WS_C_B01_PYTHON_ENVIRONMENT_STATIC_SPEC_V1.md`, v1.0.0.
+- Canonical HLA runtime recipe updated to v0.1.3; RT-07 evidence package updated to v0.2.2.
+- Contract fixes: `/opt/venv`; base interpreter `/usr/local/bin/python3.13` (Python 3.13.18); same exact pinned ARM64 base digest in builder/final stages; same-path transfer `/opt/venv` → `/opt/venv`; runtime interpreter `/opt/venv/bin/python`; `VIRTUAL_ENV=/opt/venv`; `PATH=/opt/venv/bin:/usr/local/bin:/usr/bin:/bin`; exec-form interpreter entrypoint.
+- Candidate-specific service command is intentionally not guessed; the owning PG-FTS / OS-AUTH / HYBRID runtime profile must supply it in exec form.
+- B-01 is CLOSED for static specification only. Dockerfile implementation and runtime verification remain unclaimed.
+
+### Files / commits
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; current head `73f8cbf220c070fcdaa589e119dd9b4d0a324434`; base main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- New spec: `WS_C_B01_PYTHON_ENVIRONMENT_STATIC_SPEC_V1.md`.
+- Updated recipe: `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` v0.1.3.
+- Updated evidence: `WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` v0.2.2.
+- PR #86 description reflects B-01 closure and does not claim current-head Mermaid success.
+
+### Checks / separate B-01 completeness review
+- Read back all three HLA documents from the feature branch.
+- Confirmed the same venv path, interpreter, transfer path, VIRTUAL_ENV, PATH and interpreter entrypoint are present in both the standalone specification and canonical recipe.
+- Confirmed the evidence package records B-01 CLOSED — STATIC SPECIFICATION ONLY and B-02, B-03, B-04, B-05 OPEN.
+- Confirmed no B-02 work was started.
+- Package-manifest workflow #50931253152 completed SUCCESS on exact HLA head `73f8cbf220c070fcdaa589e119dd9b4d0a324434`.
+- Mermaid validation #50931253399 was pending at handoff time; do not claim it passed until rechecked.
+- This task performed no image-layer or package-archive downloads, package installation, image build, provisioning, container/engine startup, endpoint test or benchmark.
+
+### Decisions / open issues / next step
+- B-01 static specification is complete; Dockerfile implementation and runtime verification remain deferred.
+- B-02, B-03, B-04 and B-05 remain OPEN; runtime recipe remains NOT BUILD-READY.
+- Separate B-01 completeness review completed after the HLA document read-back: PASS. All required paths, same-digest transfer semantics, runtime environment, interpreter entrypoint and ownership boundaries are present and consistent; no unresolved B-01 specification gap was found. B-02 static specification may now begin as the next work item, without implementing or executing installation.
+- No image layers, package archives, package installation, image build, provisioning or runtime action is authorized. Each such action requires separate explicit owner authorization. CI success and B-01 closure do not grant it.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
+
+
+## HLA RT-07 B-02 locked wheel-only installation specification — 2026-12-22
+
+### Done
+- B-02 was specified and closed at the static-specification level only.
+- New authoritative specification: `docs/data-model/p07-workstreams/WS_C_B02_LOCKED_WHEEL_INSTALL_STATIC_SPEC_V1.md`, v1.0.0.
+- Canonical runtime recipe updated to v0.1.4; RT-07 evidence package updated to v0.2.3.
+- Exact intended builder-stage command (NOT executed):
+  ```sh
+  UV_PROJECT_ENVIRONMENT=/opt/venv \
+  uv sync \
+    --locked \
+    --no-install-project \
+    --no-build \
+    --no-cache \
+    --python /usr/local/bin/python3.13
+  ```
+- The command pins environment and interpreter to B-01; `--locked` prevents lock refresh; `--no-install-project` excludes the virtual root project; `--no-build` enforces wheel-only behavior; `--no-cache` prevents persistent cache reuse.
+- Static inspection of `uv.lock` at blob `1b63a253ddbbc5ada48d243705252faf46bc22ab`: 16 package records (15 third-party registry dependencies + one virtual root), 67 wheel artifact records, all wheel records have SHA-256, and all 15 third-party packages have at least one Linux ARM64 / CPython 3.13-compatible wheel.
+- Native ARM64 wheels are present for charset-normalizer 3.5.3 (CPython 3.13), grpcio 1.86.1 (CPython 3.13), and protobuf 7.37.1 (CPython 3.10 abi3); the remaining 12 dependencies have compatible universal wheels.
+- Prior ARM64 dependency audit used uv 0.10.0 / Python 3.13.18 and successfully executed the core command `uv sync --locked --no-install-project --no-build`. This is command-level evidence only, not validation of the exact final invocation or pinned base.
+
+### Files / commits
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; current head `e4502598445d83fdc5a9e7d1bd88c45127eb2735`; base main `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- New B-02 spec: `WS_C_B02_LOCKED_WHEEL_INSTALL_STATIC_SPEC_V1.md`.
+- Updated canonical recipe: `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` v0.1.4.
+- Updated RT-07 evidence: `WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` v0.2.3.
+- PR #86 description updated; B-01/B-02 are marked closed at static-specification level only.
+
+### Checks / B-02 completeness review
+- Read back the B-02 spec, canonical recipe and RT-07 evidence package from the HLA feature branch.
+- Confirmed exact command, venv/interpreter binding, locked behavior, wheel-only/no-build behavior, no-cache rule, default hash verification and fail-closed cases are documented consistently.
+- Re-inspected all 15 third-party lock records: each has a compatible ARM64/Python 3.13 wheel; all 67 wheel records have SHA-256 values; no package archive was downloaded.
+- Confirmed B-03, B-04 and B-05 remain OPEN; runtime recipe remains NOT BUILD-READY.
+- Package-manifest workflow #50931637015 was queued and Mermaid validation #50931637745 pending on exact HLA head `e4502598445d83fdc5a9e7d1bd88c45127eb2735`; recheck before claiming completion.
+- This task did not download image layers or package archives, install packages, build an image, provision, start containers/engines, run endpoint tests or benchmarks.
+
+### Decisions / open issues / next step
+- B-01 and B-02 are CLOSED at static-specification level only; implementation and runtime verification remain unperformed.
+- B-03, B-04 and B-05 remain OPEN. Build-readiness remains NOT BUILD-READY.
+- Next permitted specification task is B-03 (same-layer APT cleanup and final-stage exclusion contract), followed by B-04 and B-05; no executable Dockerfile/build script is being created in this phase.
+- No image layers, package archives, package installation, image build, provisioning or runtime action is authorized. Each such action requires separate explicit owner authorization. CI success does not grant it.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
+
+
+## HLA RT-07 B-03 APT cleanup and stage exclusions — 2026-12-22
+
+### Done
+- B-03 was specified and closed at the static-specification level only.
+- New authoritative specification: `docs/data-model/p07-workstreams/WS_C_B03_APT_LAYER_CLEANUP_AND_STAGE_EXCLUSIONS_STATIC_SPEC_V1.md`, v1.0.0.
+- Canonical runtime recipe updated to v0.1.5; RT-07 evidence package updated to v0.2.4.
+- The exact ten-package RT-02 ARM64 base-aware delta and versions are bound to the deterministic package manifest: 10 packages / 1,070,980 bytes from signed metadata; zero upgrades, removals and not-upgraded packages. The already-installed `ca-certificates=20250419+deb13u1` is excluded from incremental installation.
+- Same-layer contract: snapshot-only signed `apt-get update`, exact version-pinned install with `--no-install-recommends`, `apt-get clean`, deletion of `/var/lib/apt/lists/*` and `/var/cache/apt/archives/*`, and removal of temporary APT sources/configuration in one final-stage Dockerfile `RUN` instruction. Signature validation remains enabled.
+- Temporary snapshot signing material must be supplied through an ephemeral/non-persisting mount or equivalent; it must not be copied into the final image.
+- Builder-only material includes pinned uv installer/tool, any justified fetch/verification utility, caches, temporary artifacts and any future build tools. The final stage excludes these and receives only the approved runtime OS libraries, B-01 `/opt/venv`, and separately enumerated application/runtime inputs.
+- Preserve `/var/lib/dpkg`, runtime libraries, system CA bundle and base-managed trust files; remove only transient recipe-specific APT state and exclude builder-only materials.
+
+### Files / commits
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; current head `725555a3268867ed3e612fe05404c5a8e72a3e80`; base main `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- New B-03 spec: `WS_C_B03_APT_LAYER_CLEANUP_AND_STAGE_EXCLUSIONS_STATIC_SPEC_V1.md`.
+- Updated canonical recipe: `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` v0.1.5.
+- Updated RT-07 evidence: `WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` v0.2.4.
+- PR #86 description updated; B-01/B-02/B-03 are marked closed at static-specification level only.
+
+### Checks / B-03 completeness review
+- Read back B-03 spec, canonical recipe and RT-07 evidence from the HLA feature branch.
+- Parsed the exact ten package/version targets from the B-03 specification and compared them with the RT-02 manifest: exact match, no missing or extra package records.
+- Confirmed the one-RUN APT update/install/clean/list/archive cleanup requirement; temporary snapshot source/key exclusion; builder-only installer/cache/tool separation; final-stage copy boundary; and preservation of dpkg/runtime trust state.
+- Static completeness review: PASS. This is a document/manifest consistency review only, not Dockerfile implementation or image-layer verification.
+- Package-manifest CI run #50932393842 completed SUCCESS on the exact B-03 head `725555a3268867ed3e612fe05404c5a8e72a3e80`. Mermaid validation #50932393914 was IN_PROGRESS on the same exact head at read-back; no success claim is made yet. Earlier package-manifest #50931637015 and Mermaid #50931637745 belong to the previous B-01/B-02 head.
+- No repository indexes, image layers or package archives were downloaded; no APT command, package installation, image build, provisioning, container/engine startup, endpoint test or benchmark was performed.
+
+### Decisions / open issues / next step
+- B-01, B-02 and B-03 are CLOSED at static-specification level only; implementation and runtime verification remain unperformed.
+- B-04 and B-05 remain OPEN. Runtime recipe remains NOT BUILD-READY.
+- Next permitted work: B-04 static Dockerfile/build-script design and review only after B-05 context/receipt requirements are sufficiently specified, or sequence per owner direction; no executable Dockerfile/build script is being implemented or run in this B-03 task.
+- No image-layer/package download, installation, image build, provisioning or runtime action is authorized. Each requires separate explicit owner authorization. CI success does not grant it.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
+
+
+## HLA WS-C RT-07 — B-04/B-05 static contract checkpoint (2026-12-22)
+
+### Done
+- Rechecked HLA PR #86: Draft / Open / Unmerged; HLA main unchanged.
+- B-03 exact-head CI: package-manifest #50932393842 SUCCESS; Mermaid #50932393914 SUCCESS on 725555a3268867ed3e612fe05404c5a8e72a3e80.
+- Added B-04 static implementation dossier WS_C_B04_EXECUTABLE_RECIPE_STATIC_SPEC_V1.md v0.1.0. It binds the future recipe to B-01/B-02/B-03, pinned uv archive/sidecar hashes, Debian key fingerprints/hashes, signed snapshot, ten-package RT-02 manifest and same-RUN cleanup.
+- B-04 remains PARTIAL. No executable Dockerfile is accepted. Remaining gates: immutable BuildKit frontend digest, solver-plan drift assertion, final allow-listed context, candidate-specific exec-form application arguments and build-secret source custody.
+- Added B-05 contract WS_C_B05_BUILD_CONTEXT_AND_RECEIPT_SCHEMA_V1.md v1.0.0 and two Draft 2020-12 schemas: schemas/p07-wsc-build-context-manifest.schema.json and schemas/p07-wsc-build-receipt.schema.json.
+- Added .github/workflows/p07-b04-b05-static.yml for JSON parsing and core contract sanity checks.
+- Updated canonical runtime recipe to v0.1.6 and RT-07 evidence to v0.2.5.
+
+### Files / commits
+- HLA branch: docs/p07-rt07-a-b-inputs-procedure-2026-12-22.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Draft / Open / Unmerged; latest source commit 93d66949a8a88395f9dd48c96e65142b5fbdc8ee; base main 6c25a0bff2ecfbc62ed0dacaa25403614931fb29.
+- B-04 spec, B-05 spec, two schemas, and static CI workflow are committed to the HLA branch.
+
+### Checks
+- Exact B-03-head run #50932393842: SUCCESS.
+- Exact B-03-head Mermaid run #50932393914: SUCCESS.
+- Exact current B-04/B-05 head 93d66949a8a88395f9dd48c96e65142b5fbdc8ee:
+  - package-manifest workflow #50933370064: SUCCESS;
+  - B-04/B-05 static-contract workflow #50933370092: IN_PROGRESS at this read;
+  - Mermaid validation #50933370125: IN_PROGRESS at this read.
+- Static workflow checks JSON parsing and selected contract invariants only. It is not full JSON Schema meta-schema validation and does not validate an actual future manifest/receipt instance.
+
+### Decisions / boundaries
+- B-01, B-02 and B-03 remain CLOSED at static-specification level only.
+- B-04 remains PARTIAL; no executable Dockerfile accepted.
+- B-05 is CLOSED at schema/policy level only; no manifest instance or build receipt exists.
+- Runtime recipe remains NOT BUILD-READY; RT-07 remains UNKNOWN.
+- No image pull/layer download, repository-index/package-archive download, package installation, Dockerfile frontend pull, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark was performed or authorized.
+- CI success does not authorize any prohibited operation. Revision-007 remains FROZEN / UNCHANGED.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge authorization was given.
+
+### Next step
+Recheck exact-head CI #50933370092 and #50933370125. Continue B-04 only in static mode: resolve the frontend digest and specify solver-plan assertion/context allow-list. No build, pull, download, installation, provisioning or runtime action without separate explicit authorization.
+
+
+### CI status correction — exact HLA B-04/B-05 head
+- Mermaid validation #50933370125 completed SUCCESS on exact HLA HEAD 93d66949a8a88395f9dd48c96e65142b5fbdc8ee.
+- B-04/B-05 static-contract workflow #50933370092 completed SUCCESS on the same exact HEAD.
+- Package-manifest workflow #50933370064 also completed SUCCESS on that exact HEAD.
+- PCS handoff read-back below supersedes the earlier in-progress Mermaid status.
+
+
+## HLA WS-C RT-07 — B-04 static implementation completion (2026-12-22)
+
+### Done
+- Revalidated HLA PR #86: Draft / Open / Unmerged; HLA main remains unchanged.
+- B-04 is now CLOSED at static implementation level. Added:
+  - `Dockerfile`: two-stage ARM64 Python dependency runtime; pinned base child digest; immutable Dockerfile frontend index digest `sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e`; pinned uv 0.10.0 archive/sidecar; locked wheel-only environment sync; one final-stage signed-snapshot APT transaction with same-layer cleanup.
+  - `Dockerfile.dockerignore`: default-deny allow-list.
+  - `scripts/p07/assert_rt02_apt_plan.py`: standard-library guard for exact source/manifest/key hashes and the exact ten-package APT simulation result.
+  - `tests/p07/test_assert_rt02_apt_plan.py`: six synthetic simulation tests.
+  - `scripts/p07/generate_wsc_build_context_manifest.py`: deterministic exact-commit B-05 context manifest generator.
+- Candidate-command blocker resolved by defining this as a shared dependency runtime, not a service image: Python interpreter ENTRYPOINT, no baked CMD; candidate-specific module args remain in the candidate launch profile.
+- Secret custody contract defined: external source files only, never committed or copied; ephemeral read-only BuildKit mounts with SHA-256 preflight.
+- B-05 schema extended to bind manifest producer identity and the exact immutable frontend digest.
+- Canonical runtime recipe updated to v0.1.7; B-03 source-implementation cross-reference v1.0.1; RT-07 evidence updated to v0.2.6.
+
+### Files / commit
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Draft / Open / Unmerged.
+- Exact HLA HEAD: `09ad8a2e49f03d90d7b50ac5d6663123bcf64c38`.
+- Base main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- B-04 spec v0.2.0; B-05 contract v1.0.1; canonical recipe v0.1.7; RT-07 evidence v0.2.6.
+
+### Checks / generated pre-build artifact
+- B-04/B-05 static-contract CI [#50936345596](https://github.com/shubinlabs/human-life-architecture/actions/runs/50936345596): SUCCESS on exact HEAD `09ad8a2e49f03d90d7b50ac5d6663123bcf64c38`.
+  - Six synthetic APT plan unit tests: PASS.
+  - B-05 schema JSON parse/invariant checks: PASS.
+  - Dockerfile/context static invariant checks: PASS (no Dockerfile parser or frontend invoked).
+  - Exact-commit B-05 manifest generated and uploaded.
+- B-05 manifest artifact [17495273327](https://github.com/shubinlabs/human-life-architecture/actions/runs/50936345596/artifacts/17495273327), artifact SHA-256 `b5947290766668da343eacf297b8ff1839a09a01773e5ae1e4f7975e80be9bf3`.
+- Manifest exact-byte SHA-256: `6eb17589a26415c08155b54b80b2f48211a4e4775f31be512de1345b645cffd9`; bound source commit `09ad8a2e49f03d90d7b50ac5d6663123bcf64c38`; eight allow-listed file records.
+- Package-manifest CI [#50936345563](https://github.com/shubinlabs/human-life-architecture/actions/runs/50936345563): SUCCESS on exact HEAD.
+- Mermaid validation [#50936345578](https://github.com/shubinlabs/human-life-architecture/actions/runs/50936345578): IN_PROGRESS at this checkpoint; update after final completion.
+- Static workflow creates only a JSON manifest/checksum artifact; it does not build or download any image/package/frontend.
+
+### Decisions / boundaries
+- B-01/B-02/B-03: CLOSED at static specification level.
+- B-04: CLOSED at static implementation level only.
+- B-05: CLOSED at schema/policy level; exact-commit manifest artifact generated. No build receipt exists.
+- Overall build readiness remains NOT BUILD-READY / BUILD NOT AUTHORIZED: external Debian key files are not presented; builder/BuildKit/Buildx identity is not recorded; Dockerfile parser/frontend validation is not run.
+- No image pull/layer download, Dockerfile frontend pull, package-index/archive download, uv installer download, APT/uv execution, package installation, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark.
+- CI success does not authorize any prohibited operation. Revision-007 remains FROZEN / UNCHANGED.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge authorization given.
+
+### Next step
+No additional static B-04 blocker remains. Keep build/provisioning blocked until a separate explicit owner authorization. External key material and builder identity must be established before any future build request.
+
+
+### Exact-head CI final correction — 2026-12-22
+All three HLA CI runs completed SUCCESS on exact HLA HEAD `09ad8a2e49f03d90d7b50ac5d6663123bcf64c38`:
+- package manifest #50936345563;
+- B-04/B-05 static contracts #50936345596;
+- Mermaid validation #50936345578.
+
+The B-04/B-05 run uploaded artifact 17495273327. The generated manifest SHA-256 is `6eb17589a26415c08155b54b80b2f48211a4e4775f31be512de1345b645cffd9`; artifact ZIP SHA-256 is `b5947290766668da343eacf297b8ff1839a09a01773e5ae1e4f7975e80be9bf3`. The earlier in-progress Mermaid status is superseded. These are static checks/artifacts only, not Dockerfile parser validation or build evidence.
+
+
+## HLA WS-C RT-07 packages 1–2 — external inputs and builder identity (2026-12-22)
+
+### Done
+- Rechecked HLA PR #86: Draft / Open / Unmerged; feature branch `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`; latest HLA head `a71af82171ec05fd25e4a819be3ba57d52ee3f01`; base `main` remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- Added HLA register `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md` v1.0.0.
+- Package 1: recorded the two external BuildKit secret IDs/targets, exact SHA-256 pins and primary fingerprints. Identified the official Debian `debian-archive-keyring` 2025.1 Trixie source tree and the Trixie archive/security key source objects as provenance candidates. Exact key bytes have not been supplied or downloaded; independent byte-hash/fingerprint preflight remains pending.
+- Package 2: documented the complete builder identity record and a read-only capture contract. No actual intended builder is connected/identified; no Docker/Buildx/BuildKit command was run, and no builder was bootstrapped.
+- Extended `.github/workflows/p07-b04-b05-static.yml` to include the new register in its PR path filter and add static assertions for the two exact key pins, secret IDs, and no-bootstrap boundary.
+- HLA PR #86 body updated with this checkpoint. PR remains Draft/Open/Unmerged.
+
+### Files / commits
+- HLA register: `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`.
+- HLA workflow: `.github/workflows/p07-b04-b05-static.yml`.
+- HLA feature HEAD: `a71af82171ec05fd25e4a819be3ba57d52ee3f01`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86.
+- HLA main unchanged at `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+
+### Checks
+- Both changed files were fetched back from the feature branch. Register read-back confirmed both hashes, both fingerprints, and explicit NOT PRESENTED / NOT RECORDED states. Workflow read-back confirmed the path filter, new validation step and no-bootstrap invariant.
+- No GitHub Actions run or combined status was yet visible for exact head `a71af82171ec05fd25e4a819be3ba57d52ee3f01` at this read. Do not report CI success until a run completes on that exact head.
+- Static CI, when triggered, validates documentation/source invariants and generates only the existing pre-build manifest artifact; it does not pull or parse the Dockerfile frontend and does not build an image.
+
+### Decisions / boundaries
+- Package 1 remains OPEN until both exact external key files are supplied through an approved secret channel and independently pass SHA-256 and primary-fingerprint checks against the pinned values.
+- Package 2 remains OPEN until the actual intended builder is inspected read-only and its Docker/Buildx/BuildKit identity, driver, node/platform and relevant configuration are recorded.
+- GitHub-hosted static CI runner identity is not a substitute for the actual future build builder.
+- Overall status remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+- No key download, Dockerfile frontend pull/parser validation, image-layer pull, package-index/archive download, uv installer download, APT/uv execution, package installation, builder bootstrap, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark.
+- Revision-007 remains FROZEN / UNCHANGED. HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge or main-branch update authorized.
+
+### Next step
+Obtain the two exact external key files through an approved secret channel and make the actual intended builder available for read-only identity capture. If either is unavailable, retain the corresponding package as OPEN. Only after both packages close, perform the combined Pre-Build Readiness Review (package 3); that review still does not authorize build or provisioning.
+
+
+### Exact-head CI update — RT-07 packages 1–2 (2026-12-22)
+All checks are tied to HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f01`:
+- B-04/B-05 static contracts [#50937299118](https://github.com/shubinlabs/human-life-architecture/actions/runs/50937299118): SUCCESS. New external-input/builder-register invariants passed; synthetic APT tests, B-05 schema invariants, static Dockerfile/context checks, exact-commit manifest generation and upload all passed.
+- RT-02 package manifest [#50937299405](https://github.com/shubinlabs/human-life-architecture/actions/runs/50937299405): SUCCESS.
+- Mermaid validation [#50937299247](https://github.com/shubinlabs/human-life-architecture/actions/runs/50937299247): IN_PROGRESS at this read; final conclusion must be added after completion.
+- These checks do not pull or parse the Dockerfile frontend and do not build an image. Package 1 and package 2 remain OPEN because the exact external key bytes and actual intended builder identity are still missing.
+
+
+### Mermaid exact-head CI final correction — 2026-12-22
+- Mermaid validation [#50937299247](https://github.com/shubinlabs/human-life-architecture/actions/runs/50937299247) completed SUCCESS on exact HLA feature HEAD `a71af82171ec05fd25e4a819be3ba57d52ee3f01`.
+- Together with B-04/B-05 static contracts #50937299118 and RT-02 package manifest #50937299405, all three observed HLA CI runs on this exact HEAD are SUCCESS.
+- PCS PR #8 was updated with the RT-07 packages 1–2 checkpoint; it remains Draft/Open/Unmerged.
+
+
+### CI execution-boundary note — Mermaid validation (2026-12-22)
+- The exact-head Mermaid validation run #50937299247 completed SUCCESS, but its job log/step summary shows that the existing workflow executed the step named **Install pinned Mermaid CLI** before rendering diagrams.
+- This is separate from Dockerfile frontend, APT and uv operations; no Dockerfile parser/build was invoked. However, the Mermaid tool-install step may fetch npm package artifacts. The run's step summary does not establish whether all dependencies were already cached, so package-fetch activity cannot be ruled out.
+- Record this as a bounded CI execution-boundary caveat, not as evidence of Dockerfile build or runtime readiness. Do not trigger further package-installing validation workflows until the package-download boundary is explicitly clarified.
+
+
+## HLA WS-C RT-07 — GitHub Actions ARM64 builder capture procedure (2026-12-22)
+
+### Done
+- Owner selected GitHub Actions as the intended HLA build environment.
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_GITHUB_ACTIONS_ARM64_BUILDER_CAPTURE_PROCEDURE_V1.md` v1.0.0 to the existing HLA feature branch.
+- Proposed `ubuntu-24.04-arm` for the fixed `linux/arm64/v8` target. This is a proposed runner label, not a captured builder identity.
+- Procedure defines read-only capture of runner image revision, OS/architecture, Docker context name, Docker client/server versions, Buildx version, currently selected builder, driver, redacted endpoint class, node/platforms and BuildKit version. It explicitly prohibits bootstrap, builder creation/switching, daemon lifecycle operations, tool installation, image/package pulls, build and provisioning.
+- Procedure accounts for GitHub-hosted runner ephemerality: a future separately authorized build must repeat and compare the capture in the same job before any build operation.
+- HLA external-input/builder register updated to record the owner direction and cross-reference the procedure.
+
+### Files / commits
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — expected to remain Draft/Open/Unmerged; no merge requested.
+- New procedure: `WS_C_RT07_GITHUB_ACTIONS_ARM64_BUILDER_CAPTURE_PROCEDURE_V1.md` v1.0.0.
+- Updated register: `WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`.
+- HLA main remains unchanged; Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks / limitations
+- Procedure and register must be read back from the feature branch after the updates.
+- No capture workflow was added or run. No Docker/Buildx command was executed; actual Docker Engine, Buildx, selected builder and BuildKit identity remain NOT RECORDED.
+- No new CI run is claimed. The existing Mermaid workflow's possible npm package-fetch caveat remains unresolved; do not trigger package-installing validation workflows until that boundary is clarified.
+
+### Decisions / open issues / next step
+- GitHub Actions is the owner-selected environment; `ubuntu-24.04-arm` remains a proposed ARM64 runner label pending execution/capture.
+- Package 2 remains OPEN until actual read-only identity evidence is captured and accepted.
+- Package 1 remains OPEN pending both exact Debian signing-key files and independent SHA-256/fingerprint preflight.
+- Package 3 (Pre-Build Readiness Review) must wait until Packages 1 and 2 close.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED. No frontend pull/parser validation, image/package download, package installation, build, provisioning, container startup, endpoint test, candidate load or benchmark is authorized.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; no merge or main update authorized.
+
+## HLA WS-C RT-07 — GitHub Actions ARM64 builder identity captured (2026-12-22)
+
+### Done
+- Owner authorized a strictly read-only GitHub Actions runner/builder identity capture.
+- Added .github/workflows/p07-rt07-gha-builder-capture.yml on the existing HLA feature branch. The workflow is push-triggered only for changes to this workflow on that branch, runs on ubuntu-24.04-arm, has no checkout/setup/install actions, and uses one inline Python standard-library capture step.
+- Successful final capture: https://github.com/shubinlabs/human-life-architecture/actions/runs/50938910229
+- Capture commit: dde1bc11bf767da5167f798c206fa80d9585b44b.
+- Redacted capture record SHA-256: c2cbe5c1a8e10e74f76c74e3039aa567c1258c0fe4306b14c4b91c3da339e5a5.
+- Captured at 2026-12-22T00:50:36Z.
+
+### Captured identity
+- Runner: GitHub-hosted ubuntu-24.04-arm, ARM64/aarch64, Ubuntu 24.04.5 LTS, runner image ubuntu24-arm64 version 20261213.212.1.
+- Docker context: default; endpoint transport unix; host/path redacted.
+- Docker CLI: 28.0.4, API 1.48, commit b8034c0.
+- Docker Engine: 28.0.4, API 1.48, commit 6430e49.
+- Buildx: v0.39.1, commit 334b63fe2bb0f0e89a8fd067704a0d113f57ec25.
+- Selected existing builder: default, driver docker, node default, status running at capture.
+- BuildKit: v0.20.2; separate image digest N/A for Docker driver (Engine-integrated BuildKit).
+- Advertised platforms include linux/arm64, satisfying the ARM64 capability check for linux/arm64/v8.
+
+### Checks / limitations
+- Final read-only capture job passed. Two initial attempts failed closed because the parser expected a top-level BuildKit version; parsing was corrected to read node-level output, then the final capture passed. No builder or daemon state was changed.
+- No --bootstrap, builder create/switch/remove, daemon lifecycle operation, image pull, Dockerfile frontend/parser validation, package-index/archive download, package installation, build, provisioning, container launch, endpoint test, candidate load or benchmark was performed.
+- Existing PR static-contract workflow automatically ran on the PR update; it is separate from capture and performs static checks/manifest generation only. The separate Mermaid tool-install caveat remains unresolved and no Mermaid workflow was triggered here.
+- Endpoint host/path and raw Docker context metadata were intentionally not recorded.
+- The evidence identifies one ephemeral runner instance only.
+
+### Decisions / open issues / next step
+- Package 2: CAPTURED — PENDING OWNER ACCEPTANCE. Do not mark CLOSED until the owner reviews and accepts the captured profile.
+- Package 1 remains OPEN pending exact Debian key bytes and independent SHA-256/fingerprint checks.
+- Package 3 Pre-Build Readiness Review remains NOT STARTED until Packages 1 and 2 are formally closed.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED. No build or provisioning permission is implied.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged; main unchanged; Revision-007 FROZEN / UNCHANGED.
+
+
+### Automatic Mermaid workflow caveat — follow-up on PR documentation update (2026-12-22)
+- Updating the HLA RT-07 documents on the PR branch automatically triggered the repository's existing Mermaid validation workflow [#50939014903](https://github.com/shubinlabs/human-life-architecture/actions/runs/50939014903). This was not part of the owner-authorized read-only builder capture.
+- At the last observed step read-back, Checkout had completed, Set up Node.js was in progress, and Install pinned Mermaid CLI was still pending. Therefore no claim is made that the Mermaid CLI or npm packages were downloaded in this run; package-fetch activity remains possible if the workflow continues.
+- The available GitHub connection in this session exposes workflow reads but no workflow-cancel action. No further HLA commits or workflow triggers will be made. If strict prevention of the pending install is required, cancel run #50939014903 in the GitHub Actions UI.
+- The capture workflow itself remains successful and read-only. Static-contract CI #50939014960 and RT-02 package-manifest CI #50939014961 completed SUCCESS on HLA head 838c1436a7cb0d10944e4b879493db52f57edba5.
+
+
+### Mermaid workflow status correction — latest read-back (2026-12-22)
+- Mermaid run #50939014903 advanced beyond setup: Set up Node.js and Set up Python completed; **Install pinned Mermaid CLI is now IN_PROGRESS**. The possibility of npm package downloads is therefore immediate; whether any package bytes have already been fetched is not confirmed from the step summary.
+- This run was automatically triggered by the HLA PR documentation update, not by the read-only capture workflow. The available GitHub connection does not provide a workflow-cancel operation. Owner action is required to cancel run #50939014903 in GitHub Actions if the package-install boundary must be enforced.
+
+
+## HLA WS-C RT-07 — Package 2 owner acceptance (2026-12-22)
+
+### Done
+- Owner explicitly accepted Package 2 — the captured GitHub Actions ARM64 runner/builder identity profile.
+- Acceptance evidence: read-only capture run [#50938910229](https://github.com/shubinlabs/human-life-architecture/actions/runs/50938910229), capture commit `dde1bc11bf767da5167f798c206fa80d9585b44b`, redacted record SHA-256 `c2cbe5c1a8e10e74f76c74e3039aa567c1258c0fe4306b14c4b91c3da339e5a5`.
+- Recorded the explicit owner acceptance as a comment on HLA PR #86; no HLA branch commit or workflow trigger was created for this acceptance.
+
+### Decisions / boundaries
+- Package 2: OWNER-ACCEPTED. The accepted evidence is one ephemeral GitHub-hosted `ubuntu-24.04-arm` runner instance with Docker driver and Engine-integrated BuildKit. Any future separately authorized build job must recapture and compare its own in-job builder identity.
+- Package 1 remains OPEN until both exact Debian public key files pass the pinned SHA-256 and primary-fingerprint checks.
+- Package 3 Pre-Build Readiness Review remains NOT STARTED; it must wait for Package 1 closure and formal Package 2 closure in the canonical register.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED. Acceptance does not authorize frontend/image/package downloads, parser validation, installation, image build, provisioning, container startup, endpoint/runtime tests, candidate load or benchmarks.
+- Revision-007 remains FROZEN / UNCHANGED.
+- HLA PR #86 remains Draft/Open/Unmerged; no merge or main update authorized.
+
+### Files / commits / checks
+- HLA PR #86 acceptance comment posted; PR branch and HEAD were not changed by this action.
+- PCS branch: `docs/hla-wsc-runtime-recipe-status-sync-2026-12-21`.
+- PCS handoff updated and read-back verification required.
+- No CI run was triggered by the acceptance comment or PCS handoff update.
+
+### Next step
+Synchronize the HLA RT-07 external-input/builder register to reflect owner acceptance without triggering the Mermaid npm-install workflow; keep Package 1 and all build/runtime operations blocked.
+
+
+### Mermaid run #50939014903 — final status correction (2026-12-22)
+- Read-only job summary now confirms the automatically triggered Mermaid workflow completed SUCCESS.
+- The step **Install pinned Mermaid CLI** completed SUCCESS, followed by Mermaid validation/rendering and artifact upload. The workflow therefore did execute its tool-install step; whether npm bytes were fetched from the network or served from cache is not established by the step summary.
+- This run was not part of the owner-authorized builder capture. Do not describe it as cancelled or as a no-install run. No additional HLA workflow was triggered by the Package 2 acceptance comment.
+- This correction supersedes the preceding note that the install step was still in progress.
+
+
+## HLA WS-C RT-07 — Package 1 Debian signing-key verification (2026-12-22)
+
+### Done
+- Owner retrieved both official Debian `debian-archive-keyring` 2025.1 Trixie key files locally; key bytes remain outside Git, PCS, PR attachments, CI artifacts and image context.
+- `debian-archive-trixie-automatic.asc`: 11,861 bytes; SHA-256 `6f1d277429dd7ffedcc6f8688a7ad9a458859b1139ffa026d1eeaadcbffb0da7`; primary OpenPGP v4 fingerprint `04B54C3CDCA79751B16BC6B5225629DF75B188BD`.
+- `debian-archive-trixie-security-automatic.asc`: 11,873 bytes; SHA-256 `844c07d242db37f283afab9d5531270a0550841e90f9f1a9c3bd599722b808b7`; primary fingerprint `5E04A1E3223A19A20706E20F9904613D4CCE68C6`.
+- Both byte lengths, SHA-256 values and primary fingerprints match the existing immutable pins. The automatic key's fingerprint was computed from its OpenPGP v4 primary public-key packet using Python standard-library parsing because local GPG and third-party Python OpenPGP packages were unavailable. The security key's fingerprint was previously verified with GPG.
+- No package/tool installation was performed; no key bytes were committed.
+
+### Files / PR
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86.
+- A PR comment records both key verification results and the scope boundary.
+- HLA PR #86 was read as Open / Draft / Unmerged, head `838c1436a7cb0d10944e4b879493db52f57edba5`; HLA main remains unchanged at `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- Canonical HLA register update is deliberately pending: the existing `.github/workflows/mermaid-validation.yml` runs on every PR update and includes `npm install --global @mermaid-js/mermaid-cli@11.4.2`. Updating the HLA register on PR #86 would automatically trigger that package-installing workflow. No new HLA commit was made, to preserve the no-package-install boundary. The PR comment records the evidence without triggering Actions.
+
+### Decisions / boundaries
+- Package 1 evidence is complete and matches all existing pins; the canonical HLA register has not yet been synchronized and must not be described as formally CLOSED there until that update is safely completed.
+- Package 2 remains owner-accepted based on capture run #50938910229; the canonical register still needs its formal status synchronization.
+- Package 3 Pre-Build Readiness Review remains NOT STARTED.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+- No Dockerfile frontend pull/parser validation, image/layer pull, package-index/archive download, uv installer download, APT/uv execution, package installation, image build, provisioning, container/engine startup, endpoint test, candidate load or benchmark is authorized.
+- Revision-007 remains FROZEN / UNCHANGED. HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No main update or merge is authorized.
+
+### Next step
+Resolve the HLA Mermaid workflow's automatic npm-install trigger before synchronizing the canonical HLA register. Then update the register with Package 1 verification and Package 2 owner acceptance, read it back, and run only validations that do not cross the package-download/install boundary. Do not begin Package 3 until the canonical register is synchronized and the owner separately authorizes the next stage.
+
+
+## HLA WS-C RT-07 — Mermaid workflow guard and canonical register sync (2026-12-22)
+
+### Done
+- Owner authorized modification of HLA Mermaid validation workflow in existing feature branch / PR #86; no new branch, main update or merge.
+- Updated `.github/workflows/mermaid-validation.yml` so a standard-library Python detection job compares fenced Mermaid blocks between base/head revisions. Mermaid CLI installation and rendering are in a separate conditional job and run only when the actual fenced Mermaid block contents change.
+- The detector-only job completed successfully on intermediate HLA head `39788dcda875929b11a574da5106908594b9a000`: Mermaid run [#50942241707](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942241707). Its detection job succeeded and the rendering/install job was **SKIPPED**. No Mermaid CLI install step ran in that run.
+- Updated canonical HLA register `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`:
+  - Package 1 CLOSED: both official Debian Trixie key files passed byte-length, SHA-256 and primary fingerprint checks; exact values and verification method are recorded in §2.5.
+  - Package 2 CLOSED — OWNER ACCEPTED: read-only builder capture run #50938910229 and owner acceptance recorded in HLA PR #86.
+  - Package 3 Pre-Build Readiness Review NOT STARTED.
+  - Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+- HLA register read-back verified status line `PACKAGE 1 CLOSED — PACKAGE 2 CLOSED (OWNER ACCEPTED) — PACKAGE 3 NOT STARTED`, both exact fingerprints/hashes and no stale “not presented/not recorded/open” claims.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86.
+
+### Files / commits
+- HLA workflow commit: `39788dcda875929b11a574da5106908594b9a000`; workflow blob SHA after read-back: `bb042abbd381161dc47f4ecad4488dae1f62d5cb`.
+- HLA register commit: `b2dd9c0db05fc9f28014af737bb66b5269f331f0`; register blob SHA after read-back: `1dab3053fb2373f8a328c2016167c8305d05e9d0`.
+- Current HLA PR #86 head at last read: `b2dd9c0db05fc9f28014af737bb66b5269f331f0`; base/main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`; PR remains Open / Draft / Unmerged.
+
+### Checks / pending
+- Static-contract CI on intermediate head `39788dcda875929b11a574da5106908594b9a000`: [#50942241695](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942241695) SUCCESS. It ran synthetic APT tests, schema checks, static Dockerfile/context checks, RT-07 register invariants and metadata-only manifest generation; no Dockerfile parser/build.
+- RT-02 package manifest CI on intermediate head: [#50942241709](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942241709) SUCCESS.
+- On latest register head `b2dd9c0db05fc9f28014af737bb66b5269f331f0`, Mermaid detector, RT-02 and static-contract runs were queued at last status read: Mermaid [#50942311494](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942311494), RT-02 [#50942311492](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942311492), static contracts [#50942311479](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942311479). Their final conclusions must be read before claiming latest-head CI passed.
+- The latest-head Mermaid workflow is designed to run only the no-install detector unless Mermaid fenced blocks changed. Verify its job summary shows render/install job skipped before concluding no install occurred for that head.
+
+### Boundaries / next step
+- No new package installation, image/frontend pull, package archive/index download, Dockerfile parser/frontend validation, image build, provisioning, container startup, endpoint test or benchmark was authorized by this workflow change.
+- The previous Mermaid run #50939014903 did complete its Mermaid CLI install step; the new guard does not retroactively change that historical event.
+- Revision-007 remains FROZEN / UNCHANGED. No PR merged and no main update.
+- Package 3 remains NOT STARTED pending separate explicit owner authorization. Do not treat closure of Packages 1–2 as build authorization.
+
+
+### RT-07 closure invariant correction — latest HLA head (2026-12-22)
+- The first static-contract run on HLA head `b2dd9c0db05fc9f28014af737bb66b5269f331f0`, run [#50942311479](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942311479), failed only at the RT-07 register invariant step because the test still required the obsolete phrases `NOT PRESENTED` and `NOT RECORDED`.
+- Updated `.github/workflows/p07-b04-b05-static.yml` to assert the new formal status line and closure evidence: Package 1 CLOSED, Package 2 CLOSED (OWNER ACCEPTED), Package 3 NOT STARTED, plus explicit package-closure statements and the unchanged NOT BUILD-READY boundary.
+- Static workflow commit: `2b56b38dbdbc4b5fa1d380e17ea3a3e12cc2c508`; workflow blob SHA read-back: `d446cc57cdc176c504597c9cadc3faf62959dbac`.
+- At last status check, no workflow run had yet appeared for commit `2b56b38dbdbc4b5fa1d380e17ea3a3e12cc2c508`. The revised static-contract CI must be observed on this exact head before declaring the invariant check passed.
+- Mermaid detector on previous register head `b2dd9c0db05fc9f28014af737bb66b5269f331f0` completed SUCCESS; its render/install job was SKIPPED. RT-02 CI on that head completed SUCCESS.
+- No new package installation, image/frontend pull, package archive/index download, parser/build, provisioning or runtime operation was authorized. No PR merge or main update. Package 3 remains NOT STARTED.
+
+
+### Exact-head CI final status — HLA head `2b56b38dbdbc4b5fa1d380e17ea3a3e12cc2c508` (2026-12-22)
+- P-07 B-04/B-05 static contracts [#50942416412](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942416412): SUCCESS. The updated RT-07 closure invariants passed; synthetic APT tests, schemas, static Dockerfile/context checks and exact-commit metadata manifest generation/upload also passed.
+- RT-02 package manifest [#50942416235](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942416235): SUCCESS.
+- HLA Mermaid validation [#50942416397](https://github.com/shubinlabs/human-life-architecture/actions/runs/50942416397): SUCCESS. Detector job passed; render/install job was SKIPPED. No Mermaid CLI installation occurred on this exact head.
+- Exact-head CI confirms the Mermaid guard, register status synchronization and static contract assertions. It does not authorize image/frontend/package downloads, installation, parser/build, provisioning, container startup, runtime tests or benchmarks.
+- HLA PR #86 remains Open / Draft / Unmerged; HLA main remains unchanged. Package 1 and Package 2 are CLOSED in the canonical register; Package 3 remains NOT STARTED. Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+
+
+## HLA WS-C RT-07 — Package 3 Pre-Build Readiness Review (2026-12-22)
+
+### Done
+- Owner explicitly authorized starting Package 3 — Pre-Build Readiness Review.
+- Completed a static/read-only review of HLA PR #86 at pre-review HEAD `2b56b38dbdbc4b5fa1d380e17ea3a3e12cc2c508`.
+- Review outcome: **PACKAGE 3 REVIEW COMPLETE — NOT READY**. Overall remains **NOT BUILD-READY / BUILD NOT AUTHORIZED**.
+- Reconciled stale Package 2 acceptance wording and Package 3 status in the canonical RT-07 register. The current register has no remaining NOT STARTED / PENDING OWNER ACCEPTANCE wording.
+- Updated the B-04 static review and canonical runtime recipe with the current readiness disposition.
+- Updated the static CI invariant to assert the completed Package 3 review state.
+- Updated HLA PR #86 description with the review outcome and final exact-head validation.
+
+### Files
+- Added `docs/data-model/p07-workstreams/WS_C_RT07_PACKAGE_3_PRE_BUILD_READINESS_REVIEW_V1.md`.
+- Updated `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`.
+- Updated `docs/data-model/p07-workstreams/WS_C_B04_EXECUTABLE_RECIPE_STATIC_SPEC_V1.md`.
+- Updated `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`.
+- Updated `.github/workflows/p07-b04-b05-static.yml` to enforce the current Package 3 disposition.
+
+### HLA branch / PR / commits
+- Branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86.
+- Final HLA HEAD: `baee01a87e2484ca2bf5f97acf48bd9bbfdd1ad6`.
+- HLA base/main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`; no main update.
+- Review-related commits include `0bd805d294f03faf1b557564c16c5d7dbe763550`, `4be9512444cc333e554504c369d40ce48fccbfc9`, `bf8855803ffd535d267c70fe9e850d7983846e9b`, `1c94f05a15e81ba56259775fd474682ecdb66788`, `631501d4579bf2baa369224ce2c1f47b509f7e6e`, and final static workflow commit `baee01a87e2484ca2bf5f97acf48bd9bbfdd1ad6`.
+
+### Checks
+- On final exact HLA HEAD `baee01a87e2484ca2bf5f97acf48bd9bbfdd1ad6`:
+  - RT-02 package manifest run [#50943608974](https://github.com/shubinlabs/human-life-architecture/actions/runs/50943608974): SUCCESS.
+  - B-04/B-05 static contracts [#50943608948](https://github.com/shubinlabs/human-life-architecture/actions/runs/50943608948): SUCCESS. Synthetic APT tests, selected schema checks, static Dockerfile/context checks, Package 3 register invariants, exact-commit manifest generation/upload passed.
+  - Mermaid validation [#50943609010](https://github.com/shubinlabs/human-life-architecture/actions/runs/50943609010): SUCCESS. Detector passed; render/install job SKIPPED. No Mermaid CLI installation on this exact head.
+- Exact-head B-05 manifest artifact ID `17499635471`; artifact ZIP SHA-256 `122748725ef9391e375ec1ec7530f37d8c92a68a3850245eea496d83067dea0b`. Artifact was not downloaded or inspected.
+- HLA docs and workflow were read back from final HEAD. PR #86 remains Draft/Open/Unmerged.
+
+### Decisions
+- Package 1: CLOSED — both Debian key files owner-verified locally by byte length, SHA-256 and primary fingerprint. Key bytes remain outside repository and CI.
+- Package 2: CLOSED — actual ARM64 GitHub-hosted Docker-driver builder identity captured and owner-accepted; future build job must recapture its ephemeral identity in-job.
+- Package 3: REVIEW COMPLETE — NOT READY.
+- B-01 through B-04: PASS at static specification/source level only.
+- B-05: PARTIAL — schemas parse and selected invariants pass; generated manifest instance is not validated against the complete schema.
+- No merge of HLA PR #86, HLA PR #79 or PCS PR #8; no change to HLA main.
+- Revision-007 remains FROZEN / UNCHANGED.
+
+### Open issues
+1. Secure ephemeral BuildKit secret delivery for both verified Debian keys is not provisioned/demonstrated.
+2. Actual future build job must recapture/compare the builder identity and record relevant BuildKit configuration/entitlements.
+3. Generated B-05 manifest instance needs complete schema and cross-field semantic validation.
+4. Dockerfile frontend/parser validation remains NOT VERIFIED and requires separate explicit authorization before any frontend retrieval/invocation.
+5. Runtime hardening controls and candidate-specific command/module arguments require a separate launch profile and runtime verification.
+
+### Next step
+Resolve the static B-05 manifest-instance validation gap without introducing downloads or installations; keep secret delivery, parser/frontend validation, build, provisioning and runtime actions blocked pending separate explicit authorization.
+
+
+## HLA WS-C RT-07 — B-05 manifest validator remediation (2026-12-22)
+
+### Done
+- Implemented a fail-closed B-05 build-context manifest validator using Python Standard Library only.
+- Validator applies every keyword used by the committed manifest schema and rejects unsupported schema keywords/formats rather than silently ignoring them.
+- Added cross-field constraints for canonical repository, ARM64 platform, approved base image/index/child digest, Dockerfile/frontend pins, exact sorted context allow-list, Dockerfile/ignore hash bindings, external artifact pins, Debian secret IDs/mounts/hashes/fingerprints, context policy and producer identity.
+- Added optional strict checkout verification: exact manifest commit == HEAD, clean worktree, generator digest, input file byte sizes/SHA-256 and Git blob SHA values.
+- Added 13 synthetic positive/negative validator tests; they run with the existing APT tests in the standard unittest discovery.
+- Integrated validator in P-07 B-04/B-05 static CI after manifest generation and before artifact upload.
+- Updated B-05 spec, B-04 static review, Package 3 readiness report, canonical runtime recipe and RT-07 register. Updated HLA PR #89 description.
+
+### Files
+- Added `scripts/p07/validate_wsc_build_context_manifest.py`.
+- Added `tests/p07/test_validate_wsc_build_context_manifest.py`.
+- Updated `.github/workflows/p07-b04-b05-static.yml`.
+- Updated:
+  - `docs/data-model/p07-workstreams/WS_C_B05_BUILD_CONTEXT_AND_RECEIPT_SCHEMA_V1.md`
+  - `docs/data-model/p07-workstreams/WS_C_B04_EXECUTABLE_RECIPE_STATIC_SPEC_V1.md`
+  - `docs/data-model/p07-workstreams/WS_C_RT07_PACKAGE_3_PRE_BUILD_READINESS_REVIEW_V1.md`
+  - `docs/data-model/p07-workstreams/WS_C_RT07_EXTERNAL_INPUTS_AND_BUILDER_IDENTITY_REGISTER_V1.md`
+  - `docs/data-model/p07-workstreams/WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md`
+
+### HLA branch / PR / commits
+- Branch: `fix/p07-b05-manifest-instance-validator-2026-12-22`.
+- HLA PR #89: https://github.com/shubinlabs/human-life-architecture/pull/89.
+- PR #89 is Draft/Open/Unmerged and intentionally stacked on PR #86's feature branch `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`, so its diff is limited to the B-05 remediation.
+- Final HLA HEAD: `9234186df2a150ccc9502ee83f14bd0627d2a14a`.
+- PR #86 remains Draft/Open/Unmerged against main at base `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- No merge; no change to main. Revision-007 remains FROZEN / UNCHANGED.
+
+### Checks
+- Final exact-head static contracts [run #50944567907](https://github.com/shubinlabs/human-life-architecture/actions/runs/50944567907): SUCCESS. All 19 tests passed; schema checks, static Dockerfile/context checks, RT-07 register invariants, exact-commit manifest generation, schema-instance validation, cross-field semantics, clean-checkout/HEAD/generator/input-byte/Git-blob binding and artifact upload passed.
+- Final exact-head RT-02 package manifest [run #50944567895](https://github.com/shubinlabs/human-life-architecture/actions/runs/50944567895): SUCCESS.
+- Manifest artifact ID `17498994608`; artifact ZIP digest `sha256:6fd7c358626ccf57accea7a744fcaca666dddc2f86379afb4319c54a4880c03f`. Artifact not downloaded or inspected.
+- Validator, tests, workflow, RT-07 register, B-04/B-05 docs, review report and canonical recipe read back from final HLA HEAD.
+
+### Decisions
+- B-05 manifest-instance validation gap: CLOSED at static metadata/schema level.
+- B-05: PASS — STATIC MANIFEST VALIDATION. Build receipt remains uncreated.
+- Package 3 overall remains REVIEW COMPLETE — NOT READY.
+- Overall remains NOT BUILD-READY / BUILD NOT AUTHORIZED.
+- No downloads, package installations, Dockerfile parser/frontend invocation, image build, provisioning, container startup or runtime tests occurred.
+- No PR merges; no main changes; Revision-007 FROZEN / UNCHANGED.
+
+### Open issues
+1. Secure ephemeral BuildKit secret delivery for both verified Debian keys is not provisioned/demonstrated.
+2. Actual future build job must recapture/compare builder identity and record relevant BuildKit configuration/entitlements.
+3. Dockerfile frontend/parser validation remains NOT VERIFIED and requires separate explicit authorization before frontend retrieval/invocation.
+4. Runtime hardening controls and candidate-specific command/module arguments require a separate launch profile and runtime verification.
+
+### Next step
+Address the remaining secret-delivery and builder-evidence design questions using static/read-only work only. Keep frontend retrieval/parser invocation, package/image downloads, installation, build, provisioning, container startup and runtime operations blocked pending separate explicit authorization.
