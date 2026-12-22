@@ -1986,3 +1986,38 @@ Present the verified PR review to the owner. Any merge must be separately author
 - Mermaid validation workflow [#50928739232](https://github.com/shubinlabs/human-life-architecture/actions/runs/50928739232): `completed / success` on exact head. ER-view coverage, rendering of every fenced Mermaid block and SVG artifact upload passed.
 - PR #86 body updated with A-02 closure, final B-01..B-05 statuses and exact-head CI evidence. PR remains OPEN / DRAFT / UNMERGED.
 - PCS handoff read-back must retain this checkpoint; PCS PR #8 remains OPEN / DRAFT / UNMERGED. No merge performed.
+
+
+## HLA RT-07 B-01 static Python environment specification — 2026-12-22
+
+### Done
+- B-01 was specified and closed at the static-specification level only.
+- New authoritative specification: `docs/data-model/p07-workstreams/WS_C_B01_PYTHON_ENVIRONMENT_STATIC_SPEC_V1.md`, v1.0.0.
+- Canonical HLA runtime recipe updated to v0.1.3; RT-07 evidence package updated to v0.2.2.
+- Contract fixes: `/opt/venv`; base interpreter `/usr/local/bin/python3.13` (Python 3.13.18); same exact pinned ARM64 base digest in builder/final stages; same-path transfer `/opt/venv` → `/opt/venv`; runtime interpreter `/opt/venv/bin/python`; `VIRTUAL_ENV=/opt/venv`; `PATH=/opt/venv/bin:/usr/local/bin:/usr/bin:/bin`; exec-form interpreter entrypoint.
+- Candidate-specific service command is intentionally not guessed; the owning PG-FTS / OS-AUTH / HYBRID runtime profile must supply it in exec form.
+- B-01 is CLOSED for static specification only. Dockerfile implementation and runtime verification remain unclaimed.
+
+### Files / commits
+- HLA branch: `docs/p07-rt07-a-b-inputs-procedure-2026-12-22`.
+- HLA PR #86: https://github.com/shubinlabs/human-life-architecture/pull/86 — Open / Draft / Unmerged; current head `73f8cbf220c070fcdaa589e119dd9b4d0a324434`; base main remains `6c25a0bff2ecfbc62ed0dacaa25403614931fb29`.
+- New spec: `WS_C_B01_PYTHON_ENVIRONMENT_STATIC_SPEC_V1.md`.
+- Updated recipe: `WS_C_ARM64_RUNTIME_RECIPE_AND_HARDENING_V1.md` v0.1.3.
+- Updated evidence: `WS_C_RT07_INPUTS_AND_BUILD_PROCEDURE_EVIDENCE_V1.md` v0.2.2.
+- PR #86 description reflects B-01 closure and does not claim current-head Mermaid success.
+
+### Checks / separate B-01 completeness review
+- Read back all three HLA documents from the feature branch.
+- Confirmed the same venv path, interpreter, transfer path, VIRTUAL_ENV, PATH and interpreter entrypoint are present in both the standalone specification and canonical recipe.
+- Confirmed the evidence package records B-01 CLOSED — STATIC SPECIFICATION ONLY and B-02, B-03, B-04, B-05 OPEN.
+- Confirmed no B-02 work was started.
+- Package-manifest workflow #50931253152 completed SUCCESS on exact HLA head `73f8cbf220c070fcdaa589e119dd9b4d0a324434`.
+- Mermaid validation #50931253399 was pending at handoff time; do not claim it passed until rechecked.
+- This task performed no image-layer or package-archive downloads, package installation, image build, provisioning, container/engine startup, endpoint test or benchmark.
+
+### Decisions / open issues / next step
+- B-01 static specification is complete; Dockerfile implementation and runtime verification remain deferred.
+- B-02, B-03, B-04 and B-05 remain OPEN; runtime recipe remains NOT BUILD-READY.
+- The next permitted task is a separate B-01 completeness review; only after that review is accepted may B-02 static specification begin.
+- No image layers, package archives, package installation, image build, provisioning or runtime action is authorized. Each such action requires separate explicit owner authorization. CI success and B-01 closure do not grant it.
+- HLA PR #86, HLA PR #79 and PCS PR #8 remain unmerged. No merge authorized. Revision-007 remains FROZEN / UNCHANGED.
