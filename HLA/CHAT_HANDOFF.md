@@ -2879,7 +2879,7 @@ Conduct owner review of HLA PR #96's exact workflow commit and static security b
 ### Static validation integration
 - Added `tests/p07/test_rt07_environment_protection_spec.py` to assert name status, exactly-two-consumer intent, main-only selected-branch policy, single-owner reviewer boundary and safe activation ordering.
 - Extended `.github/workflows/p07-b04-b05-static.yml` path filters so the document and test trigger existing P-07 static CI.
-- HLA PR #97 exact head `1376dafa1ad2a48915727a67786d96879e55134e`; static CI run #50961229011 was observed QUEUED at handoff time. Do not report a pass until exact-head CI completes successfully.
+- HLA PR #97 current exact head `4f58cf2e5a41412f8067bac253c3afd16b10ce5e`; prior static CI run #50961229011 on the preceding head failed in one over-specific test assertion. The assertion was corrected and read back; current-head CI is not verified, so no pass is claimed.
 - No Environment was queried, created or configured; no secret inventory/value was accessed or provisioned; no workflow/preflight was dispatched or executed; no build-related operation, merge or `main` change occurred. Revision-007 remains FROZEN / UNCHANGED.
 
 ### Next step
