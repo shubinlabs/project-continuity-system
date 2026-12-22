@@ -2828,3 +2828,38 @@ No Environment or secret APIs were queried. No Environment was created/configure
 
 ### Next step
 Obtain owner decisions on the two design conflicts (Environment consumer model and no-checkout verifier source synchronization). Only then prepare a dedicated static workflow proposal on a feature branch; do not run it. Environment creation, secret provisioning, default-branch merge, one exact preflight execution and any build operation remain separate approvals.
+
+
+## HLA RT-07 — owner-approved Environment policy and non-build workflow proposal (2026-12-22)
+
+### Done
+- Owner explicitly approved both design decisions: one protected Environment, proposed canonical name `rt07-build-secrets`, with exactly two permitted consumers (the dedicated non-build preflight job and the separately authorized future build job); and embedding the complete tested verifier in the single secret-consuming Python heredoc with byte-for-byte static synchronization to `scripts/p07/verify_rt07_secret_preflight.py`.
+- Amended HLA PR #90 secret-delivery specification to replace the former build-job-only consumer rule with the exact two-consumer allowlist. It also states that the future build job must complete same-job read-only builder identity/configuration capture before exposing secrets.
+- Amended HLA PR #91 non-build preflight specification to match the same Environment name/consumer policy, require `workflow_dispatch` only, default-false `owner_approved` input and default-branch ref gate, embed the exact verifier source and require a byte-for-byte source sync guard.
+- Updated HLA PR #92 branch ancestry to include the amended PR #90/#91 specifications; updated PR #93 admission review to record the owner's accepted design decisions and remaining independent operational gates.
+- Created dedicated workflow proposal `.github/workflows/p07-rt07-secret-preflight.yml` in HLA PR #96. It is feature-branch only, manual-dispatch-only, has a default-false owner approval input and default-branch gate, no checkout or third-party actions, empty token permissions, one job/one step, job-level protected Environment reference and secret values mapped only into that one verification step. The tested verifier source is embedded verbatim.
+- Added `scripts/p07/check_rt07_preflight_workflow.py` and `tests/p07/test_rt07_preflight_workflow.py`. Guard/tests verify embedded verifier byte identity, workflow_dispatch-only trigger, default-false input, main-ref condition, one secret-consuming step, no third-party actions/checkout/artifact/cache/output/build/network/package operations, and that only the preflight workflow plus future build workflow path may reference `rt07-build-secrets`. Unrelated GitHub Pages Environment `github-pages` is not treated as an RT-07 secret consumer.
+- Extended `.github/workflows/p07-b04-b05-static.yml` path filters and static checks to include the new workflow guard and tests.
+
+### HLA branches / PRs / commits
+- HLA PR #90: Draft/Open/Unmerged; head `3ab118b5f70e6efa5aa511bdf203551389722991`.
+- HLA PR #91: Draft/Open/Unmerged; head `2bfcee5d8d78aec80b71cbdd9b6888a06f15b2ba`.
+- HLA PR #92: Draft/Open/Unmerged; head `92917c0a626bed4ea1a2c67cad2b9fe07f71e55a`.
+- HLA PR #93: Draft/Open/Unmerged; head `89b444ced0e465da09d9277d5ef8df4127b33264`.
+- HLA PR #96: https://github.com/shubinlabs/human-life-architecture/pull/96 — Draft/Open/Unmerged; branch `feat/p07-rt07-preflight-workflow-guard-final-2026-12-22`; exact HEAD `0755378d23d70c3b663cfb62ef6e6638a299ef20`; based on PR #93 branch. Compare: 5 commits ahead / 0 behind, five changed files.
+- Superseded validation PRs #94 and #95 were closed; PR #96 is the current workflow proposal/validation PR.
+- PR #96 exact-head static CI [run #50960084370](https://github.com/shubinlabs/human-life-architecture/actions/runs/50960084370): SUCCESS on exact HEAD `0755378d23d70c3b663cfb62ef6e6638a299ef20`. All 13 workflow steps completed successfully. 66 unit tests passed, including the new workflow/source-sync/Environment allowlist tests; AST guard, workflow guard, schema checks, static Dockerfile/context checks, RT-07 register checks and B-05 manifest generation/validation passed.
+- Earlier PR #94/#95 validation attempts exposed (1) one extra heredoc separator newline in the extractor and (2) an overly broad Environment scanner that treated GitHub Pages as a secret consumer. Both were corrected; final PR #96 exact-head CI is green.
+
+### Current gate status
+- Owner design decisions A (two-consumer Environment model) and B (embedded verifier + byte-for-byte static guard) are APPROVED.
+- Repository-side workflow proposal and static checks: PASS at exact-head CI level.
+- Workflow is still feature-branch-only. It is not on the default branch and has not been dispatched/executed.
+- Proposed Environment name is `rt07-build-secrets`; Environment has not been queried, created or configured. Exact allowed refs/protection/reviewer settings remain to be specified before creation.
+- No secret inventory or secret values accessed/provisioned/read/transmitted/exposed.
+- No preflight workflow dispatch/run; no Docker/Buildx/BuildKit/builder operation, frontend/parser retrieval, downloads/installations, provisioning, image build, container startup or runtime tests.
+- No HLA/PCS PR merged; no `main` change; Revision-007 remains FROZEN / UNCHANGED.
+- **Disposition: DESIGN DECISIONS APPROVED; WORKFLOW PROPOSAL STATIC CI PASS; OPERATIONAL ADMISSION NOT READY; ENVIRONMENT/SECRET PROVISIONING NOT AUTHORIZED; PREFLIGHT EXECUTION NOT AUTHORIZED; BUILD NOT AUTHORIZED.**
+
+### Next step
+Conduct owner review of HLA PR #96's exact workflow commit and static security boundary. After that, prepare the exact Environment allowed-ref/protection configuration as a separate review artifact. Environment creation, secret provisioning, default-branch merge, one exact preflight execution and every build-related operation require separate explicit authorizations.
